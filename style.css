@@ -566,15 +566,30 @@ footer p {
 
 @media (max-width: 768px) {
     nav {
-        padding: 15px 5%;
+        padding: 12px 4%;
+        width: 100%;
+        max-width: 100vw;
+        box-sizing: border-box;
+        justify-content: space-between;
+        left: 0;
     }
-    
+
+    .logo {
+        font-size: 20px;
+    }
+
     .nav-links {
-        display: none; 
+        display: none;
     }
-    
+
+    .btn-nav {
+        padding: 8px 14px;
+        font-size: 12px;
+        white-space: nowrap;
+    }
+
     .hero {
-        padding: 120px 5% 60px 5%;
+        padding: 120px 6% 50px 6%;
         height: auto;
         min-height: 100vh;
         display: flex;
@@ -582,30 +597,32 @@ footer p {
     }
 
     .hero h1 {
-        font-size: 36px;
+        font-size: 34px;
         line-height: 1.3;
     }
     
     .hero p {
-        font-size: 15px;
+        font-size: 14.5px;
         margin-bottom: 25px;
     }
     
     .hero-buttons {
         flex-direction: column;
-        gap: 15px;
+        gap: 12px;
         width: 100%;
-        max-width: 300px;
+        max-width: 280px;
         margin: 0 auto;
     }
 
     .btn-primary, .btn-secondary {
         width: 100%;
         justify-content: center;
+        padding: 12px 20px;
+        font-size: 14px;
     }
 
     .about-section, .skills-section, .portfolio-section, .contact-section {
-        padding: 60px 5%;
+        padding: 60px 6%;
     }
 
     .about-container {
@@ -615,8 +632,8 @@ footer p {
     }
 
     .avatar-glow {
-        width: 220px;
-        height: 220px;
+        width: 200px;
+        height: 200px;
     }
 
     .about-text h2 {
@@ -645,9 +662,9 @@ footer p {
     
     footer {
         flex-direction: column;
-        gap: 20px;
+        gap: 15px;
         text-align: center;
-        padding: 30px 5%;
+        padding: 30px 6%;
     }
     
     .footer-socials {
