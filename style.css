@@ -76,13 +76,13 @@ nav {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 20px 8%;
+    padding: 18px 8%;
     position: fixed;
     width: 100%;
     top: 0;
     left: 0;
     z-index: 1000;
-    background: rgba(7, 7, 14, 0.7);
+    background: rgba(7, 7, 14, 0.85);
     backdrop-filter: blur(12px);
     border-bottom: 1px solid var(--border-color);
 }
@@ -91,6 +91,7 @@ nav {
     font-size: 24px;
     font-weight: 700;
     letter-spacing: 1px;
+    line-height: 1;
 }
 
 .logo span {
@@ -101,6 +102,7 @@ nav {
     display: flex;
     list-style: none;
     gap: 30px;
+    align-items: center;
 }
 
 .nav-links a {
@@ -123,6 +125,10 @@ nav {
     border-radius: 50px;
     border: 1px solid var(--border-color);
     font-weight: 500;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -566,7 +572,7 @@ footer p {
 
 @media (max-width: 768px) {
     nav {
-        padding: 12px 4%;
+        padding: 16px 5%;
         width: 100%;
         max-width: 100vw;
         box-sizing: border-box;
@@ -576,6 +582,7 @@ footer p {
 
     .logo {
         font-size: 20px;
+        line-height: 1;
     }
 
     .nav-links {
@@ -583,13 +590,14 @@ footer p {
     }
 
     .btn-nav {
-        padding: 8px 14px;
+        padding: 8px 16px;
         font-size: 12px;
         white-space: nowrap;
+        line-height: 1;
     }
 
     .hero {
-        padding: 120px 6% 50px 6%;
+        padding: 130px 6% 50px 6%;
         height: auto;
         min-height: 100vh;
         display: flex;
