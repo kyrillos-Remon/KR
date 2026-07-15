@@ -100,22 +100,18 @@
         <div class="portfolio-grid">
             <div class="project-card">
                 <div class="project-img">
-                    <div class="img-placeholder"><i class="fas fa-laptop-code"></i></div>
+                    <img src="https://images.unsplash.com/photo-1545241047-6083a3684587?auto=format&fit=crop&w=800&q=80" alt="Greenery Co." style="width: 100%; height: 100%; object-fit: cover;">
                 </div>
                 <div class="project-info">
-                    <h3>Modern Saas Landing Page</h3>
-                    <p>Fully responsive landing page built with clean HTML/CSS and interactions.</p>
-                    <a href="#" class="project-link">View Project <i class="fas fa-arrow-right"></i></a>
-                </div>
-            </div>
-            <div class="project-card">
-                <div class="project-img">
-                    <div class="img-placeholder"><i class="fas fa-mobile-alt"></i></div>
-                </div>
-                <div class="project-info">
-                    <h3>Agency Portfolio Template</h3>
-                    <p>A sleek, dark-themed portfolio web page for creative agencies.</p>
-                    <a href="#" class="project-link">View Project <i class="fas fa-arrow-right"></i></a>
+                    <h3>Greenery Co. - E-Commerce Concept</h3>
+                    <p>A fully responsive plant shop concept with an interactive side-drawer shopping cart, local storage persistence, smooth scrolling, and custom animations.</p>
+                    <div class="project-tech" style="margin: 10px 0; display: flex; gap: 8px; flex-wrap: wrap;">
+                        <span style="background: rgba(168, 85, 247, 0.1); color: #a855f7; padding: 4px 10px; border-radius: 12px; font-size: 12px; font-weight: 600;">HTML5</span>
+                        <span style="background: rgba(168, 85, 247, 0.1); color: #a855f7; padding: 4px 10px; border-radius: 12px; font-size: 12px; font-weight: 600;">CSS3</span>
+                        <span style="background: rgba(168, 85, 247, 0.1); color: #a855f7; padding: 4px 10px; border-radius: 12px; font-size: 12px; font-weight: 600;">JavaScript</span>
+                    </div>
+                    <a href="https://github.com/kyrillos-Remon/greenery-shop" target="_blank" class="project-link" style="margin-right: 15px;">View Code <i class="fab fa-github"></i></a>
+                    <a href="https://kyrillos-remon.github.io/greenery-shop/" target="_blank" class="project-link">Live Demo <i class="fas fa-arrow-right"></i></a>
                 </div>
             </div>
         </div>
@@ -229,6 +225,27 @@
             modalDesc.textContent = "You have already sent a message previously. Rest assured, we received it and we will get back to you soon!";
             modal.classList.add('active');
         }
+
+        const sections = document.querySelectorAll('section');
+        const navLi = document.querySelectorAll('nav .nav-links li a');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (pageYOffset >= (sectionTop - 150)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLi.forEach(a => {
+                a.classList.remove('active');
+                if (a.getAttribute('href').includes(current)) {
+                    a.classList.add('active');
+                }
+            });
+        });
     </script>
 </body>
 </html>

@@ -29,6 +29,11 @@ body {
     min-height: 100vh;
 }
 
+a:focus, button:focus, input:focus, textarea:focus {
+    outline: none !important;
+    box-shadow: none !important;
+}
+
 @keyframes fadeInUp {
     from {
         opacity: 0;
@@ -128,10 +133,10 @@ nav {
 .btn-nav {
     text-decoration: none;
     color: var(--text-white);
-    background: rgba(255, 255, 255, 0.05);
+    background: var(--primary-glow);
     padding: 10px 22px;
     border-radius: 50px;
-    border: 1px solid var(--border-color);
+    border: 1px solid var(--primary-glow);
     font-weight: 500;
     line-height: 1;
     display: inline-flex;
@@ -141,9 +146,10 @@ nav {
 }
 
 .btn-nav:hover {
-    background: var(--primary-glow);
-    box-shadow: 0 0 20px rgba(168, 85, 247, 0.4);
+    background: transparent;
+    color: var(--primary-glow);
     border-color: var(--primary-glow);
+    box-shadow: 0 0 20px rgba(168, 85, 247, 0.2);
     transform: translateY(-2px);
 }
 
@@ -363,7 +369,7 @@ nav {
 
 .portfolio-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
     gap: 30px;
 }
 
