@@ -251,14 +251,12 @@
             modal.classList.add('active');
         }
 
-        // --- نظام التمرير الذكي (Intersection Observer) للـ Active Links والأنيميشن ---
         const sections = document.querySelectorAll('section');
         const navLi = document.querySelectorAll('nav .nav-links li a');
 
-        // 1. لتحديث روابط الـ Navbar أثناء التمرير
         const navObserverOptions = {
             root: null,
-            rootMargin: '-50% 0px -50% 0px', // يحدد منتصف الشاشة بدقة لتغيير الـ Active
+            rootMargin: '-50% 0px -50% 0px',
             threshold: 0
         };
 
@@ -278,10 +276,9 @@
 
         sections.forEach(section => navObserver.observe(section));
 
-        // 2. أنيميشن الظهور السلس عند النزول (Reveal on Scroll)
         const revealObserverOptions = {
             root: null,
-            threshold: 0.15, // يظهر السكشن بمجرد دخول 15% منه في الشاشة
+            threshold: 0.15,
             rootMargin: "0px 0px -100px 0px"
         };
 
@@ -289,7 +286,7 @@
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
                     entry.target.classList.add('revealed');
-                    revealObserver.unobserve(entry.target); // إيقاف المراقبة بعد الظهور لثبات الأنيميشن
+                    revealObserver.unobserve(entry.target);
                 }
             });
         }, revealObserverOptions);

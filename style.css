@@ -34,7 +34,7 @@ a:focus, button:focus, input:focus, textarea:focus {
     box-shadow: none !important;
 }
 
-/* --- فئات وأنيميشن الظهور التدريجي (Reveal Scroll) --- */
+
 .reveal {
     opacity: 0;
     transform: translateY(50px);
@@ -317,7 +317,7 @@ nav {
     color: var(--text-muted);
 }
 
-/* --- تنسيقات الـ Features الجديدة بأسلوب RocketSales --- */
+
 .features-section {
     padding: 100px 8%;
 }
