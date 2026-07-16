@@ -20,6 +20,7 @@
         <ul class="nav-links">
             <li><a href="#home" class="active">Home</a></li>
             <li><a href="#about">About</a></li>
+            <li><a href="#features">Features</a></li>
             <li><a href="#skills">Skills</a></li>
             <li><a href="#work">Work</a></li>
             <li><a href="#contact">Contact</a></li>
@@ -27,7 +28,7 @@
         <a href="#contact" class="btn-nav">Let's Talk</a>
     </nav>
 
-    <section class="hero" id="home">
+    <section class="hero reveal" id="home">
         <div class="hero-content">
             <span class="badge">Available for Work</span>
             <h1>Hi, I'm a <span class="gradient-text">Front-End</span> Developer</h1>
@@ -39,7 +40,7 @@
         </div>
     </section>
 
-    <section class="about-section" id="about">
+    <section class="about-section reveal" id="about">
         <div class="about-container">
             <div class="about-img">
                 <div class="avatar-glow">
@@ -63,7 +64,31 @@
         </div>
     </section>
 
-    <section class="skills-section" id="skills">
+    <section class="features-section reveal" id="features">
+        <div class="section-header">
+            <h2>What I <span class="gradient-text">Deliver</span></h2>
+            <p>I don't just write code; I craft high-performance digital experiences.</p>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-bolt"></i></div>
+                <h3>Lightning Fast</h3>
+                <p>Optimized code and lightweight assets ensuring your website loads in milliseconds.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-mobile-alt"></i></div>
+                <h3>Pixel Perfect</h3>
+                <p>Flawless rendering across all devices, from ultra-wide monitors to small mobile screens.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-code"></i></div>
+                <h3>Clean & Scalable</h3>
+                <p>Maintainable, well-commented code built using the latest industry best practices.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="skills-section reveal" id="skills">
         <div class="section-header">
             <h2>My <span class="gradient-text">Tech Stack</span></h2>
             <p>The technologies and tools I use to bring designs to life.</p>
@@ -92,7 +117,7 @@
         </div>
     </section>
 
-    <section class="portfolio-section" id="work">
+    <section class="portfolio-section reveal" id="work">
         <div class="section-header">
             <h2>Featured <span class="gradient-text">Projects</span></h2>
             <p>Some of the landing pages and interfaces I have crafted.</p>
@@ -117,7 +142,7 @@
         </div>
     </section>
 
-    <section class="contact-section" id="contact">
+    <section class="contact-section reveal" id="contact">
         <div class="section-header">
             <h2>Let's <span class="gradient-text">Connect</span></h2>
             <p>Have a project in mind or just want to chat? Drop me a message.</p>
@@ -151,7 +176,7 @@
     </div>
 
     <footer>
-        <p>&copy; 2026 Developer Portfolio. Built with Kyrillos<i class="fas fa-heart" style="color: #a855f7;"></i></p>
+        <p>&copy; 2026 Developer Portfolio. Built with Kyrillos <i class="fas fa-heart" style="color: #a855f7;"></i></p>
         <div class="footer-socials">
             <a href="https://github.com/kyrillos-Remon" target="_blank"><i class="fab fa-github"></i></a>
             <a href="https://wa.me/201272301399" target="_blank"><i class="fab fa-whatsapp"></i></a>
@@ -226,26 +251,51 @@
             modal.classList.add('active');
         }
 
+        // --- نظام التمرير الذكي (Intersection Observer) للـ Active Links والأنيميشن ---
         const sections = document.querySelectorAll('section');
         const navLi = document.querySelectorAll('nav .nav-links li a');
 
-        window.addEventListener('scroll', () => {
-            let current = '';
-            
-            sections.forEach(section => {
-                const sectionTop = section.offsetTop;
-                if (pageYOffset >= (sectionTop - 150)) {
-                    current = section.getAttribute('id');
-                }
-            });
+        // 1. لتحديث روابط الـ Navbar أثناء التمرير
+        const navObserverOptions = {
+            root: null,
+            rootMargin: '-50% 0px -50% 0px', // يحدد منتصف الشاشة بدقة لتغيير الـ Active
+            threshold: 0
+        };
 
-            navLi.forEach(a => {
-                a.classList.remove('active');
-                if (a.getAttribute('href').includes(current)) {
-                    a.classList.add('active');
+        const navObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const id = entry.target.getAttribute('id');
+                    navLi.forEach(a => {
+                        a.classList.remove('active');
+                        if (a.getAttribute('href') === `#${id}`) {
+                            a.classList.add('active');
+                        }
+                    });
                 }
             });
-        });
+        }, navObserverOptions);
+
+        sections.forEach(section => navObserver.observe(section));
+
+        // 2. أنيميشن الظهور السلس عند النزول (Reveal on Scroll)
+        const revealObserverOptions = {
+            root: null,
+            threshold: 0.15, // يظهر السكشن بمجرد دخول 15% منه في الشاشة
+            rootMargin: "0px 0px -100px 0px"
+        };
+
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('revealed');
+                    revealObserver.unobserve(entry.target); // إيقاف المراقبة بعد الظهور لثبات الأنيميشن
+                }
+            });
+        }, revealObserverOptions);
+
+        const revealSections = document.querySelectorAll('.reveal');
+        revealSections.forEach(section => revealObserver.observe(section));
     </script>
 </body>
 </html>
