@@ -38,22 +38,26 @@ a:focus, button:focus, input:focus, textarea:focus {
     position: fixed;
     top: 0;
     left: 0;
-    width: 100%;
-    height: 100%;
-    z-index: 99999;
+    right: 0;
+    bottom: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 999999;
     display: flex;
     justify-content: center;
     align-items: center;
-    pointer-events: none;
+    pointer-events: auto;
 }
 
 .loader-curtain {
     position: absolute;
+    left: 0;
     width: 100%;
-    height: 50%;
+    height: 50.5vh;
     background: #040409;
-    transition: transform 0.8s cubic-bezier(0.77, 0, 0.175, 1);
+    transition: transform 0.6s cubic-bezier(0.77, 0, 0.175, 1);
     z-index: 1;
+    will-change: transform;
 }
 
 .loader-curtain.top {
@@ -69,14 +73,13 @@ a:focus, button:focus, input:focus, textarea:focus {
     z-index: 2;
     text-align: center;
     opacity: 0;
-    transform: translateY(20px);
-    animation: introAppear 0.8s ease forwards 0.2s;
+    transform: translateY(15px);
+    animation: introAppear 0.5s ease forwards 0.1s;
 }
 
 .intro-text {
-    font-size: 42px;
+    font-size: 38px;
     font-weight: 800;
-    letter-spacing: -1px;
     color: var(--text-white);
 }
 
@@ -85,8 +88,8 @@ a:focus, button:focus, input:focus, textarea:focus {
 }
 
 .intro-sub {
-    font-size: 14px;
-    letter-spacing: 4px;
+    font-size: 13px;
+    letter-spacing: 3px;
     text-transform: uppercase;
     color: var(--text-muted);
     margin-top: 5px;
@@ -94,7 +97,7 @@ a:focus, button:focus, input:focus, textarea:focus {
 
 #intro-loader.active .intro-content {
     opacity: 0;
-    transition: opacity 0.4s ease;
+    transition: opacity 0.2s ease;
 }
 
 #intro-loader.active .loader-curtain.top {
@@ -874,5 +877,4 @@ footer p {
     .footer-socials a {
         margin-left: 0;
     }
-        }
-    
+}
