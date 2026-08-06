@@ -17,13 +17,22 @@
 </head>
 <body>
 
+    <div id="intro-loader">
+        <div class="loader-content">
+            <h2>KR<span>.</span></h2>
+            <div class="spinner"></div>
+        </div>
+    </div>
+
     <div class="glow-bg glow-purple"></div>
     <div class="glow-bg glow-blue"></div>
 
     <nav>
         <div class="logo">KR<span>.</span></div>
         <div class="menu-toggle" id="mobile-menu">
-            <i class="fas fa-bars"></i>
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
         </div>
         <ul class="nav-links" id="nav-links">
             <li><a href="#home" class="active">Home</a></li>
@@ -192,21 +201,28 @@
     </footer>
 
     <script>
+        window.addEventListener('load', () => {
+            const loader = document.getElementById('intro-loader');
+            setTimeout(() => {
+                loader.classList.add('fade-out');
+            }, 800);
+        });
+
         (function() {
             emailjs.init("iOHasLnZtITKCfcI_"); 
         })();
 
-        // فتح وإغلاق قائمة الموبايل
         const mobileMenuBtn = document.getElementById('mobile-menu');
         const navLinksList = document.getElementById('nav-links');
 
         mobileMenuBtn.addEventListener('click', () => {
+            mobileMenuBtn.classList.toggle('is-active');
             navLinksList.classList.toggle('active');
         });
 
-        // إغلاق القائمة عند الضغط على أي رابط
         document.querySelectorAll('.nav-links a').forEach(link => {
             link.addEventListener('click', () => {
+                mobileMenuBtn.classList.remove('is-active');
                 navLinksList.classList.remove('active');
             });
         });
