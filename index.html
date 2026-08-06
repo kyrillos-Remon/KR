@@ -203,6 +203,7 @@
     </footer>
 
     <script>
+        document.documentElement.style.overflow = 'hidden';
         document.body.style.overflow = 'hidden';
 
         window.addEventListener('load', () => {
@@ -214,10 +215,11 @@
                     
                     setTimeout(() => {
                         loader.remove();
-                        document.body.style.overflow = 'auto';
-                    }, 900);
+                        document.documentElement.style.overflow = '';
+                        document.body.style.overflow = '';
+                    }, 600);
                 }
-            }, 1500);
+            }, 400);
         });
 
         (function() {
@@ -346,5 +348,5 @@
         revealSections.forEach(section => revealObserver.observe(section));
     </script>
 </body>
-</html>
-
+    </html>
+    
