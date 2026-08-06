@@ -203,14 +203,21 @@
     </footer>
 
     <script>
+        document.body.style.overflow = 'hidden';
+
         window.addEventListener('load', () => {
             const loader = document.getElementById('intro-loader');
+            
             setTimeout(() => {
-                loader.classList.add('active');
-                setTimeout(() => {
-                    loader.style.display = 'none';
-                }, 900);
-            }, 1300);
+                if (loader) {
+                    loader.classList.add('active');
+                    
+                    setTimeout(() => {
+                        loader.remove();
+                        document.body.style.overflow = 'auto';
+                    }, 600);
+                }
+            }, 400);
         });
 
         (function() {
@@ -340,3 +347,4 @@
     </script>
 </body>
 </html>
+
