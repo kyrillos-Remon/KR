@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Admin Dashboard | Kyrillos Remon</title>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght=300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
     <style>
@@ -79,14 +79,14 @@
             <p>Welcome back, Kyrillos! Please authenticate.</p>
             <form id="login-form">
                 <div class="input-group">
-                    <label>Username</label>
-                    <input type="text" id="admin-username" placeholder="Enter username" required autocomplete="off">
+                    <label>Email</label>
+                    <input type="email" id="admin-email" placeholder="Enter your email" required autocomplete="off">
                 </div>
                 <div class="input-group">
                     <label>Password</label>
                     <input type="password" id="admin-password" placeholder="Enter password" required>
                 </div>
-                <button type="submit" class="btn-glow">Access Dashboard <i class="fas fa-arrow-right" style="margin-left: 8px;"></i></button>
+                <button type="submit" class="btn-glow" id="btn-login">Access Dashboard <i class="fas fa-arrow-right" style="margin-left: 8px;"></i></button>
             </form>
         </div>
     </div>
@@ -116,6 +116,7 @@
     </div>
 
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
 
     <script>
@@ -128,6 +129,7 @@
             appId: "1:274277525849:web:bcd0d4111a22164aa30448"
         };
         firebase.initializeApp(firebaseConfig);
+        const auth = firebase.auth();
         const db = firebase.firestore();
 
         const loginScreen = document.getElementById('login-screen');
@@ -135,36 +137,39 @@
         const loginForm = document.getElementById('login-form');
         const messagesContainer = document.getElementById('messages-container');
         const totalMessagesElement = document.getElementById('total-messages');
+        const btnLogin = document.getElementById('btn-login');
 
-        window.addEventListener('DOMContentLoaded', () => {
-            if (sessionStorage.getItem('isKRAminLoggedIn') === 'true') {
-                showDashboard();
+        auth.onAuthStateChanged((user) => {
+            if (user) {
+                loginScreen.style.display = 'none';
+                dashboardContent.style.display = 'block';
+                loadMessages();
+            } else {
+                loginScreen.style.display = 'flex';
+                dashboardContent.style.display = 'none';
             }
         });
 
         loginForm.addEventListener('submit', (e) => {
             e.preventDefault();
-            const usernameInput = document.getElementById('admin-username').value.trim();
+            const emailInput = document.getElementById('admin-email').value.trim();
             const passwordInput = document.getElementById('admin-password').value.trim();
 
-            if (usernameInput === 'Kyrillos Remon' && passwordInput === 'kyrillosremon#7') {
-                sessionStorage.setItem('isKRAminLoggedIn', 'true');
-                showDashboard();
-            } else {
-                alert("Access Denied: Incorrect Username or Password!");
-            }
+            btnLogin.innerText = "Authenticating...";
+
+            auth.signInWithEmailAndPassword(emailInput, passwordInput)
+                .then(() => {
+                    btnLogin.innerHTML = `Access Dashboard <i class="fas fa-arrow-right" style="margin-left: 8px;"></i>`;
+                })
+                .catch((error) => {
+                    alert("Access Denied: " + error.message);
+                    btnLogin.innerHTML = `Access Dashboard <i class="fas fa-arrow-right" style="margin-left: 8px;"></i>`;
+                });
         });
 
         document.getElementById('logout-btn').addEventListener('click', () => {
-            sessionStorage.removeItem('isKRAminLoggedIn');
-            location.reload();
+            auth.signOut();
         });
-
-        function showDashboard() {
-            loginScreen.style.display = 'none';
-            dashboardContent.style.display = 'block';
-            loadMessages();
-        }
 
         function loadMessages() {
             db.collection("messages").orderBy("timestamp", "desc").onSnapshot((snapshot) => {
@@ -213,9 +218,6 @@
         function deleteMessage(id) {
             if (confirm("Are you sure you want to delete this message permanently?")) {
                 db.collection("messages").doc(id).delete()
-                    .then(() => {
-                        console.log("Document successfully deleted!");
-                    })
                     .catch((error) => {
                         console.error("Error removing document: ", error);
                     });
