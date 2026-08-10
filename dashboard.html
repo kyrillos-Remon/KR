@@ -139,6 +139,8 @@
         const totalMessagesElement = document.getElementById('total-messages');
         const btnLogin = document.getElementById('btn-login');
 
+        let unsubscribeMessages = null;
+
         auth.onAuthStateChanged((user) => {
             if (user) {
                 loginScreen.style.display = 'none';
@@ -147,6 +149,8 @@
             } else {
                 loginScreen.style.display = 'flex';
                 dashboardContent.style.display = 'none';
+                messagesContainer.innerHTML = '';
+                if (unsubscribeMessages) unsubscribeMessages();
             }
         });
 
@@ -172,7 +176,7 @@
         });
 
         function loadMessages() {
-            db.collection("messages").orderBy("timestamp", "desc").onSnapshot((snapshot) => {
+            unsubscribeMessages = db.collection("messages").orderBy("timestamp", "desc").onSnapshot((snapshot) => {
                 messagesContainer.innerHTML = '';
                 totalMessagesElement.textContent = snapshot.docs.length;
 
@@ -212,6 +216,7 @@
                 });
             }, (error) => {
                 console.error("Error fetching messages: ", error);
+                alert("Permission Denied: Unauthorized access.");
             });
         }
 
@@ -220,6 +225,7 @@
                 db.collection("messages").doc(id).delete()
                     .catch((error) => {
                         console.error("Error removing document: ", error);
+                        alert("Delete failed: Insufficient permissions.");
                     });
             }
         }
