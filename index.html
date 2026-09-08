@@ -7,18 +7,38 @@
     <link rel="canonical" href="https://kyrillos.sbs" />
 
     <title>Kyrillos Remon | كيرلس ريمون - Front-End Developer Portfolio</title>
-    <meta name="description" content="الموقع الرسمي لـ كيرلس ريمون (Kyrillos Remon) - مطور واجهات إمامية (Front-End Developer) متخصص في بناء مواقع حديثة ومجسمة 3D.">
-    <meta name="keywords" content="Kyrillos Remon, Kyrillos, Remon, كيرلس ريمون, kyrillos.sbs, Front-End Developer Egypt">
-    <meta name="robots" content="index, follow">
+    <meta name="description" content="الموقع الرسمي لـ كيرلس ريمون (Kyrillos Remon) - مطور واجهات إمامية (Front-End Developer) في مصر متخصص في بناء مواقع حديثة باستخدام HTML, CSS, JavaScript, and Python.">
+    <meta name="keywords" content="Kyrillos Remon, Kyrillos, Remon, كيرلس ريمون, كيرلس, ريمون, kyrillos.sbs, Kyrillos Remon portfolio, kyrillos remon front end, مطور فرونت إند, Front-End Developer Egypt">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
     <meta name="author" content="Kyrillos Remon">
 
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://kyrillos.sbs">
-    <meta property="og:title" content="Kyrillos Remon | Front-End Developer">
+    <meta property="og:title" content="Kyrillos Remon | كيرلس ريمون - Front-End Developer">
     <meta property="og:description" content="Official Portfolio of Kyrillos Remon, Front-End Developer based in Egypt.">
     <meta property="og:image" content="https://kyrillos.sbs/kr2.png">
 
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Kyrillos Remon",
+      "alternateName": ["كيرلس ريمون", "Kyrillos", "كيرلس"],
+      "url": "https://kyrillos.sbs",
+      "image": "https://kyrillos.sbs/kr2.png",
+      "jobTitle": "Front-End Developer",
+      "sameAs": [
+        "https://github.com/kyrillos-Remon",
+        "https://wa.me/201272301399"
+      ]
+    }
+    </script>
+
     <link rel="icon" type="image/png" sizes="48x48" href="kr2.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="kr2.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="kr2.png">
+    <link rel="shortcut icon" href="kr2.png">
+
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="style.css">
@@ -27,9 +47,6 @@
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
 </head>
 <body>
-
-    <!-- Scroll Progress Bar -->
-    <div id="scroll-progress"></div>
 
     <div id="intro-loader">
         <div class="intro-content">
@@ -54,6 +71,7 @@
             <li><a href="#home" class="active">Home</a></li>
             <li><a href="#about">About</a></li>
             <li><a href="#services">Services</a></li>
+            <li><a href="#features">Features</a></li>
             <li><a href="#skills">Skills</a></li>
             <li><a href="#work">Work</a></li>
             <li><a href="#contact">Contact</a></li>
@@ -64,8 +82,8 @@
     <section class="hero reveal" id="home">
         <div class="hero-content">
             <span class="badge"><i class="fas fa-circle" style="font-size: 8px; margin-right: 6px; color: #10b981;"></i> Available for Work</span>
-            <h1>Hi, I'm a <span class="gradient-text type-writer" id="typewriter"></span><span class="cursor">|</span></h1>
-            <p>I build modern, clean, and highly interactive web interfaces that transform creative visions into digital realities.</p>
+            <h1>Hi, I'm a <span class="gradient-text">Front-End</span> Developer</h1>
+            <p>I build modern, clean, and highly responsive web interfaces that bring your vision to life.</p>
             <div class="hero-buttons">
                 <a href="#work" class="btn-primary">Explore My Work <i class="fas fa-arrow-right"></i></a>
                 <a href="#contact" class="btn-secondary">Contact Me</a>
@@ -82,13 +100,13 @@
     <section class="about-section reveal" id="about">
         <div class="about-container">
             <div class="about-img">
-                <div class="avatar-glow" data-tilt data-tilt-max="15" data-tilt-speed="400">
-                    <img src="kr2.jpg" alt="Kyrillos Remon" class="profile-img">
+                <div class="avatar-glow">
+                    <img src="kr2.png" alt="Kyrillos Remon - Front-End Developer" class="profile-img">
                 </div>
             </div>
             <div class="about-text">
                 <h2>About <span class="gradient-text">Me</span></h2>
-                <p>I am a passionate Front-End Developer based in Egypt. I love turning complex design grids into pixel-perfect, clean code. My current main stack is built around HTML, CSS, JavaScript, and Python.</p>
+                <p>I am a passionate Front-End Developer based in Egypt. I love turning complex design grids into pixel-perfect, clean code. My current main stack is built around HTML, CSS, JavaScript, and I'm currently learning Python to dive deeper into APIs and database structures.</p>
                 <div class="about-info">
                     <div class="info-box">
                         <h3>01+</h3>
@@ -113,20 +131,83 @@
             <p>Comprehensive web solutions tailored to meet your technical and creative goals.</p>
         </div>
         <div class="services-grid">
-            <div class="service-card" data-tilt>
+            <div class="service-card">
                 <div class="service-icon"><i class="fas fa-laptop-code"></i></div>
                 <h3>Web Development</h3>
                 <p>Building responsive, interactive, and high-performance websites tailored to your brand identity.</p>
             </div>
-            <div class="service-card" data-tilt>
+            <div class="service-card">
                 <div class="service-icon"><i class="fas fa-mobile-alt"></i></div>
                 <h3>Responsive Design</h3>
-                <p>Ensuring your website looks perfectly aligned and fully functional across all screen sizes.</p>
+                <p>Ensuring your website looks perfectly aligned and fully functional across all screen sizes and mobile devices.</p>
             </div>
-            <div class="service-card" data-tilt>
+            <div class="service-card">
                 <div class="service-icon"><i class="fas fa-tachometer-alt"></i></div>
                 <h3>Performance Optimization</h3>
                 <p>Optimizing assets and structuring efficient code for ultra-fast loading speed and smooth navigation.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="features-section reveal" id="features">
+        <div class="section-header">
+            <h2>What I <span class="gradient-text">Deliver</span></h2>
+            <p>I don't just write code; I craft high-performance digital experiences.</p>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-bolt"></i></div>
+                <h3>Lightning Fast</h3>
+                <p>Optimized code and lightweight assets ensuring your website loads in milliseconds.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-mobile-alt"></i></div>
+                <h3>Pixel Perfect</h3>
+                <p>Flawless rendering across all devices, from ultra-wide monitors to small mobile screens.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-code"></i></div>
+                <h3>Clean & Scalable</h3>
+                <p>Maintainable, well-commented code built using the latest industry best practices.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="skills-section reveal" id="skills">
+        <div class="section-header">
+            <h2>My <span class="gradient-text">Tech Stack</span></h2>
+            <p>The technologies and tools I use to bring designs to life.</p>
+        </div>
+        <div class="skills-grid">
+            <div class="skill-card">
+                <i class="fab fa-html5" style="color: #e34c26;"></i>
+                <h3>HTML5</h3>
+                <p>Semantic Markup & SEO</p>
+            </div>
+            <div class="skill-card">
+                <i class="fab fa-css3-alt" style="color: #264de4;"></i>
+                <h3>CSS3</h3>
+                <p>Flexbox, Grid & Animations</p>
+            </div>
+            <div class="skill-card">
+                <i class="fab fa-js" style="color: #f7df1e;"></i>
+                <h3>JavaScript</h3>
+                <p>ES6+, DOM Manipulation</p>
+            </div>
+            <div class="skill-card">
+                <i class="fab fa-python" style="color: #3776ab;"></i>
+                <h3>Python</h3>
+                <p>Backend & Scripting (Learning)</p>
+            </div>
+            <div class="skill-card">
+                <i class="fas fa-fire" style="color: #ffca28;"></i>
+                <h3>Firebase</h3>
+                <p>Authentication & Firestore</p>
+            </div>
+            <div class="skill-card">
+                <i class="fab fa-git-alt" style="color: #f05032;"></i>
+                <h3>Git & GitHub</h3>
+                <p>Version Control & Collaboration</p>
             </div>
         </div>
     </section>
@@ -170,6 +251,15 @@
         </div>
     </section>
 
+    <div class="modal-overlay" id="thanks-modal">
+        <div class="modal-card">
+            <div class="modal-icon"><i class="fas fa-check-circle"></i></div>
+            <h3>Thanks!</h3>
+            <p>Thank you for contacting us. We will get back to you as soon as possible.</p>
+            <button class="btn-primary" onclick="closeModal()">Close</button>
+        </div>
+    </div>
+
     <a href="https://wa.me/201272301399" class="whatsapp-float" target="_blank" aria-label="WhatsApp Chat">
         <i class="fab fa-whatsapp"></i>
     </a>
@@ -177,13 +267,11 @@
     <footer>
         <p>&copy; 2026 Kyrillos Remon. All Rights Reserved.</p>
         <div class="footer-socials">
-            <a href="https://github.com/kyrillos-Remon" target="_blank"><i class="fab fa-github"></i></a>
-            <a href="https://wa.me/201272301399" target="_blank"><i class="fab fa-whatsapp"></i></a>
+            <a href="https://github.com/kyrillos-Remon" target="_blank" aria-label="GitHub Profile"><i class="fab fa-github"></i></a>
+            <a href="https://wa.me/201272301399" target="_blank" aria-label="WhatsApp Contact"><i class="fab fa-whatsapp"></i></a>
         </div>
     </footer>
 
-    <!-- Vanilla Tilt JS for 3D Cards Effect -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.1/vanilla-tilt.min.js"></script>
     <script src="script.js"></script>
 </body>
 </html>
