@@ -901,3 +901,13 @@ footer p {
         margin-left: 0;
     }
 }
+
+.project-tech .tech-tag {
+    background: rgba(168, 85, 247, 0.12);
+    color: #a855f7;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 500;
+    border: 1px solid rgba(168, 85, 247, 0.25);
+}
