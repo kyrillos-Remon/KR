@@ -50,12 +50,22 @@ db.collection("projects").orderBy("createdAt", "desc").onSnapshot(snapshot => {
 
     snapshot.docs.forEach((doc, index) => {
         const data = doc.data();
-        const techStack = data.tech ? data.tech.split(',').map(t => `<span>${t.trim()}</span>`).join('') : '';
+
+        // إضافة class مخصص وفصل العناصر بمسافات واضحة
+        const techStack = data.tech 
+            ? data.tech.split(',').map(t => `<span class="tech-tag">${t.trim()}</span>`).join(' ') 
+            : '';
+
         const isHidden = index >= INITIAL_PROJECTS_COUNT;
 
         const card = document.createElement('div');
         card.className = `project-card ${isHidden ? 'hidden-project' : ''}`;
         if (isHidden) card.style.display = 'none';
+
+        // زر GitHub اختياري
+        const githubLinkHtml = data.githubLink 
+            ? `<a href="${data.githubLink}" target="_blank" class="project-link github-link"><i class="fab fa-github"></i> Code</a>` 
+            : '';
 
         card.innerHTML = `
             <div class="project-img">
@@ -64,9 +74,10 @@ db.collection("projects").orderBy("createdAt", "desc").onSnapshot(snapshot => {
             <div class="project-info">
                 <h3>${data.title}</h3>
                 <p>${data.description}</p>
-                <div class="project-tech">${techStack}</div>
-                <div class="project-links-container">
+                <div class="project-tech" style="display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0;">${techStack}</div>
+                <div class="project-links-container" style="display: flex; gap: 15px; align-items: center; margin-top: 15px;">
                     <a href="${data.demoLink}" target="_blank" class="project-link">Live Demo <i class="fas fa-arrow-right"></i></a>
+                    ${githubLinkHtml}
                 </div>
             </div>
         `;
@@ -104,66 +115,70 @@ if (toggleProjectsBtn) {
 // Mobile Menu
 const mobileMenuBtn = document.getElementById('mobile-menu');
 const navLinksList = document.getElementById('nav-links');
-mobileMenuBtn.addEventListener('click', () => {
-    mobileMenuBtn.classList.toggle('is-active');
-    navLinksList.classList.toggle('active');
-});
+if (mobileMenuBtn) {
+    mobileMenuBtn.addEventListener('click', () => {
+        mobileMenuBtn.classList.toggle('is-active');
+        navLinksList.classList.toggle('active');
+    });
+}
 
 document.querySelectorAll('.nav-links a').forEach(link => {
     link.addEventListener('click', () => {
-        mobileMenuBtn.classList.remove('is-active');
-        navLinksList.classList.remove('active');
+        if (mobileMenuBtn) mobileMenuBtn.classList.remove('is-active');
+        if (navLinksList) navLinksList.classList.remove('active');
     });
 });
 
 // Contact Form Logic
 const form = document.getElementById('my-contact-form');
 const modal = document.getElementById('thanks-modal');
-const modalTitle = modal.querySelector('h3');
-const modalDesc = modal.querySelector('p');
-const submitBtn = document.getElementById('btn-submit-text');
 const MAX_DAILY_MESSAGES = 3;
 
-form.addEventListener('submit', function(event) {
-    event.preventDefault();
-    const honeypot = document.getElementById('honeypot').value;
-    if (honeypot) return;
+if (form) {
+    form.addEventListener('submit', function(event) {
+        event.preventDefault();
+        const honeypot = document.getElementById('honeypot').value;
+        if (honeypot) return;
 
-    const today = new Date().toISOString().split('T')[0];
-    let savedData = JSON.parse(localStorage.getItem('userMsgLimit')) || { count: 0, date: today };
+        const today = new Date().toISOString().split('T')[0];
+        let savedData = JSON.parse(localStorage.getItem('userMsgLimit')) || { count: 0, date: today };
 
-    if (savedData.date !== today) savedData = { count: 0, date: today };
+        if (savedData.date !== today) savedData = { count: 0, date: today };
 
-    if (savedData.count >= MAX_DAILY_MESSAGES) {
-        showLimitReachedModal();
-        form.reset();
-        return;
-    }
+        if (savedData.count >= MAX_DAILY_MESSAGES) {
+            showLimitReachedModal();
+            form.reset();
+            return;
+        }
 
-    setSubmittingState(true);
+        setSubmittingState(true);
 
-    db.collection("messages").add({
-        name: document.getElementById('user_name').value,
-        email: document.getElementById('user_email').value,
-        message: document.getElementById('user_message').value,
-        timestamp: firebase.firestore.FieldValue.serverTimestamp()
-    })
-    .then(() => {
-        savedData.count += 1;
-        localStorage.setItem('userMsgLimit', JSON.stringify(savedData));
-        showSuccessModal(MAX_DAILY_MESSAGES - savedData.count);
-        form.reset();
-        setSubmittingState(false);
-    })
-    .catch((error) => {
-        console.error("Error sending message: ", error);
-        alert("Something went wrong, please try again!");
-        setSubmittingState(false);
+        db.collection("messages").add({
+            name: document.getElementById('user_name').value,
+            email: document.getElementById('user_email').value,
+            message: document.getElementById('user_message').value,
+            timestamp: firebase.firestore.FieldValue.serverTimestamp()
+        })
+        .then(() => {
+            savedData.count += 1;
+            localStorage.setItem('userMsgLimit', JSON.stringify(savedData));
+            showSuccessModal(MAX_DAILY_MESSAGES - savedData.count);
+            form.reset();
+            setSubmittingState(false);
+        })
+        .catch((error) => {
+            console.error("Error sending message: ", error);
+            alert("Something went wrong, please try again!");
+            setSubmittingState(false);
+        });
     });
-});
+}
 
-function closeModal() { modal.classList.remove('active'); }
+function closeModal() { if (modal) modal.classList.remove('active'); }
+
 function setSubmittingState(isSubmitting) {
+    const submitBtn = document.getElementById('btn-submit-text');
+    if (!submitBtn) return;
     if (isSubmitting) {
         submitBtn.innerHTML = "Sending... <i class='fas fa-spinner fa-spin'></i>";
         submitBtn.style.opacity = "0.7";
@@ -176,16 +191,24 @@ function setSubmittingState(isSubmitting) {
 }
 
 function showSuccessModal(remaining) {
-    modalTitle.textContent = "Thanks!";
-    modalDesc.textContent = remaining > 0 
-        ? `Thank you for contacting us. We will get back to you soon. (${remaining} message(s) left today)`
-        : "Thank you for contacting us. You have reached your daily limit of 3 messages.";
+    if (!modal) return;
+    const modalTitle = modal.querySelector('h3');
+    const modalDesc = modal.querySelector('p');
+    if (modalTitle) modalTitle.textContent = "Thanks!";
+    if (modalDesc) {
+        modalDesc.textContent = remaining > 0 
+            ? `Thank you for contacting us. We will get back to you soon. (${remaining} message(s) left today)`
+            : "Thank you for contacting us. You have reached your daily limit of 3 messages.";
+    }
     modal.classList.add('active');
 }
 
 function showLimitReachedModal() {
-    modalTitle.textContent = "Daily Limit Reached";
-    modalDesc.textContent = "You have already sent 3 messages today. Please try again tomorrow!";
+    if (!modal) return;
+    const modalTitle = modal.querySelector('h3');
+    const modalDesc = modal.querySelector('p');
+    if (modalTitle) modalTitle.textContent = "Daily Limit Reached";
+    if (modalDesc) modalDesc.textContent = "You have already sent 3 messages today. Please try again tomorrow!";
     modal.classList.add('active');
 }
 
