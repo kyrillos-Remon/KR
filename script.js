@@ -3,11 +3,9 @@ document.body.style.overflow = 'hidden';
 
 window.addEventListener('load', () => {
     const loader = document.getElementById('intro-loader');
-    
     setTimeout(() => {
         if (loader) {
             loader.classList.add('active');
-            
             setTimeout(() => {
                 loader.remove();
                 document.documentElement.style.overflow = '';
@@ -25,15 +23,87 @@ const firebaseConfig = {
     messagingSenderId: "274277525849",
     appId: "1:274277525849:web:bcd0d4111a22164aa30448"
 };
-
-if (typeof firebase !== 'undefined') {
-    firebase.initializeApp(firebaseConfig);
-}
+firebase.initializeApp(firebaseConfig);
 const db = firebase.firestore();
 
+// Fetch Projects Dynamically from Firebase
+const portfolioContainer = document.getElementById('portfolio-container');
+const projectsCountElement = document.getElementById('projects-count');
+const toggleWrapper = document.getElementById('toggle-wrapper');
+const toggleProjectsBtn = document.getElementById('toggle-projects-btn');
+
+const INITIAL_PROJECTS_COUNT = 2;
+
+db.collection("projects").orderBy("createdAt", "desc").onSnapshot(snapshot => {
+    if (!portfolioContainer) return;
+    portfolioContainer.innerHTML = '';
+
+    if (projectsCountElement) {
+        projectsCountElement.textContent = snapshot.docs.length + "+";
+    }
+
+    if (snapshot.empty) {
+        portfolioContainer.innerHTML = '<p style="text-align: center; grid-column: 1/-1; color: #888;">No projects added yet.</p>';
+        if (toggleWrapper) toggleWrapper.style.display = 'none';
+        return;
+    }
+
+    snapshot.docs.forEach((doc, index) => {
+        const data = doc.data();
+        const techStack = data.tech ? data.tech.split(',').map(t => `<span>${t.trim()}</span>`).join('') : '';
+        const isHidden = index >= INITIAL_PROJECTS_COUNT;
+
+        const card = document.createElement('div');
+        card.className = `project-card ${isHidden ? 'hidden-project' : ''}`;
+        if (isHidden) card.style.display = 'none';
+
+        card.innerHTML = `
+            <div class="project-img">
+                <img src="${data.image}" alt="${data.title}">
+            </div>
+            <div class="project-info">
+                <h3>${data.title}</h3>
+                <p>${data.description}</p>
+                <div class="project-tech">${techStack}</div>
+                <div class="project-links-container">
+                    <a href="${data.demoLink}" target="_blank" class="project-link">Live Demo <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+        `;
+
+        portfolioContainer.appendChild(card);
+    });
+
+    if (snapshot.docs.length > INITIAL_PROJECTS_COUNT) {
+        toggleWrapper.style.display = 'block';
+    } else {
+        toggleWrapper.style.display = 'none';
+    }
+});
+
+// Show More / Show Less Toggle Logic
+if (toggleProjectsBtn) {
+    toggleProjectsBtn.addEventListener('click', () => {
+        const hiddenProjects = document.querySelectorAll('.hidden-project');
+        const isExpanded = toggleProjectsBtn.getAttribute('data-expanded') === 'true';
+
+        hiddenProjects.forEach(proj => {
+            proj.style.display = isExpanded ? 'none' : 'flex';
+        });
+
+        if (isExpanded) {
+            toggleProjectsBtn.innerHTML = 'Show More <i class="fas fa-chevron-down"></i>';
+            toggleProjectsBtn.setAttribute('data-expanded', 'false');
+        } else {
+            toggleProjectsBtn.innerHTML = 'Show Less <i class="fas fa-chevron-up"></i>';
+            toggleProjectsBtn.setAttribute('data-expanded', 'true');
+        }
+    });
+}
+
+// Mobile Menu
 const mobileMenuBtn = document.getElementById('mobile-menu');
 const navLinksList = document.getElementById('nav-links');
-
 mobileMenuBtn.addEventListener('click', () => {
     mobileMenuBtn.classList.toggle('is-active');
     navLinksList.classList.toggle('active');
@@ -46,26 +116,23 @@ document.querySelectorAll('.nav-links a').forEach(link => {
     });
 });
 
+// Contact Form Logic
 const form = document.getElementById('my-contact-form');
 const modal = document.getElementById('thanks-modal');
 const modalTitle = modal.querySelector('h3');
 const modalDesc = modal.querySelector('p');
 const submitBtn = document.getElementById('btn-submit-text');
-
 const MAX_DAILY_MESSAGES = 3;
 
 form.addEventListener('submit', function(event) {
     event.preventDefault();
-
     const honeypot = document.getElementById('honeypot').value;
     if (honeypot) return;
 
     const today = new Date().toISOString().split('T')[0];
     let savedData = JSON.parse(localStorage.getItem('userMsgLimit')) || { count: 0, date: today };
 
-    if (savedData.date !== today) {
-        savedData = { count: 0, date: today };
-    }
+    if (savedData.date !== today) savedData = { count: 0, date: today };
 
     if (savedData.count >= MAX_DAILY_MESSAGES) {
         showLimitReachedModal();
@@ -84,10 +151,7 @@ form.addEventListener('submit', function(event) {
     .then(() => {
         savedData.count += 1;
         localStorage.setItem('userMsgLimit', JSON.stringify(savedData));
-
-        const remaining = MAX_DAILY_MESSAGES - savedData.count;
-        showSuccessModal(remaining);
-        
+        showSuccessModal(MAX_DAILY_MESSAGES - savedData.count);
         form.reset();
         setSubmittingState(false);
     })
@@ -98,10 +162,7 @@ form.addEventListener('submit', function(event) {
     });
 });
 
-function closeModal() {
-    modal.classList.remove('active');
-}
-
+function closeModal() { modal.classList.remove('active'); }
 function setSubmittingState(isSubmitting) {
     if (isSubmitting) {
         submitBtn.innerHTML = "Sending... <i class='fas fa-spinner fa-spin'></i>";
@@ -116,11 +177,9 @@ function setSubmittingState(isSubmitting) {
 
 function showSuccessModal(remaining) {
     modalTitle.textContent = "Thanks!";
-    if (remaining > 0) {
-        modalDesc.textContent = `Thank you for contacting us. We will get back to you soon. (You can send ${remaining} more message${remaining > 1 ? 's' : ''} today)`;
-    } else {
-        modalDesc.textContent = "Thank you for contacting us. You have reached your daily limit of 3 messages for today.";
-    }
+    modalDesc.textContent = remaining > 0 
+        ? `Thank you for contacting us. We will get back to you soon. (${remaining} message(s) left today)`
+        : "Thank you for contacting us. You have reached your daily limit of 3 messages.";
     modal.classList.add('active');
 }
 
@@ -130,14 +189,9 @@ function showLimitReachedModal() {
     modal.classList.add('active');
 }
 
+// Scroll Intersection Observer
 const sections = document.querySelectorAll('section');
 const navLi = document.querySelectorAll('nav .nav-links li a');
-
-const navObserverOptions = {
-    root: null,
-    rootMargin: '-50% 0px -50% 0px',
-    threshold: 0
-};
 
 const navObserver = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
@@ -145,21 +199,13 @@ const navObserver = new IntersectionObserver((entries) => {
             const id = entry.target.getAttribute('id');
             navLi.forEach(a => {
                 a.classList.remove('active');
-                if (a.getAttribute('href') === `#${id}`) {
-                    a.classList.add('active');
-                }
+                if (a.getAttribute('href') === `#${id}`) a.classList.add('active');
             });
         }
     });
-}, navObserverOptions);
+}, { rootMargin: '-50% 0px -50% 0px' });
 
 sections.forEach(section => navObserver.observe(section));
-
-const revealObserverOptions = {
-    root: null,
-    threshold: 0.15,
-    rootMargin: "0px 0px -100px 0px"
-};
 
 const revealObserver = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
@@ -168,7 +214,6 @@ const revealObserver = new IntersectionObserver((entries) => {
             revealObserver.unobserve(entry.target);
         }
     });
-}, revealObserverOptions);
+}, { threshold: 0.15, rootMargin: "0px 0px -100px 0px" });
 
-const revealSections = document.querySelectorAll('.reveal');
-revealSections.forEach(section => revealObserver.observe(section));
+document.querySelectorAll('.reveal').forEach(section => revealObserver.observe(section));
