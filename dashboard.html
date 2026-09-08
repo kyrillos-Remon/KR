@@ -260,20 +260,20 @@
 
                 snapshot.forEach(doc => {
                     const data = doc.data();
-                    const techStack = data.tech ? data.tech.split(',').map(t => `<span>${t.trim()}</span>`).join('') : '';
-                    const githubBtn = data.githubLink ? `<a href="${data.githubLink}" target="_blank" class="btn-action github" title="GitHub Code"><i class="fab fa-github"></i></a>` : '';
+                    const techStack = data.tech ? data.tech.split(',').map(t => `<span>${escapeHtml(t.trim())}</span>`).join('') : '';
+                    const githubBtn = data.githubLink ? `<a href="${escapeHtml(data.githubLink)}" target="_blank" class="btn-action github" title="GitHub Code"><i class="fab fa-github"></i></a>` : '';
 
                     const card = document.createElement('div');
                     card.className = 'dash-project-card';
                     card.innerHTML = `
                         <div>
-                            <div class="dash-project-img"><img src="${data.image}" alt="${data.title}"></div>
+                            <div class="dash-project-img"><img src="${escapeHtml(data.image)}" alt="${escapeHtml(data.title)}"></div>
                             <h3>${escapeHtml(data.title)}</h3>
                             <p style="font-size: 12px; color: #aaa; margin-top: 5px;">${escapeHtml(data.description)}</p>
                             <div class="dash-tech">${techStack}</div>
                         </div>
                         <div class="project-actions">
-                            <a href="${data.demoLink}" target="_blank" class="btn-action reply" title="Live Demo"><i class="fas fa-external-link-alt"></i></a>
+                            <a href="${escapeHtml(data.demoLink)}" target="_blank" class="btn-action reply" title="Live Demo"><i class="fas fa-external-link-alt"></i></a>
                             ${githubBtn}
                             <button class="btn-action delete" onclick="deleteProject('${doc.id}')" title="Delete Project"><i class="fas fa-trash-alt"></i></button>
                         </div>
