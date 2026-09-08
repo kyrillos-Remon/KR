@@ -68,6 +68,7 @@
         
         .btn-action { width: 38px; height: 38px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.05); color: #aaa; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 14px; transition: 0.2s; text-decoration: none; }
         .btn-action.reply:hover { background: #3b82f6; color: #fff; border-color: #3b82f6; }
+        .btn-action.github:hover { background: #a855f7; color: #fff; border-color: #a855f7; }
         .btn-action.delete:hover { background: #ef4444; color: #fff; border-color: #ef4444; }
 
         .empty-state { text-align: center; padding: 40px 20px; grid-column: 1 / -1; color: #666; }
@@ -182,7 +183,6 @@
                     </div>
                 </div>
 
-                <!-- Form to Add New Project -->
                 <div class="add-project-card">
                     <h2 class="section-title"><i class="fas fa-plus-circle"></i> Add New Project</h2>
                     <form id="add-project-form">
@@ -200,6 +200,10 @@
                             <div class="input-group">
                                 <label>Live Demo Link</label>
                                 <input type="url" id="p-demo" placeholder="https://..." required>
+                            </div>
+                            <div class="input-group">
+                                <label>GitHub Repository Link (Optional)</label>
+                                <input type="url" id="p-github" placeholder="https://github.com/...">
                             </div>
                             <div class="input-group">
                                 <label>Tech Stack (comma separated)</label>
@@ -223,13 +227,13 @@
 
             document.getElementById('logout-btn').addEventListener('click', () => auth.signOut());
 
-            // Add Project Form Event
             document.getElementById('add-project-form').addEventListener('submit', (e) => {
                 e.preventDefault();
                 db.collection("projects").add({
                     title: document.getElementById('p-title').value.trim(),
                     image: document.getElementById('p-image').value.trim(),
                     demoLink: document.getElementById('p-demo').value.trim(),
+                    githubLink: document.getElementById('p-github').value.trim(),
                     tech: document.getElementById('p-tech').value.trim(),
                     description: document.getElementById('p-desc').value.trim(),
                     createdAt: firebase.firestore.FieldValue.serverTimestamp()
@@ -257,6 +261,7 @@
                 snapshot.forEach(doc => {
                     const data = doc.data();
                     const techStack = data.tech ? data.tech.split(',').map(t => `<span>${t.trim()}</span>`).join('') : '';
+                    const githubBtn = data.githubLink ? `<a href="${data.githubLink}" target="_blank" class="btn-action github" title="GitHub Code"><i class="fab fa-github"></i></a>` : '';
 
                     const card = document.createElement('div');
                     card.className = 'dash-project-card';
@@ -269,6 +274,7 @@
                         </div>
                         <div class="project-actions">
                             <a href="${data.demoLink}" target="_blank" class="btn-action reply" title="Live Demo"><i class="fas fa-external-link-alt"></i></a>
+                            ${githubBtn}
                             <button class="btn-action delete" onclick="deleteProject('${doc.id}')" title="Delete Project"><i class="fas fa-trash-alt"></i></button>
                         </div>
                     `;
