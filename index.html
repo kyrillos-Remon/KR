@@ -106,7 +106,7 @@
                         <p>Years Experience</p>
                     </div>
                     <div class="info-box">
-                        <h3>10+</h3>
+                        <h3 id="projects-count">0</h3>
                         <p>Completed Projects</p>
                     </div>
                 </div>
@@ -172,64 +172,14 @@
             <h2>Featured <span class="gradient-text">Projects</span></h2>
             <p>Some of the landing pages and interfaces I have crafted.</p>
         </div>
-        <div class="portfolio-grid">
-            <div class="project-card">
-                <div class="project-img">
-                    <img src="andria-mounir-home.jpeg" alt="Andria Mounir Project">
-                </div>
-                <div class="project-info">
-                    <h3>Andria Mounir - Personal Portfolio</h3>
-                    <p>A sleek dynamic portfolio tailored for a Graphic Designer & Video Editor, featuring a dark visual-first interface, interactive media showcase, smooth motion effects, and responsive design to highlight creative works.</p>
-                    <div class="project-tech" style="margin: 10px 0; display: flex; gap: 8px; flex-wrap: wrap;">
-                        <span style="background: rgba(168, 85, 247, 0.1); color: #a855f7; padding: 4px 10px; border-radius: 12px; font-size: 12px; font-weight: 600;">HTML5</span>
-                        <span style="background: rgba(168, 85, 247, 0.1); color: #a855f7; padding: 4px 10px; border-radius: 12px; font-size: 12px; font-weight: 600;">CSS3</span>
-                        <span style="background: rgba(168, 85, 247, 0.1); color: #a855f7; padding: 4px 10px; border-radius: 12px; font-size: 12px; font-weight: 600;">JavaScript</span>
-                    </div>
-                    <div class="project-links-container">
-                        <a href="https://github.com/kyrillos-Remon/Andria-Mounir" target="_blank" class="project-link">View Code <i class="fab fa-github"></i></a>
-                        <a href="https://andria-mounir.vercel.app" target="_blank" class="project-link">Live Demo <i class="fas fa-arrow-right"></i></a>
-                    </div>
-                </div>
-            </div>
+        
+        <!-- الحاوية فارغة سيتم ملؤها تلقائياً من الفايربيس -->
+        <div class="portfolio-grid" id="portfolio-container">
+            <p style="text-align: center; grid-column: 1/-1; color: #888;">Loading projects...</p>
+        </div>
 
-            <div class="project-card">
-                <div class="project-img">
-                    <img src="coach-nover-home.jpeg" alt="COACH NOVER Home Section">
-                </div>
-                <div class="project-info">
-                    <h3>COACH NOVER - Fitness Platform</h3>
-                    <p>A modern and responsive fitness coaching platform featuring customized training plans, interactive workout schedules, and direct personal trainer consultation interfaces.</p>
-                    <div class="project-tech" style="margin: 10px 0; display: flex; gap: 8px; flex-wrap: wrap;">
-                        <span style="background: rgba(168, 85, 247, 0.1); color: #a855f7; padding: 4px 10px; border-radius: 12px; font-size: 12px; font-weight: 600;">HTML5</span>
-                        <span style="background: rgba(168, 85, 247, 0.1); color: #a855f7; padding: 4px 10px; border-radius: 12px; font-size: 12px; font-weight: 600;">CSS3</span>
-                        <span style="background: rgba(168, 85, 247, 0.1); color: #a855f7; padding: 4px 10px; border-radius: 12px; font-size: 12px; font-weight: 600;">JavaScript</span>
-                    </div>
-                    <div class="project-links-container">
-                        <a href="https://github.com/kyrillos-Remon/COACH-NOVER" target="_blank" class="project-link">View Code <i class="fab fa-github"></i></a>
-                        <a href="https://coach-nover.vercel.app/" target="_blank" class="project-link">Live Demo <i class="fas fa-arrow-right"></i></a>
-                    </div>
-                </div>
-            </div>
-
-            <div class="project-card">
-                <div class="project-img">
-                    <img src="https://images.unsplash.com/photo-1545241047-6083a3684587?auto=format&fit=crop&w=800&q=80" alt="Greenery Co.">
-                </div>
-                <div class="project-info">
-                    <h3>Greenery Co. - E-Commerce Concept</h3>
-                    <p>A fully responsive plant shop concept with an interactive side-drawer shopping cart, local storage persistence, smooth scrolling, and custom animations.</p>
-                    <div class="project-tech" style="margin: 10px 0; display: flex; gap: 8px; flex-wrap: wrap;">
-                        <span style="background: rgba(168, 85, 247, 0.1); color: #a855f7; padding: 4px 10px; border-radius: 12px; font-size: 12px; font-weight: 600;">HTML5</span>
-                        <span style="background: rgba(168, 85, 247, 0.1); color: #a855f7; padding: 4px 10px; border-radius: 12px; font-size: 12px; font-weight: 600;">CSS3</span>
-                        <span style="background: rgba(168, 85, 247, 0.1); color: #a855f7; padding: 4px 10px; border-radius: 12px; font-size: 12px; font-weight: 600;">JavaScript</span>
-                    </div>
-                    <div class="project-links-container">
-                        <a href="https://github.com/kyrillos-Remon/greenery-shop" target="_blank" class="project-link">View Code <i class="fab fa-github"></i></a>
-                        <a href="https://kyrillos-remon.github.io/greenery-shop/" target="_blank" class="project-link">Live Demo <i class="fas fa-arrow-right"></i></a>
-                    </div>
-                </div>
-            </div>
-
+        <div class="toggle-projects-wrapper" id="toggle-wrapper" style="text-align: center; margin-top: 40px; display: none;">
+            <button id="toggle-projects-btn" class="btn-secondary">Show More <i class="fas fa-chevron-down"></i></button>
         </div>
     </section>
 
@@ -273,6 +223,9 @@
             <a href="https://wa.me/201272301399" target="_blank"><i class="fab fa-whatsapp"></i></a>
         </div>
     </footer>
+
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
 
     <script src="script.js"></script>
 </body>
