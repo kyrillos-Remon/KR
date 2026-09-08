@@ -25,7 +25,10 @@ const firebaseConfig = {
     messagingSenderId: "274277525849",
     appId: "1:274277525849:web:bcd0d4111a22164aa30448"
 };
-firebase.initializeApp(firebaseConfig);
+
+if (typeof firebase !== 'undefined') {
+    firebase.initializeApp(firebaseConfig);
+}
 const db = firebase.firestore();
 
 const mobileMenuBtn = document.getElementById('mobile-menu');
