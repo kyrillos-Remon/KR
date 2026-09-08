@@ -72,8 +72,6 @@
 
     <div class="glow-bg glow-purple"></div>
     <div class="glow-bg glow-blue"></div>
-
-    <!-- شاشة التسجيل هي الوحيدة المتاحة بالصفحة البداية -->
     <div id="login-screen">
         <div class="login-card">
             <h2>Admin <span>Panel</span></h2>
@@ -91,8 +89,6 @@
             </form>
         </div>
     </div>
-
-    <!-- حاوية فارغة تماماً لن يُبنى بداخلها أي عنصر إلا بعد التحقق من الهوية -->
     <div id="dashboard-root"></div>
 
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
@@ -100,8 +96,7 @@
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
 
     <script>
-        const ADMIN_EMAIL = "your-actual-email@gmail.com"; // ضع بريدك الإلكتروني الحقيقي هنا
-
+        const ADMIN_EMAIL = "remonkero577@gmail.com"; 
         const firebaseConfig = {
             apiKey: "AIzaSyA97oVLYP7xzJWV0jyFVV5n2pwEGdpvLds",
             authDomain: "kyrillos-remon.firebaseapp.com",
@@ -132,7 +127,7 @@
                     auth.signOut();
                 }
                 loginScreen.style.display = 'flex';
-                dashboardRoot.innerHTML = ''; // تفريغ الصفحة بالكامل للحماية
+                dashboardRoot.innerHTML = '';
                 if (unsubscribeMessages) unsubscribeMessages();
             }
         });
@@ -159,7 +154,6 @@
                 });
         });
 
-        // بناء واجهة اللوحة بالكامل عبر JS بعد نجاح التسجيل فقط
         function renderDashboardLayout() {
             dashboardRoot.innerHTML = `
                 <header>
