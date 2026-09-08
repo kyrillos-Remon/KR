@@ -30,7 +30,7 @@
         .btn-glow { background: linear-gradient(135deg, #a855f7, #6366f1); color: #fff; border: none; padding: 14px; border-radius: 12px; font-weight: 600; cursor: pointer; transition: 0.3s; box-shadow: 0 6px 25px rgba(168, 85, 247, 0.4); width: 100%; font-size: 15px; margin-top: 10px; }
         .btn-glow:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(168, 85, 247, 0.6); }
 
-        #dashboard-content { display: none; padding: 40px 8%; z-index: 1; position: relative; max-width: 1400px; margin: 0 auto; }
+        #dashboard-root { padding: 40px 8%; z-index: 1; position: relative; max-width: 1400px; margin: 0 auto; }
         header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 40px; border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 20px; flex-wrap: wrap; gap: 20px; }
         header h1 { font-size: 2rem; font-weight: 700; }
         header h1 span { color: #a855f7; }
@@ -73,6 +73,7 @@
     <div class="glow-bg glow-purple"></div>
     <div class="glow-bg glow-blue"></div>
 
+    <!-- شاشة التسجيل هي الوحيدة المتاحة بالصفحة البداية -->
     <div id="login-screen">
         <div class="login-card">
             <h2>Admin <span>Panel</span></h2>
@@ -91,35 +92,16 @@
         </div>
     </div>
 
-    <div id="dashboard-content">
-        <header>
-            <h1>Admin <span>Dashboard</span></h1>
-            <div class="header-actions">
-                <span class="admin-tag"><i class="fas fa-shield-alt"></i> Kyrillos Remon</span>
-                <button class="btn-logout" id="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</button>
-            </div>
-        </header>
-
-        <div class="stats-grid">
-            <div class="stat-card">
-                <div class="stat-icon"><i class="fas fa-inbox"></i></div>
-                <div class="stat-info">
-                    <h3 id="total-messages">0</h3>
-                    <p>Total Received Messages</p>
-                </div>
-            </div>
-        </div>
-
-        <h2 class="section-title"><i class="fas fa-paper-plane"></i> Inbox Messages</h2>
-        <div class="messages-grid" id="messages-container">
-        </div>
-    </div>
+    <!-- حاوية فارغة تماماً لن يُبنى بداخلها أي عنصر إلا بعد التحقق من الهوية -->
+    <div id="dashboard-root"></div>
 
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
 
     <script>
+        const ADMIN_EMAIL = "your-actual-email@gmail.com"; // ضع بريدك الإلكتروني الحقيقي هنا
+
         const firebaseConfig = {
             apiKey: "AIzaSyA97oVLYP7xzJWV0jyFVV5n2pwEGdpvLds",
             authDomain: "kyrillos-remon.firebaseapp.com",
@@ -133,23 +115,24 @@
         const db = firebase.firestore();
 
         const loginScreen = document.getElementById('login-screen');
-        const dashboardContent = document.getElementById('dashboard-content');
+        const dashboardRoot = document.getElementById('dashboard-root');
         const loginForm = document.getElementById('login-form');
-        const messagesContainer = document.getElementById('messages-container');
-        const totalMessagesElement = document.getElementById('total-messages');
         const btnLogin = document.getElementById('btn-login');
 
         let unsubscribeMessages = null;
 
         auth.onAuthStateChanged((user) => {
-            if (user) {
+            if (user && user.email === ADMIN_EMAIL) {
                 loginScreen.style.display = 'none';
-                dashboardContent.style.display = 'block';
+                renderDashboardLayout();
                 loadMessages();
             } else {
+                if (user && user.email !== ADMIN_EMAIL) {
+                    alert("Unauthorized Access!");
+                    auth.signOut();
+                }
                 loginScreen.style.display = 'flex';
-                dashboardContent.style.display = 'none';
-                messagesContainer.innerHTML = '';
+                dashboardRoot.innerHTML = ''; // تفريغ الصفحة بالكامل للحماية
                 if (unsubscribeMessages) unsubscribeMessages();
             }
         });
@@ -159,6 +142,11 @@
             const emailInput = document.getElementById('admin-email').value.trim();
             const passwordInput = document.getElementById('admin-password').value.trim();
 
+            if (emailInput !== ADMIN_EMAIL) {
+                alert("Access Denied: Not an admin account.");
+                return;
+            }
+
             btnLogin.innerText = "Authenticating...";
 
             auth.signInWithEmailAndPassword(emailInput, passwordInput)
@@ -166,17 +154,47 @@
                     btnLogin.innerHTML = `Access Dashboard <i class="fas fa-arrow-right" style="margin-left: 8px;"></i>`;
                 })
                 .catch((error) => {
-                    alert("Access Denied: " + error.message);
+                    alert("Authentication Failed: " + error.message);
                     btnLogin.innerHTML = `Access Dashboard <i class="fas fa-arrow-right" style="margin-left: 8px;"></i>`;
                 });
         });
 
-        document.getElementById('logout-btn').addEventListener('click', () => {
-            auth.signOut();
-        });
+        // بناء واجهة اللوحة بالكامل عبر JS بعد نجاح التسجيل فقط
+        function renderDashboardLayout() {
+            dashboardRoot.innerHTML = `
+                <header>
+                    <h1>Admin <span>Dashboard</span></h1>
+                    <div class="header-actions">
+                        <span class="admin-tag"><i class="fas fa-shield-alt"></i> Kyrillos Remon</span>
+                        <button class="btn-logout" id="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</button>
+                    </div>
+                </header>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fas fa-inbox"></i></div>
+                        <div class="stat-info">
+                            <h3 id="total-messages">0</h3>
+                            <p>Total Received Messages</p>
+                        </div>
+                    </div>
+                </div>
+
+                <h2 class="section-title"><i class="fas fa-paper-plane"></i> Inbox Messages</h2>
+                <div class="messages-grid" id="messages-container"></div>
+            `;
+
+            document.getElementById('logout-btn').addEventListener('click', () => {
+                auth.signOut();
+            });
+        }
 
         function loadMessages() {
+            const messagesContainer = document.getElementById('messages-container');
+            const totalMessagesElement = document.getElementById('total-messages');
+
             unsubscribeMessages = db.collection("messages").orderBy("timestamp", "desc").onSnapshot((snapshot) => {
+                if (!messagesContainer) return;
                 messagesContainer.innerHTML = '';
                 totalMessagesElement.textContent = snapshot.docs.length;
 
