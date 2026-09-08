@@ -299,7 +299,8 @@ nav {
     border-radius: 50px;
     font-size: 13px;
     font-weight: 600;
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
     margin-bottom: 25px;
 }
 
@@ -328,6 +329,26 @@ nav {
     display: flex;
     justify-content: center;
     gap: 20px;
+}
+
+.hero-tools {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 30px;
+}
+
+.tool-tag {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border-color);
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    gap: 6px;
 }
 
 .btn-primary {
@@ -396,6 +417,7 @@ nav {
     justify-content: center;
     animation: softPulse 4s infinite ease-in-out;
     transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    overflow: hidden;
 }
 
 .avatar-glow:hover {
@@ -427,6 +449,56 @@ nav {
 .info-box p {
     font-size: 14px;
     color: var(--text-muted);
+}
+
+.services-section {
+    padding: 100px 8%;
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+}
+
+.service-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    padding: 40px 30px;
+    border-radius: 16px;
+    backdrop-filter: blur(8px);
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.service-icon {
+    font-size: 26px;
+    color: var(--primary-glow);
+    margin-bottom: 20px;
+    background: rgba(168, 85, 247, 0.1);
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+}
+
+.service-card h3 {
+    font-size: 20px;
+    margin-bottom: 12px;
+    font-weight: 600;
+}
+
+.service-card p {
+    color: var(--text-muted);
+    font-size: 14.5px;
+    line-height: 1.6;
+}
+
+.service-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(168, 85, 247, 0.3);
+    box-shadow: 0 10px 30px rgba(168, 85, 247, 0.08);
 }
 
 .features-section {
@@ -654,6 +726,30 @@ nav {
     transform: translateX(4px);
 }
 
+.whatsapp-float {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 55px;
+    height: 55px;
+    background-color: #25d366;
+    color: #fff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4);
+    z-index: 999;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.whatsapp-float:hover {
+    transform: scale(1.1);
+    box-shadow: 0 10px 25px rgba(37, 211, 102, 0.6);
+}
+
 .contact-container {
     max-width: 600px;
     margin: 0 auto;
@@ -869,7 +965,7 @@ footer p {
         font-size: 14px;
     }
 
-    .about-section, .skills-section, .portfolio-section, .contact-section, .features-section {
+    .about-section, .services-section, .skills-section, .portfolio-section, .contact-section, .features-section {
         padding: 60px 6%;
     }
 
@@ -891,10 +987,10 @@ footer p {
     .about-info {
         flex-direction: row;
         justify-content: center;
-        gap: 30px;
+        gap: 20px;
     }
 
-    .skills-grid, .features-grid {
+    .skills-grid, .services-grid, .features-grid {
         grid-template-columns: 1fr;
         gap: 20px;
     }
@@ -924,5 +1020,13 @@ footer p {
 
     .footer-socials a {
         margin-left: 0;
+    }
+
+    .whatsapp-float {
+        bottom: 20px;
+        right: 20px;
+        width: 48px;
+        height: 48px;
+        font-size: 24px;
     }
 }
