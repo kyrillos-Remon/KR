@@ -1,3 +1,8 @@
+function escapeHtml(str) {
+    if (!str) return '';
+    return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+
 document.documentElement.style.overflow = 'hidden';
 document.body.style.overflow = 'hidden';
 
@@ -51,7 +56,7 @@ db.collection("projects").orderBy("createdAt", "desc").onSnapshot(snapshot => {
         const data = doc.data();
 
         const techStack = data.tech 
-            ? data.tech.split(',').map(t => `<span class="tech-tag">${t.trim()}</span>`).join(' ') 
+            ? data.tech.split(',').map(t => `<span class="tech-tag">${escapeHtml(t.trim())}</span>`).join(' ') 
             : '';
 
         const isHidden = index >= INITIAL_PROJECTS_COUNT;
@@ -61,19 +66,19 @@ db.collection("projects").orderBy("createdAt", "desc").onSnapshot(snapshot => {
         if (isHidden) card.style.display = 'none';
 
         const githubLinkHtml = data.githubLink 
-            ? `<a href="${data.githubLink}" target="_blank" class="project-link github-link"><i class="fab fa-github"></i> Code</a>` 
+            ? `<a href="${escapeHtml(data.githubLink)}" target="_blank" class="project-link github-link"><i class="fab fa-github"></i> Code</a>` 
             : '';
 
         card.innerHTML = `
             <div class="project-img">
-                <img src="${data.image}" alt="${data.title}">
+                <img src="${escapeHtml(data.image)}" alt="${escapeHtml(data.title)}">
             </div>
             <div class="project-info">
-                <h3>${data.title}</h3>
-                <p>${data.description}</p>
+                <h3>${escapeHtml(data.title)}</h3>
+                <p>${escapeHtml(data.description)}</p>
                 <div class="project-tech" style="display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0;">${techStack}</div>
                 <div class="project-links-container" style="display: flex; gap: 15px; align-items: center; margin-top: 15px;">
-                    <a href="${data.demoLink}" target="_blank" class="project-link">Live Demo <i class="fas fa-arrow-right"></i></a>
+                    <a href="${escapeHtml(data.demoLink)}" target="_blank" class="project-link">Live Demo <i class="fas fa-arrow-right"></i></a>
                     ${githubLinkHtml}
                 </div>
             </div>
@@ -116,6 +121,13 @@ if (mobileMenuBtn) {
         navLinksList.classList.toggle('active');
     });
 }
+
+document.addEventListener('click', (e) => {
+    if (mobileMenuBtn && navLinksList && !mobileMenuBtn.contains(e.target) && !navLinksList.contains(e.target)) {
+        mobileMenuBtn.classList.remove('is-active');
+        navLinksList.classList.remove('active');
+    }
+});
 
 document.querySelectorAll('.nav-links a').forEach(link => {
     link.addEventListener('click', () => {
