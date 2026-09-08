@@ -39,7 +39,7 @@
     <link rel="apple-touch-icon" sizes="180x180" href="kr2.png">
     <link rel="shortcut icon" href="kr2.png">
 
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght=300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="style.css">
 
@@ -70,6 +70,7 @@
         <ul class="nav-links" id="nav-links">
             <li><a href="#home" class="active">Home</a></li>
             <li><a href="#about">About</a></li>
+            <li><a href="#services">Services</a></li>
             <li><a href="#features">Features</a></li>
             <li><a href="#skills">Skills</a></li>
             <li><a href="#work">Work</a></li>
@@ -80,12 +81,18 @@
 
     <section class="hero reveal" id="home">
         <div class="hero-content">
-            <span class="badge">Available for Work</span>
+            <span class="badge"><i class="fas fa-circle" style="font-size: 8px; margin-right: 6px; color: #10b981;"></i> Available for Work</span>
             <h1>Hi, I'm a <span class="gradient-text">Front-End</span> Developer</h1>
-            <p>I build modern, clean, and highly responsive web interfaces.</p>
+            <p>I build modern, clean, and highly responsive web interfaces that bring your vision to life.</p>
             <div class="hero-buttons">
-                <a href="#work" class="btn-primary">Explore My Work</a>
+                <a href="#work" class="btn-primary">Explore My Work <i class="fas fa-arrow-right"></i></a>
                 <a href="#contact" class="btn-secondary">Contact Me</a>
+            </div>
+            <div class="hero-tools">
+                <span class="tool-tag"><i class="fab fa-html5"></i> HTML5</span>
+                <span class="tool-tag"><i class="fab fa-css3-alt"></i> CSS3</span>
+                <span class="tool-tag"><i class="fab fa-js"></i> JavaScript</span>
+                <span class="tool-tag"><i class="fab fa-python"></i> Python</span>
             </div>
         </div>
     </section>
@@ -94,7 +101,7 @@
         <div class="about-container">
             <div class="about-img">
                 <div class="avatar-glow">
-                    <img src="kr.jpeg" alt="Kyrillos Remon" class="profile-img">
+                    <img src="kr2.png" alt="Kyrillos Remon" class="profile-img">
                 </div>
             </div>
             <div class="about-text">
@@ -109,7 +116,35 @@
                         <h3 id="projects-count">0</h3>
                         <p>Completed Projects</p>
                     </div>
+                    <div class="info-box">
+                        <h3>100%</h3>
+                        <p>Client Satisfaction</p>
+                    </div>
                 </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="services-section reveal" id="services">
+        <div class="section-header">
+            <h2>My <span class="gradient-text">Services</span></h2>
+            <p>Comprehensive web solutions tailored to meet your technical and creative goals.</p>
+        </div>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon"><i class="fas fa-laptop-code"></i></div>
+                <h3>Web Development</h3>
+                <p>Building responsive, interactive, and high-performance websites tailored to your brand identity.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon"><i class="fas fa-mobile-alt"></i></div>
+                <h3>Responsive Design</h3>
+                <p>Ensuring your website looks perfectly aligned and fully functional across all screen sizes and mobile devices.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon"><i class="fas fa-tachometer-alt"></i></div>
+                <h3>Performance Optimization</h3>
+                <p>Optimizing assets and structuring efficient code for ultra-fast loading speed and smooth navigation.</p>
             </div>
         </div>
     </section>
@@ -164,6 +199,16 @@
                 <h3>Python</h3>
                 <p>Backend & Scripting (Learning)</p>
             </div>
+            <div class="skill-card">
+                <i class="fas fa-fire" style="color: #ffca28;"></i>
+                <h3>Firebase</h3>
+                <p>Authentication & Firestore</p>
+            </div>
+            <div class="skill-card">
+                <i class="fab fa-git-alt" style="color: #f05032;"></i>
+                <h3>Git & GitHub</h3>
+                <p>Version Control & Collaboration</p>
+            </div>
         </div>
     </section>
 
@@ -214,6 +259,10 @@
             <button class="btn-primary" onclick="closeModal()">Close</button>
         </div>
     </div>
+
+    <a href="https://wa.me/201272301399" class="whatsapp-float" target="_blank" aria-label="WhatsApp Chat">
+        <i class="fab fa-whatsapp"></i>
+    </a>
 
     <footer>
         <p>&copy; 2026 Developer Portfolio. Built with Kyrillos <i class="fas fa-heart" style="color: #a855f7;"></i></p>
