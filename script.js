@@ -1,3 +1,10 @@
+// Remove Intro Loader on window load
+window.addEventListener('load', () => {
+    setTimeout(() => {
+        document.body.classList.add('loaded');
+    }, 2000);
+});
+
 // Dynamic Typewriter Effect
 const typewriterElement = document.getElementById('typewriter');
 const words = ["Front-End Developer", "UI/UX Enthusiast", "Web Performance Optimizer", "Python Explorer"];
@@ -31,25 +38,28 @@ function typeEffect() {
     setTimeout(typeEffect, typeSpeed);
 }
 
-document.addEventListener('DOMContentLoaded', () => {
-    typeEffect();
-});
-
 // Top Scroll Progress Bar Implementation
 window.addEventListener('scroll', () => {
     const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
     const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
     const scrolled = (winScroll / height) * 100;
     const progressBar = document.getElementById('scroll-progress');
-    if (progressBar) progressBar.style.width = scrolled + '%';
+    if (progressBar) {
+        progressBar.style.width = scrolled + '%';
+    }
 });
 
-// Vanilla Tilt JS Activation
-if (typeof VanillaTilt !== 'undefined') {
-    VanillaTilt.init(document.querySelectorAll("[data-tilt]"), {
-        max: 15,
-        speed: 400,
-        glare: true,
-        "max-glare": 0.2
-    });
-}
+// Initialize Functions On DOM Load
+document.addEventListener('DOMContentLoaded', () => {
+    typeEffect();
+
+    // Vanilla Tilt JS Activation
+    if (typeof VanillaTilt !== 'undefined') {
+        VanillaTilt.init(document.querySelectorAll("[data-tilt]"), {
+            max: 15,
+            speed: 400,
+            glare: true,
+            "max-glare": 0.2
+        });
+    }
+});
