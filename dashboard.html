@@ -24,8 +24,8 @@
 
         .input-group { margin-bottom: 20px; text-align: left; }
         .input-group label { display: block; font-size: 12px; color: #aaa; margin-bottom: 8px; font-weight: 500; }
-        .input-group input { width: 100%; padding: 14px 18px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 12px; color: #fff; outline: none; font-size: 14px; transition: 0.3s; }
-        .input-group input:focus { border-color: #a855f7; box-shadow: 0 0 20px rgba(168, 85, 247, 0.25); }
+        .input-group input, .input-group textarea { width: 100%; padding: 14px 18px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 12px; color: #fff; outline: none; font-size: 14px; transition: 0.3s; }
+        .input-group input:focus, .input-group textarea:focus { border-color: #a855f7; box-shadow: 0 0 20px rgba(168, 85, 247, 0.25); }
 
         .btn-glow { background: linear-gradient(135deg, #a855f7, #6366f1); color: #fff; border: none; padding: 14px; border-radius: 12px; font-weight: 600; cursor: pointer; transition: 0.3s; box-shadow: 0 6px 25px rgba(168, 85, 247, 0.4); width: 100%; font-size: 15px; margin-top: 10px; }
         .btn-glow:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(168, 85, 247, 0.6); }
@@ -50,28 +50,34 @@
         .section-title { font-size: 1.4rem; margin-bottom: 25px; display: flex; align-items: center; gap: 10px; }
         .section-title i { color: #a855f7; }
 
-        .messages-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 25px; }
-        .msg-card { background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 20px; padding: 25px; position: relative; transition: 0.3s; display: flex; flex-direction: column; justify-content: space-between; backdrop-filter: blur(10px); }
-        .msg-card:hover { transform: translateY(-5px); border-color: rgba(168, 85, 247, 0.4); box-shadow: 0 15px 35px rgba(0,0,0,0.5); }
-        .msg-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 15px; }
-        .msg-user h4 { font-size: 17px; color: #fff; font-weight: 600; }
-        .msg-user p { font-size: 13px; color: #a855f7; word-break: break-all; }
-        .msg-date { font-size: 11px; color: #666; background: rgba(255,255,255,0.05); padding: 4px 10px; border-radius: 10px; }
-        .msg-body { font-size: 14px; color: #ccc; line-height: 1.6; margin-bottom: 20px; background: rgba(0,0,0,0.25); padding: 15px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.03); white-space: pre-wrap; word-break: break-word; }
-        .msg-actions { display: flex; gap: 12px; justify-content: flex-end; }
+        .add-project-card { background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.08); padding: 30px; border-radius: 20px; margin-bottom: 40px; backdrop-filter: blur(10px); }
+        .form-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
+
+        .messages-grid, .projects-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 25px; margin-bottom: 50px; }
+        
+        .msg-card, .dash-project-card { background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 20px; padding: 25px; position: relative; transition: 0.3s; display: flex; flex-direction: column; justify-content: space-between; backdrop-filter: blur(10px); }
+        .msg-card:hover, .dash-project-card:hover { transform: translateY(-5px); border-color: rgba(168, 85, 247, 0.4); box-shadow: 0 15px 35px rgba(0,0,0,0.5); }
+        
+        .dash-project-img { height: 160px; width: 100%; border-radius: 12px; overflow: hidden; margin-bottom: 15px; }
+        .dash-project-img img { width: 100%; height: 100%; object-fit: cover; }
+
+        .dash-tech { display: flex; gap: 6px; flex-wrap: wrap; margin: 10px 0; }
+        .dash-tech span { background: rgba(168, 85, 247, 0.15); color: #a855f7; padding: 3px 8px; border-radius: 8px; font-size: 11px; font-weight: 600; }
+
+        .msg-actions, .project-actions { display: flex; gap: 12px; justify-content: flex-end; margin-top: 15px; }
         
         .btn-action { width: 38px; height: 38px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.05); color: #aaa; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 14px; transition: 0.2s; text-decoration: none; }
-        .btn-action.reply:hover { background: #3b82f6; color: #fff; border-color: #3b82f6; box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4); }
-        .btn-action.delete:hover { background: #ef4444; color: #fff; border-color: #ef4444; box-shadow: 0 4px 12px rgba(239, 68, 68, 0.4); }
+        .btn-action.reply:hover { background: #3b82f6; color: #fff; border-color: #3b82f6; }
+        .btn-action.delete:hover { background: #ef4444; color: #fff; border-color: #ef4444; }
 
-        .empty-state { text-align: center; padding: 60px 20px; grid-column: 1 / -1; color: #666; }
-        .empty-state i { font-size: 48px; margin-bottom: 15px; color: rgba(168, 85, 247, 0.3); }
+        .empty-state { text-align: center; padding: 40px 20px; grid-column: 1 / -1; color: #666; }
     </style>
 </head>
 <body>
 
     <div class="glow-bg glow-purple"></div>
     <div class="glow-bg glow-blue"></div>
+
     <div id="login-screen">
         <div class="login-card">
             <h2>Admin <span>Panel</span></h2>
@@ -89,6 +95,7 @@
             </form>
         </div>
     </div>
+
     <div id="dashboard-root"></div>
 
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
@@ -114,15 +121,15 @@
         const loginForm = document.getElementById('login-form');
         const btnLogin = document.getElementById('btn-login');
 
-        let unsubscribeMessages = null;
-
         auth.onAuthStateChanged((user) => {
             if (user && user.email === ADMIN_EMAIL) {
                 loginScreen.style.display = 'none';
                 renderDashboardLayout();
                 loadMessages();
+                loadProjects();
             } else {
-                window.location.href = "index.html";
+                loginScreen.style.display = 'flex';
+                dashboardRoot.innerHTML = '';
             }
         });
 
@@ -163,17 +170,110 @@
                         <div class="stat-icon"><i class="fas fa-inbox"></i></div>
                         <div class="stat-info">
                             <h3 id="total-messages">0</h3>
-                            <p>Total Received Messages</p>
+                            <p>Total Messages</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fas fa-briefcase"></i></div>
+                        <div class="stat-info">
+                            <h3 id="total-projects">0</h3>
+                            <p>Active Projects</p>
                         </div>
                     </div>
                 </div>
+
+                <!-- Form to Add New Project -->
+                <div class="add-project-card">
+                    <h2 class="section-title"><i class="fas fa-plus-circle"></i> Add New Project</h2>
+                    <form id="add-project-form">
+                        <div class="form-row">
+                            <div class="input-group">
+                                <label>Project Title</label>
+                                <input type="text" id="p-title" placeholder="e.g. Andria Mounir Portfolio" required>
+                            </div>
+                            <div class="input-group">
+                                <label>Image File / URL</label>
+                                <input type="text" id="p-image" placeholder="e.g. andria-mounir-home.jpeg or URL" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="input-group">
+                                <label>Live Demo Link</label>
+                                <input type="url" id="p-demo" placeholder="https://..." required>
+                            </div>
+                            <div class="input-group">
+                                <label>Tech Stack (comma separated)</label>
+                                <input type="text" id="p-tech" placeholder="HTML5, CSS3, JavaScript" required>
+                            </div>
+                        </div>
+                        <div class="input-group">
+                            <label>Description</label>
+                            <textarea id="p-desc" rows="3" placeholder="Brief project description..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn-glow" style="width: auto; padding: 12px 30px;"><i class="fas fa-upload"></i> Publish Project</button>
+                    </form>
+                </div>
+
+                <h2 class="section-title"><i class="fas fa-folder-open"></i> Live Portfolio Projects</h2>
+                <div class="projects-grid" id="projects-container"></div>
 
                 <h2 class="section-title"><i class="fas fa-paper-plane"></i> Inbox Messages</h2>
                 <div class="messages-grid" id="messages-container"></div>
             `;
 
-            document.getElementById('logout-btn').addEventListener('click', () => {
-                auth.signOut();
+            document.getElementById('logout-btn').addEventListener('click', () => auth.signOut());
+
+            // Add Project Form Event
+            document.getElementById('add-project-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                db.collection("projects").add({
+                    title: document.getElementById('p-title').value.trim(),
+                    image: document.getElementById('p-image').value.trim(),
+                    demoLink: document.getElementById('p-demo').value.trim(),
+                    tech: document.getElementById('p-tech').value.trim(),
+                    description: document.getElementById('p-desc').value.trim(),
+                    createdAt: firebase.firestore.FieldValue.serverTimestamp()
+                }).then(() => {
+                    alert("Project added successfully!");
+                    document.getElementById('add-project-form').reset();
+                }).catch(err => alert("Error: " + err.message));
+            });
+        }
+
+        function loadProjects() {
+            const projectsContainer = document.getElementById('projects-container');
+            const totalProjectsElement = document.getElementById('total-projects');
+
+            db.collection("projects").orderBy("createdAt", "desc").onSnapshot(snapshot => {
+                if (!projectsContainer) return;
+                projectsContainer.innerHTML = '';
+                totalProjectsElement.textContent = snapshot.docs.length;
+
+                if (snapshot.empty) {
+                    projectsContainer.innerHTML = '<div class="empty-state"><p>No projects added yet.</p></div>';
+                    return;
+                }
+
+                snapshot.forEach(doc => {
+                    const data = doc.data();
+                    const techStack = data.tech ? data.tech.split(',').map(t => `<span>${t.trim()}</span>`).join('') : '';
+
+                    const card = document.createElement('div');
+                    card.className = 'dash-project-card';
+                    card.innerHTML = `
+                        <div>
+                            <div class="dash-project-img"><img src="${data.image}" alt="${data.title}"></div>
+                            <h3>${escapeHtml(data.title)}</h3>
+                            <p style="font-size: 12px; color: #aaa; margin-top: 5px;">${escapeHtml(data.description)}</p>
+                            <div class="dash-tech">${techStack}</div>
+                        </div>
+                        <div class="project-actions">
+                            <a href="${data.demoLink}" target="_blank" class="btn-action reply" title="Live Demo"><i class="fas fa-external-link-alt"></i></a>
+                            <button class="btn-action delete" onclick="deleteProject('${doc.id}')" title="Delete Project"><i class="fas fa-trash-alt"></i></button>
+                        </div>
+                    `;
+                    projectsContainer.appendChild(card);
+                });
             });
         }
 
@@ -181,22 +281,17 @@
             const messagesContainer = document.getElementById('messages-container');
             const totalMessagesElement = document.getElementById('total-messages');
 
-            unsubscribeMessages = db.collection("messages").orderBy("timestamp", "desc").onSnapshot((snapshot) => {
+            db.collection("messages").orderBy("timestamp", "desc").onSnapshot(snapshot => {
                 if (!messagesContainer) return;
                 messagesContainer.innerHTML = '';
                 totalMessagesElement.textContent = snapshot.docs.length;
 
                 if (snapshot.empty) {
-                    messagesContainer.innerHTML = `
-                        <div class="empty-state">
-                            <i class="far fa-folder-open"></i>
-                            <p>No messages received yet.</p>
-                        </div>
-                    `;
+                    messagesContainer.innerHTML = '<div class="empty-state"><p>No messages received yet.</p></div>';
                     return;
                 }
 
-                snapshot.forEach((doc) => {
+                snapshot.forEach(doc => {
                     const data = doc.data();
                     const date = data.timestamp ? new Date(data.timestamp.toDate()).toLocaleString() : 'Just now';
 
@@ -204,45 +299,40 @@
                     card.className = 'msg-card';
                     card.innerHTML = `
                         <div>
-                            <div class="msg-header">
-                                <div class="msg-user">
-                                    <h4>${escapeHtml(data.name)}</h4>
-                                    <p>${escapeHtml(data.email)}</p>
+                            <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px;">
+                                <div>
+                                    <h4 style="font-size: 15px; color: #fff;">${escapeHtml(data.name)}</h4>
+                                    <p style="font-size: 12px; color: #a855f7;">${escapeHtml(data.email)}</p>
                                 </div>
-                                <span class="msg-date">${date}</span>
+                                <span style="font-size: 10px; color: #666; background: rgba(255,255,255,0.05); padding: 2px 8px; border-radius: 8px;">${date}</span>
                             </div>
-                            <div class="msg-body">${escapeHtml(data.message)}</div>
+                            <div style="font-size: 13px; color: #ccc; background: rgba(0,0,0,0.25); padding: 12px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.03);">${escapeHtml(data.message)}</div>
                         </div>
                         <div class="msg-actions">
-                            <a href="mailto:${escapeHtml(data.email)}" class="btn-action reply" title="Reply via Email"><i class="fas fa-reply"></i></a>
-                            <button class="btn-action delete" onclick="deleteMessage('${doc.id}')" title="Delete Message"><i class="fas fa-trash-alt"></i></button>
+                            <a href="mailto:${escapeHtml(data.email)}" class="btn-action reply"><i class="fas fa-reply"></i></a>
+                            <button class="btn-action delete" onclick="deleteMessage('${doc.id}')"><i class="fas fa-trash-alt"></i></button>
                         </div>
                     `;
                     messagesContainer.appendChild(card);
                 });
-            }, (error) => {
-                console.error("Error fetching messages: ", error);
-                alert("Permission Denied: Unauthorized access.");
             });
         }
 
+        function deleteProject(id) {
+            if (confirm("Delete this project from your portfolio?")) {
+                db.collection("projects").doc(id).delete();
+            }
+        }
+
         function deleteMessage(id) {
-            if (confirm("Are you sure you want to delete this message permanently?")) {
-                db.collection("messages").doc(id).delete()
-                    .catch((error) => {
-                        console.error("Error removing document: ", error);
-                        alert("Delete failed: Insufficient permissions.");
-                    });
+            if (confirm("Delete this message?")) {
+                db.collection("messages").doc(id).delete();
             }
         }
 
         function escapeHtml(str) {
             if (!str) return '';
-            return str.replace(/&/g, "&amp;")
-                      .replace(/</g, "&lt;")
-                      .replace(/>/g, "&gt;")
-                      .replace(/"/g, "&quot;")
-                      .replace(/'/g, "&#039;");
+            return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
         }
     </script>
 </body>
