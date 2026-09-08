@@ -26,7 +26,6 @@ const firebaseConfig = {
 firebase.initializeApp(firebaseConfig);
 const db = firebase.firestore();
 
-// Fetch Projects Dynamically from Firebase
 const portfolioContainer = document.getElementById('portfolio-container');
 const projectsCountElement = document.getElementById('projects-count');
 const toggleWrapper = document.getElementById('toggle-wrapper');
@@ -51,7 +50,6 @@ db.collection("projects").orderBy("createdAt", "desc").onSnapshot(snapshot => {
     snapshot.docs.forEach((doc, index) => {
         const data = doc.data();
 
-        // إضافة class مخصص وفصل العناصر بمسافات واضحة
         const techStack = data.tech 
             ? data.tech.split(',').map(t => `<span class="tech-tag">${t.trim()}</span>`).join(' ') 
             : '';
@@ -62,7 +60,6 @@ db.collection("projects").orderBy("createdAt", "desc").onSnapshot(snapshot => {
         card.className = `project-card ${isHidden ? 'hidden-project' : ''}`;
         if (isHidden) card.style.display = 'none';
 
-        // زر GitHub اختياري
         const githubLinkHtml = data.githubLink 
             ? `<a href="${data.githubLink}" target="_blank" class="project-link github-link"><i class="fab fa-github"></i> Code</a>` 
             : '';
@@ -92,7 +89,6 @@ db.collection("projects").orderBy("createdAt", "desc").onSnapshot(snapshot => {
     }
 });
 
-// Show More / Show Less Toggle Logic
 if (toggleProjectsBtn) {
     toggleProjectsBtn.addEventListener('click', () => {
         const hiddenProjects = document.querySelectorAll('.hidden-project');
@@ -112,7 +108,6 @@ if (toggleProjectsBtn) {
     });
 }
 
-// Mobile Menu
 const mobileMenuBtn = document.getElementById('mobile-menu');
 const navLinksList = document.getElementById('nav-links');
 if (mobileMenuBtn) {
@@ -129,7 +124,6 @@ document.querySelectorAll('.nav-links a').forEach(link => {
     });
 });
 
-// Contact Form Logic
 const form = document.getElementById('my-contact-form');
 const modal = document.getElementById('thanks-modal');
 const MAX_DAILY_MESSAGES = 3;
@@ -212,7 +206,6 @@ function showLimitReachedModal() {
     modal.classList.add('active');
 }
 
-// Scroll Intersection Observer
 const sections = document.querySelectorAll('section');
 const navLi = document.querySelectorAll('nav .nav-links li a');
 
