@@ -15,7 +15,7 @@
         .glow-purple { background: rgba(168, 85, 247, 0.22); top: -80px; left: -80px; }
         .glow-blue { background: rgba(59, 130, 246, 0.18); bottom: -80px; right: -80px; }
 
-        #login-screen { position: fixed; inset: 0; background: rgba(7, 7, 14, 0.95); backdrop-filter: blur(20px); display: flex; align-items: center; justify-content: center; z-index: 1000; padding: 20px; }
+        #login-screen { position: fixed; inset: 0; background: rgba(7, 7, 14, 0.98); backdrop-filter: blur(20px); display: flex; align-items: center; justify-content: center; z-index: 1000; padding: 20px; }
         .login-card { background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.08); padding: 40px; border-radius: 24px; width: 100%; max-width: 420px; text-align: center; box-shadow: 0 30px 60px rgba(0,0,0,0.6); position: relative; overflow: hidden; }
         .login-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, #a855f7, #3b82f6); }
         .login-card h2 { font-size: 2rem; font-weight: 700; margin-bottom: 8px; }
@@ -30,6 +30,7 @@
         .btn-glow { background: linear-gradient(135deg, #a855f7, #6366f1); color: #fff; border: none; padding: 14px; border-radius: 12px; font-weight: 600; cursor: pointer; transition: 0.3s; box-shadow: 0 6px 25px rgba(168, 85, 247, 0.4); width: 100%; font-size: 15px; margin-top: 10px; }
         .btn-glow:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(168, 85, 247, 0.6); }
 
+        /* حماية إضافية: إخفاء العرض افتراضياً وتطلّب مصادقة هويّة في الـ JS */
         #dashboard-content { display: none; padding: 40px 8%; z-index: 1; position: relative; max-width: 1400px; margin: 0 auto; }
         header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 40px; border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 20px; flex-wrap: wrap; gap: 20px; }
         header h1 { font-size: 2rem; font-weight: 700; }
@@ -91,6 +92,7 @@
         </div>
     </div>
 
+    <!-- المحتوى مغلق تماماً بحاوية خالية من البيانات الافتراضية -->
     <div id="dashboard-content">
         <header>
             <h1>Admin <span>Dashboard</span></h1>
@@ -117,7 +119,6 @@
             </div>
         </div>
 
-        <!-- Add Project Section -->
         <h2 class="section-title"><i class="fas fa-folder-plus"></i> Add New Project</h2>
         <div class="msg-card" style="margin-bottom: 40px;">
             <form id="add-project-form">
@@ -145,11 +146,9 @@
             </form>
         </div>
 
-        <!-- Live Projects Control Section -->
         <h2 class="section-title"><i class="fas fa-tasks"></i> Manage Existing Projects</h2>
         <div class="messages-grid" id="admin-projects-container"></div>
 
-        <!-- Inbox Messages Section -->
         <h2 class="section-title"><i class="fas fa-paper-plane"></i> Inbox Messages</h2>
         <div class="messages-grid" id="messages-container"></div>
     </div>
@@ -182,16 +181,22 @@
         let unsubscribeMessages = null;
         let unsubscribeProjects = null;
 
+        // حماية التحقق من الهوية الفعالة (Security State Guard)
         auth.onAuthStateChanged((user) => {
             if (user) {
-                loginScreen.style.display = 'none';
+                // إظهار اللوحة فقط وحذف شاشة الدخول من الـ DOM لمنع الـ Inspection
+                loginScreen.style.visibility = 'hidden';
+                loginScreen.style.pointerEvents = 'none';
                 dashboardContent.style.display = 'block';
                 loadMessages();
                 loadAdminProjects();
             } else {
-                loginScreen.style.display = 'flex';
+                // عند عدم تسجل الدخول: تفريغ أي عناصر تم تحميلها في الـ DOM وإظهار شاشة الدخول فقط
+                loginScreen.style.visibility = 'visible';
+                loginScreen.style.pointerEvents = 'auto';
                 dashboardContent.style.display = 'none';
                 messagesContainer.innerHTML = '';
+                document.getElementById('admin-projects-container').innerHTML = '';
                 if (unsubscribeMessages) unsubscribeMessages();
                 if (unsubscribeProjects) unsubscribeProjects();
             }
@@ -218,7 +223,7 @@
             auth.signOut();
         });
 
-        // Add Project Logic
+        // إضافة مشروع جديد
         document.getElementById('add-project-form').addEventListener('submit', (e) => {
             e.preventDefault();
             
@@ -241,7 +246,7 @@
             });
         });
 
-        // Load & Manage Live Projects
+        // تحميل وإدارة المشاريع
         function loadAdminProjects() {
             const container = document.getElementById('admin-projects-container');
             if (!container) return;
@@ -276,6 +281,8 @@
                     `;
                     container.appendChild(card);
                 });
+            }, (error) => {
+                console.error("Firestore Error:", error.message);
             });
         }
 
@@ -287,7 +294,7 @@
             }
         }
 
-        // Messages Logic
+        // تحميل الرسائل
         function loadMessages() {
             unsubscribeMessages = db.collection("messages").orderBy("timestamp", "desc").onSnapshot((snapshot) => {
                 messagesContainer.innerHTML = '';
@@ -327,6 +334,8 @@
                     `;
                     messagesContainer.appendChild(card);
                 });
+            }, (error) => {
+                console.error("Firestore Error:", error.message);
             });
         }
 
