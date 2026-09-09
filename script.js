@@ -1,7 +1,6 @@
-// Ensure body scroll is active when DOM is ready
+// Loader Control
 document.addEventListener('DOMContentLoaded', () => {
     const loader = document.getElementById('intro-loader');
-    
     if (loader) {
         setTimeout(() => {
             loader.classList.add('active');
@@ -15,7 +14,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 });
 
-// Firebase Configuration
+// Firebase Init
 const firebaseConfig = {
     apiKey: "AIzaSyA97oVLYP7xzJWV0jyFVV5n2pwEGdpvLds",
     authDomain: "kyrillos-remon.firebaseapp.com",
@@ -27,7 +26,51 @@ const firebaseConfig = {
 firebase.initializeApp(firebaseConfig);
 const db = firebase.firestore();
 
-// Mobile Navigation Toggle
+// Fetch Projects Dynamically From Database
+function loadProjectsDynamically() {
+    const portfolioGrid = document.getElementById('portfolio-grid');
+    if (!portfolioGrid) return;
+
+    db.collection("projects").orderBy("createdAt", "desc").onSnapshot((snapshot) => {
+        portfolioGrid.innerHTML = '';
+        let count = 0;
+
+        snapshot.forEach((doc) => {
+            const data = doc.data();
+            count++;
+
+            const techTags = data.tech ? data.tech.map(t => `<span style="background: rgba(168, 85, 247, 0.1); color: #a855f7; padding: 4px 10px; border-radius: 12px; font-size: 12px; font-weight: 600;">${escapeHtml(t)}</span>`).join(' ') : '';
+            const isExtra = count > 3 ? 'extra-project hidden' : '';
+
+            const projectCard = document.createElement('div');
+            projectCard.className = `project-card ${isExtra}`;
+            projectCard.innerHTML = `
+                <div class="project-img">
+                    <img src="${escapeHtml(data.image)}" alt="${escapeHtml(data.title)}">
+                </div>
+                <div class="project-info">
+                    <h3>${escapeHtml(data.title)}</h3>
+                    <p>${escapeHtml(data.description)}</p>
+                    <div class="project-tech" style="margin: 10px 0; display: flex; gap: 8px; flex-wrap: wrap;">
+                        ${techTags}
+                    </div>
+                    <div class="project-links-container">
+                        <a href="${escapeHtml(data.link)}" target="_blank" class="project-link">Live Demo <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            `;
+            portfolioGrid.appendChild(projectCard);
+        });
+
+        const toggleBtn = document.getElementById('toggle-projects-btn');
+        if (toggleBtn) {
+            toggleBtn.style.display = count > 3 ? 'inline-block' : 'none';
+        }
+    });
+}
+document.addEventListener('DOMContentLoaded', loadProjectsDynamically);
+
+// Mobile Nav Menu
 const mobileMenuBtn = document.getElementById('mobile-menu');
 const navLinksList = document.getElementById('nav-links');
 
@@ -45,7 +88,7 @@ if (mobileMenuBtn && navLinksList) {
     });
 }
 
-// Show More / Show Less Projects Logic
+// Show More / Show Less Toggle
 const toggleBtn = document.getElementById('toggle-projects-btn');
 if (toggleBtn) {
     toggleBtn.addEventListener('click', () => {
@@ -159,6 +202,11 @@ function showLimitReachedModal(title, desc, modal) {
     title.textContent = "Daily Limit Reached";
     desc.textContent = "You have already sent 3 messages today. Please try again tomorrow!";
     modal.classList.add('active');
+}
+
+function escapeHtml(str) {
+    if (!str) return '';
+    return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#039;");
 }
 
 // Scroll Intersection Observers
