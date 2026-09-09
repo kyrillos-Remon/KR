@@ -15,7 +15,6 @@
         .glow-purple { background: rgba(168, 85, 247, 0.22); top: -80px; left: -80px; }
         .glow-blue { background: rgba(59, 130, 246, 0.18); bottom: -80px; right: -80px; }
 
-        /* شاشة جاري التحقق لمنع تخطي صفحة التسجيل */
         #auth-loading { position: fixed; inset: 0; background: #07070e; display: flex; align-items: center; justify-content: center; z-index: 2000; font-size: 18px; color: #a855f7; }
 
         #login-screen { position: fixed; inset: 0; background: rgba(7, 7, 14, 0.95); backdrop-filter: blur(20px); display: none; align-items: center; justify-content: center; z-index: 1000; padding: 20px; }
@@ -95,26 +94,22 @@
             </div>
         </header>
 
-        <!-- Add Project Section -->
+        <!-- Add Project Section (بدون GitHub) -->
         <div class="section-card">
             <h2 class="section-title"><i class="fas fa-plus-circle"></i> Add New Project</h2>
             <form id="add-project-form">
                 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px;">
                     <div class="input-group">
                         <label>Project Title</label>
-                        <input type="text" id="proj-title" placeholder="Project Name" required>
+                        <input type="text" id="proj-title" placeholder="e.g. COACH NOVER" required>
                     </div>
                     <div class="input-group">
                         <label>Image URL or Filename</label>
                         <input type="text" id="proj-image" placeholder="e.g. coach-nover-home.jpeg" required>
                     </div>
                     <div class="input-group">
-                        <label>Live Demo URL</label>
+                        <label>Live Demo Link</label>
                         <input type="url" id="proj-demo" placeholder="https://..." required>
-                    </div>
-                    <div class="input-group">
-                        <label>GitHub Code URL</label>
-                        <input type="url" id="proj-github" placeholder="https://github.com/..." required>
                     </div>
                 </div>
                 <div class="input-group">
@@ -123,7 +118,7 @@
                 </div>
                 <div class="input-group">
                     <label>Project Description</label>
-                    <textarea id="proj-desc" rows="3" placeholder="Write a short description..." required></textarea>
+                    <textarea id="proj-desc" rows="3" placeholder="Short summary..." required></textarea>
                 </div>
                 <button type="submit" class="btn-glow" style="width: auto; padding: 12px 30px;">Publish Project <i class="fas fa-upload"></i></button>
             </form>
@@ -163,7 +158,6 @@
         const loginScreen = document.getElementById('login-screen');
         const dashboardContent = document.getElementById('dashboard-content');
 
-        // الحماية الصارمة: التحقق الفوري ومنع التخطي
         auth.onAuthStateChanged((user) => {
             authLoading.style.display = 'none';
             if (user && user.email === "remonkero577@gmail.com") {
@@ -172,13 +166,12 @@
                 loadProjects();
                 loadMessages();
             } else {
-                if (user) auth.signOut(); // طرد أي إيميل غير الإيميل المعتمد
+                if (user) auth.signOut();
                 loginScreen.style.display = 'flex';
                 dashboardContent.style.display = 'none';
             }
         });
 
-        // تسجيل الدخول
         document.getElementById('login-form').addEventListener('submit', (e) => {
             e.preventDefault();
             const email = document.getElementById('admin-email').value.trim();
@@ -189,10 +182,8 @@
             });
         });
 
-        // تسجيل الخروج
         document.getElementById('logout-btn').addEventListener('click', () => auth.signOut());
 
-        // إضافة مشروع
         document.getElementById('add-project-form').addEventListener('submit', (e) => {
             e.preventDefault();
             const techArr = document.getElementById('proj-tech').value.split(',').map(t => t.trim()).filter(t => t);
@@ -201,23 +192,21 @@
                 title: document.getElementById('proj-title').value.trim(),
                 image: document.getElementById('proj-image').value.trim(),
                 demo: document.getElementById('proj-demo').value.trim(),
-                github: document.getElementById('proj-github').value.trim(),
                 tech: techArr,
                 description: document.getElementById('proj-desc').value.trim(),
                 timestamp: firebase.firestore.FieldValue.serverTimestamp()
             }).then(() => {
-                alert("Project added successfully!");
+                alert("Project published successfully!");
                 document.getElementById('add-project-form').reset();
             }).catch(err => alert("Error: " + err.message));
         });
 
-        // جلب المشاريع
         function loadProjects() {
             db.collection("projects").orderBy("timestamp", "desc").onSnapshot(snapshot => {
                 const container = document.getElementById('projects-container');
                 container.innerHTML = '';
                 if (snapshot.empty) {
-                    container.innerHTML = '<p style="color:#888;">No projects published yet.</p>';
+                    container.innerHTML = '<p style="color:#888;">No projects added yet.</p>';
                     return;
                 }
                 snapshot.forEach(doc => {
@@ -237,7 +226,6 @@
             });
         }
 
-        // جلب الرسائل
         function loadMessages() {
             db.collection("messages").orderBy("timestamp", "desc").onSnapshot(snapshot => {
                 const container = document.getElementById('messages-container');
@@ -264,7 +252,7 @@
         }
 
         function deleteDoc(collection, id) {
-            if (confirm("Are you sure you want to delete this permanently?")) {
+            if (confirm("Permanently delete this item?")) {
                 db.collection(collection).doc(id).delete();
             }
         }
