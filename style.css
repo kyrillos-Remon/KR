@@ -901,3 +901,22 @@ footer p {
         margin-left: 0;
     }
 }
+
+/* Smooth Show More / Show Less Styles */
+.extra-project.hidden {
+    display: none;
+    opacity: 0;
+    transform: translateY(20px);
+}
+
+.extra-project {
+    display: flex;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.extra-project.show {
+    opacity: 1;
+    transform: translateY(0);
+}
