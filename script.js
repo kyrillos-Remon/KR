@@ -26,7 +26,7 @@ const firebaseConfig = {
 firebase.initializeApp(firebaseConfig);
 const db = firebase.firestore();
 
-// جلب المشاريع ديناميكياً من Firebase
+// جلب المشاريع ديناميكياً وعرضها مع زر Live Demo فقط
 function loadPublicProjects() {
     const grid = document.getElementById('portfolio-projects-grid');
     if (!grid) return;
@@ -40,7 +40,7 @@ function loadPublicProjects() {
 
         snapshot.forEach((doc) => {
             const data = doc.data();
-            const techBadges = data.tech ? data.tech.map(t => `<span style="background: rgba(168, 85, 247, 0.1); color: #a855f7; padding: 4px 10px; border-radius: 12px; font-size: 12px; font-weight: 600;">${escapeHtml(t)}</span>`).join(' ') : '';
+            const techBadges = data.tech ? data.tech.map(t => `<span style="background: rgba(168, 85, 247, 0.15); color: #a855f7; padding: 4px 12px; border-radius: 12px; font-size: 12px; font-weight: 600;">${escapeHtml(t)}</span>`).join(' ') : '';
 
             const card = document.createElement('div');
             card.className = 'project-card';
@@ -51,13 +51,12 @@ function loadPublicProjects() {
                 <div class="project-info">
                     <h3>${escapeHtml(data.title)}</h3>
                     <p>${escapeHtml(data.description)}</p>
-                    <div class="project-tech" style="margin: 10px 0; display: flex; gap: 8px; flex-wrap: wrap;">
+                    <div class="project-tech" style="margin-bottom: 20px; display: flex; gap: 8px; flex-wrap: wrap;">
                         ${techBadges}
                     </div>
-                    <div class="project-links-container">
-                        <a href="${escapeHtml(data.github)}" target="_blank" class="project-link">View Code <i class="fab fa-github"></i></a>
-                        <a href="${escapeHtml(data.demo)}" target="_blank" class="project-link">Live Demo <i class="fas fa-arrow-right"></i></a>
-                    </div>
+                    <a href="${escapeHtml(data.demo)}" target="_blank" class="btn-demo">
+                        Live Demo <i class="fas fa-arrow-right"></i>
+                    </a>
                 </div>
             `;
             grid.appendChild(card);
@@ -67,14 +66,14 @@ function loadPublicProjects() {
 
 document.addEventListener('DOMContentLoaded', loadPublicProjects);
 
-// نموذج التواصل وحماية Honeypot
+// نموذج الإرسال مع حماية Honeypot
 const form = document.getElementById('my-contact-form');
 if (form) {
     form.addEventListener('submit', function(event) {
         event.preventDefault();
 
         const honeypot = document.getElementById('honeypot').value;
-        if (honeypot) return; // حظر البوتات فوراً
+        if (honeypot) return;
 
         const name = document.getElementById('user_name').value.trim();
         const email = document.getElementById('user_email').value.trim();
@@ -90,9 +89,7 @@ if (form) {
         }).then(() => {
             alert("Message sent successfully!");
             form.reset();
-        }).catch(() => {
-            alert("Error sending message.");
-        });
+        }).catch(() => alert("Error sending message."));
     });
 }
 
