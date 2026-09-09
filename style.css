@@ -920,3 +920,41 @@ footer p {
     opacity: 1;
     transform: translateY(0);
 }
+
+/* Show More Button Wrapper & Style */
+.portfolio-btn-container {
+    text-align: center;
+    margin-top: 40px;
+    width: 100%;
+}
+
+.btn-show-more {
+    background: rgba(18, 18, 35, 0.8);
+    color: var(--text-white);
+    border: 1px solid var(--border-color);
+    padding: 12px 30px;
+    border-radius: 50px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    backdrop-filter: blur(8px);
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-show-more i {
+    color: var(--primary-glow);
+    transition: transform 0.3s ease;
+}
+
+.btn-show-more:hover {
+    border-color: var(--primary-glow);
+    box-shadow: 0 0 25px rgba(168, 85, 247, 0.25);
+    transform: translateY(-3px);
+}
+
+.btn-show-more.active i {
+    transform: rotate(180deg);
+}
