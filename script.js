@@ -3,11 +3,9 @@ document.body.style.overflow = 'hidden';
 
 window.addEventListener('load', () => {
     const loader = document.getElementById('intro-loader');
-    
     setTimeout(() => {
         if (loader) {
             loader.classList.add('active');
-            
             setTimeout(() => {
                 loader.remove();
                 document.documentElement.style.overflow = '';
@@ -27,6 +25,90 @@ const firebaseConfig = {
 };
 firebase.initializeApp(firebaseConfig);
 const db = firebase.firestore();
+
+// Sanitization Function to prevent XSS Attacks
+function escapeHtml(str) {
+    if (!str) return '';
+    return str.replace(/&/g, "&amp;")
+              .replace(/</g, "&lt;")
+              .replace(/>/g, "&gt;")
+              .replace(/"/g, "&quot;")
+              .replace(/'/g, "&#039;");
+}
+
+// Fetch Dynamic Projects from Firestore
+async function loadProjects() {
+    const portfolioGrid = document.getElementById('portfolio-grid');
+    if (!portfolioGrid) return;
+
+    portfolioGrid.innerHTML = `
+        <div style="grid-column: 1/-1; text-align: center; color: #a855f7; padding: 40px;">
+            <i class="fas fa-spinner fa-spin" style="font-size: 30px; margin-bottom: 10px;"></i>
+            <p>Loading projects...</p>
+        </div>
+    `;
+
+    try {
+        const snapshot = await db.collection("projects").orderBy("createdAt", "desc").get();
+        portfolioGrid.innerHTML = '';
+
+        if (snapshot.empty) {
+            portfolioGrid.innerHTML = `
+                <div style="grid-column: 1/-1; text-align: center; color: #666; padding: 40px;">
+                    <p>No projects found yet.</p>
+                </div>
+            `;
+            return;
+        }
+
+        snapshot.forEach(doc => {
+            const data = doc.data();
+            const techList = Array.isArray(data.tech) ? data.tech : (data.tech ? data.tech.split(',') : []);
+
+            const card = document.createElement('div');
+            card.className = 'project-card';
+            card.setAttribute('data-tilt', '');
+
+            const techBadges = techList.map(t => 
+                `<span style="background: rgba(168, 85, 247, 0.1); color: #a855f7; padding: 4px 10px; border-radius: 12px; font-size: 12px; font-weight: 600;">${escapeHtml(t.trim())}</span>`
+            ).join('');
+
+            card.innerHTML = `
+                <div class="project-img">
+                    <img src="${escapeHtml(data.imageUrl)}" alt="${escapeHtml(data.title)}" loading="lazy">
+                </div>
+                <div class="project-info">
+                    <h3>${escapeHtml(data.title)}</h3>
+                    <p>${escapeHtml(data.description)}</p>
+                    <div class="project-tech" style="margin: 10px 0; display: flex; gap: 8px; flex-wrap: wrap;">
+                        ${techBadges}
+                    </div>
+                    <div class="project-links-container">
+                        <a href="${escapeHtml(data.liveUrl)}" target="_blank" rel="noopener noreferrer" class="btn-live-demo">
+                            <span>Live Preview</span> <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+            `;
+            portfolioGrid.appendChild(card);
+        });
+
+        if (typeof VanillaTilt !== 'undefined') {
+            VanillaTilt.init(document.querySelectorAll("[data-tilt]"), {
+                max: 10,
+                speed: 400,
+                glare: true,
+                "max-glare": 0.2
+            });
+        }
+
+    } catch (error) {
+        console.error("Error loading projects: ", error);
+        portfolioGrid.innerHTML = `<p style="grid-column: 1/-1; text-align: center; color: #ef4444;">Failed to load projects.</p>`;
+    }
+}
+
+document.addEventListener('DOMContentLoaded', loadProjects);
 
 const mobileMenuBtn = document.getElementById('mobile-menu');
 const navLinksList = document.getElementById('nav-links');
@@ -114,7 +196,7 @@ function setSubmittingState(isSubmitting) {
 function showSuccessModal(remaining) {
     modalTitle.textContent = "Thanks!";
     if (remaining > 0) {
-        modalDesc.textContent = `Thank you for contacting us. We will get back to you soon. (You can send ${remaining} more message${remaining > 1 ? 's' : ''} today)`;
+        modalDesc.textContent = `Thank you for contacting us. We will get back to you soon.`;
     } else {
         modalDesc.textContent = "Thank you for contacting us. You have reached your daily limit of 3 messages for today.";
     }
@@ -167,5 +249,4 @@ const revealObserver = new IntersectionObserver((entries) => {
     });
 }, revealObserverOptions);
 
-const revealSections = document.querySelectorAll('.reveal');
-revealSections.forEach(section => revealObserver.observe(section));
+document.querySelectorAll('.reveal').forEach(section => revealObserver.observe(section));
