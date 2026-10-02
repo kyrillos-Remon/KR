@@ -31,9 +31,9 @@ function escapeHtml(str) {
     return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 }
 
-// سحب المشاريع Dynamic من Firestore
+// Fetch Dynamic Projects
 async function loadDynamicProjects() {
-    const grid = document.querySelector('.portfolio-grid');
+    const grid = document.getElementById('portfolio-grid');
     if (!grid) return;
 
     try {
@@ -48,6 +48,7 @@ async function loadDynamicProjects() {
 
             const card = document.createElement('div');
             card.className = 'project-card';
+            card.setAttribute('data-tilt', '');
 
             const techBadges = techList.map(t => 
                 `<span style="background: rgba(168, 85, 247, 0.1); color: #a855f7; padding: 4px 10px; border-radius: 12px; font-size: 12px; font-weight: 600;">${escapeHtml(t.trim())}</span>`
@@ -73,6 +74,15 @@ async function loadDynamicProjects() {
             grid.appendChild(card);
         });
 
+        if (typeof VanillaTilt !== 'undefined') {
+            VanillaTilt.init(document.querySelectorAll("[data-tilt]"), {
+                max: 8,
+                speed: 400,
+                glare: true,
+                "max-glare": 0.15
+            });
+        }
+
     } catch (err) {
         console.error("Error loading projects:", err);
     }
@@ -80,7 +90,7 @@ async function loadDynamicProjects() {
 
 document.addEventListener('DOMContentLoaded', loadDynamicProjects);
 
-// Mobile Nav Menu
+// Mobile Nav
 const mobileMenuBtn = document.getElementById('mobile-menu');
 const navLinksList = document.getElementById('nav-links');
 
@@ -89,7 +99,7 @@ mobileMenuBtn.addEventListener('click', () => {
     navLinksList.classList.toggle('active');
 });
 
-// Contact Form Handler
+// Contact Form
 const form = document.getElementById('my-contact-form');
 const modal = document.getElementById('thanks-modal');
 
