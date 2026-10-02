@@ -24,8 +24,8 @@
 
         .input-group { margin-bottom: 20px; text-align: left; }
         .input-group label { display: block; font-size: 12px; color: #aaa; margin-bottom: 8px; font-weight: 500; }
-        .input-group input { width: 100%; padding: 14px 18px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 12px; color: #fff; outline: none; font-size: 14px; transition: 0.3s; }
-        .input-group input:focus { border-color: #a855f7; box-shadow: 0 0 20px rgba(168, 85, 247, 0.25); }
+        .input-group input, .input-group textarea { width: 100%; padding: 14px 18px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 12px; color: #fff; outline: none; font-size: 14px; transition: 0.3s; }
+        .input-group input:focus, .input-group textarea:focus { border-color: #a855f7; box-shadow: 0 0 20px rgba(168, 85, 247, 0.25); }
 
         .btn-glow { background: linear-gradient(135deg, #a855f7, #6366f1); color: #fff; border: none; padding: 14px; border-radius: 12px; font-weight: 600; cursor: pointer; transition: 0.3s; box-shadow: 0 6px 25px rgba(168, 85, 247, 0.4); width: 100%; font-size: 15px; margin-top: 10px; }
         .btn-glow:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(168, 85, 247, 0.6); }
@@ -47,12 +47,15 @@
         .stat-info h3 { font-size: 26px; font-weight: 700; }
         .stat-info p { font-size: 13px; color: #888; }
 
+        .admin-section { background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(255, 255, 255, 0.08); padding: 30px; border-radius: 20px; margin-bottom: 40px; }
+
         .section-title { font-size: 1.4rem; margin-bottom: 25px; display: flex; align-items: center; gap: 10px; }
         .section-title i { color: #a855f7; }
 
-        .messages-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 25px; }
-        .msg-card { background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 20px; padding: 25px; position: relative; transition: 0.3s; display: flex; flex-direction: column; justify-content: space-between; backdrop-filter: blur(10px); }
-        .msg-card:hover { transform: translateY(-5px); border-color: rgba(168, 85, 247, 0.4); box-shadow: 0 15px 35px rgba(0,0,0,0.5); }
+        .messages-grid, .admin-projects-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 25px; }
+        .msg-card, .proj-card { background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 20px; padding: 25px; position: relative; transition: 0.3s; display: flex; flex-direction: column; justify-content: space-between; backdrop-filter: blur(10px); }
+        .msg-card:hover, .proj-card:hover { transform: translateY(-5px); border-color: rgba(168, 85, 247, 0.4); }
+
         .msg-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 15px; }
         .msg-user h4 { font-size: 17px; color: #fff; font-weight: 600; }
         .msg-user p { font-size: 13px; color: #a855f7; word-break: break-all; }
@@ -61,10 +64,10 @@
         .msg-actions { display: flex; gap: 12px; justify-content: flex-end; }
         
         .btn-action { width: 38px; height: 38px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.05); color: #aaa; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 14px; transition: 0.2s; text-decoration: none; }
-        .btn-action.reply:hover { background: #3b82f6; color: #fff; border-color: #3b82f6; box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4); }
-        .btn-action.delete:hover { background: #ef4444; color: #fff; border-color: #ef4444; box-shadow: 0 4px 12px rgba(239, 68, 68, 0.4); }
+        .btn-action.reply:hover { background: #3b82f6; color: #fff; border-color: #3b82f6; }
+        .btn-action.delete:hover { background: #ef4444; color: #fff; border-color: #ef4444; }
 
-        .empty-state { text-align: center; padding: 60px 20px; grid-column: 1 / -1; color: #666; }
+        .empty-state { text-align: center; padding: 40px 20px; grid-column: 1 / -1; color: #666; }
         .empty-state i { font-size: 48px; margin-bottom: 15px; color: rgba(168, 85, 247, 0.3); }
     </style>
 </head>
@@ -108,11 +111,52 @@
                     <p>Total Received Messages</p>
                 </div>
             </div>
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-folder-open"></i></div>
+                <div class="stat-info">
+                    <h3 id="total-projects">0</h3>
+                    <p>Published Projects</p>
+                </div>
+            </div>
         </div>
 
-        <h2 class="section-title"><i class="fas fa-paper-plane"></i> Inbox Messages</h2>
-        <div class="messages-grid" id="messages-container">
+        <!-- Add Project Section -->
+        <div class="admin-section">
+            <h2 class="section-title"><i class="fas fa-plus-circle"></i> Add New Project</h2>
+            <form id="add-project-form">
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 15px;">
+                    <div class="input-group">
+                        <label>Project Title</label>
+                        <input type="text" id="p-title" placeholder="e.g. COACH NOVER" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Image URL</label>
+                        <input type="url" id="p-image" placeholder="e.g. https://domain.com/image.png" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Live Preview Link</label>
+                        <input type="url" id="p-live" placeholder="e.g. https://coach-nover.vercel.app" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Tech Stack (Comma Separated)</label>
+                        <input type="text" id="p-tech" placeholder="e.g. HTML5, CSS3, JavaScript" required>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label>Description</label>
+                    <textarea id="p-desc" rows="3" placeholder="Project details and key features..." required></textarea>
+                </div>
+                <button type="submit" class="btn-glow" id="btn-save-project" style="width: auto; padding: 12px 30px;"><i class="fas fa-upload"></i> Publish Project</button>
+            </form>
         </div>
+
+        <!-- Manage Projects -->
+        <h2 class="section-title"><i class="fas fa-layer-group"></i> Manage Published Projects</h2>
+        <div class="admin-projects-grid" id="admin-projects-container" style="margin-bottom: 40px;"></div>
+
+        <!-- Inbox Messages -->
+        <h2 class="section-title"><i class="fas fa-paper-plane"></i> Inbox Messages</h2>
+        <div class="messages-grid" id="messages-container"></div>
     </div>
 
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
@@ -136,21 +180,27 @@
         const dashboardContent = document.getElementById('dashboard-content');
         const loginForm = document.getElementById('login-form');
         const messagesContainer = document.getElementById('messages-container');
+        const adminProjectsContainer = document.getElementById('admin-projects-container');
         const totalMessagesElement = document.getElementById('total-messages');
+        const totalProjectsElement = document.getElementById('total-projects');
         const btnLogin = document.getElementById('btn-login');
 
         let unsubscribeMessages = null;
+        let unsubscribeProjects = null;
 
         auth.onAuthStateChanged((user) => {
             if (user) {
                 loginScreen.style.display = 'none';
                 dashboardContent.style.display = 'block';
                 loadMessages();
+                loadAdminProjects();
             } else {
                 loginScreen.style.display = 'flex';
                 dashboardContent.style.display = 'none';
                 messagesContainer.innerHTML = '';
+                adminProjectsContainer.innerHTML = '';
                 if (unsubscribeMessages) unsubscribeMessages();
+                if (unsubscribeProjects) unsubscribeProjects();
             }
         });
 
@@ -175,18 +225,73 @@
             auth.signOut();
         });
 
+        // Publish New Project
+        document.getElementById('add-project-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const btn = document.getElementById('btn-save-project');
+            btn.innerHTML = `<i class="fas fa-spinner fa-spin"></i> Publishing...`;
+
+            try {
+                await db.collection("projects").add({
+                    title: document.getElementById('p-title').value.trim(),
+                    imageUrl: document.getElementById('p-image').value.trim(),
+                    liveUrl: document.getElementById('p-live').value.trim(),
+                    tech: document.getElementById('p-tech').value.trim(),
+                    description: document.getElementById('p-desc').value.trim(),
+                    createdAt: firebase.firestore.FieldValue.serverTimestamp()
+                });
+
+                alert("Project Published Successfully!");
+                document.getElementById('add-project-form').reset();
+            } catch (err) {
+                alert("Error publishing: " + err.message);
+            } finally {
+                btn.innerHTML = `<i class="fas fa-upload"></i> Publish Project`;
+            }
+        });
+
+        function loadAdminProjects() {
+            unsubscribeProjects = db.collection("projects").orderBy("createdAt", "desc").onSnapshot((snapshot) => {
+                adminProjectsContainer.innerHTML = '';
+                totalProjectsElement.textContent = snapshot.docs.length;
+
+                if (snapshot.empty) {
+                    adminProjectsContainer.innerHTML = `<div class="empty-state"><p>No projects published yet.</p></div>`;
+                    return;
+                }
+
+                snapshot.forEach((doc) => {
+                    const data = doc.data();
+                    const card = document.createElement('div');
+                    card.className = 'proj-card';
+                    card.innerHTML = `
+                        <div>
+                            <h4 style="color:#a855f7; font-size: 18px; margin-bottom:5px;">${escapeHtml(data.title)}</h4>
+                            <p style="font-size:13px; color:#aaa; margin-bottom:15px;">${escapeHtml(data.description)}</p>
+                        </div>
+                        <div class="msg-actions">
+                            <a href="${escapeHtml(data.liveUrl)}" target="_blank" class="btn-action reply" title="View Live"><i class="fas fa-external-link-alt"></i></a>
+                            <button class="btn-action delete" onclick="deleteProject('${doc.id}')" title="Delete Project"><i class="fas fa-trash-alt"></i></button>
+                        </div>
+                    `;
+                    adminProjectsContainer.appendChild(card);
+                });
+            });
+        }
+
+        function deleteProject(id) {
+            if (confirm("Are you sure you want to delete this project?")) {
+                db.collection("projects").doc(id).delete().catch(err => alert("Delete failed: " + err.message));
+            }
+        }
+
         function loadMessages() {
             unsubscribeMessages = db.collection("messages").orderBy("timestamp", "desc").onSnapshot((snapshot) => {
                 messagesContainer.innerHTML = '';
                 totalMessagesElement.textContent = snapshot.docs.length;
 
                 if (snapshot.empty) {
-                    messagesContainer.innerHTML = `
-                        <div class="empty-state">
-                            <i class="far fa-folder-open"></i>
-                            <p>No messages received yet.</p>
-                        </div>
-                    `;
+                    messagesContainer.innerHTML = `<div class="empty-state"><i class="far fa-folder-open"></i><p>No messages received yet.</p></div>`;
                     return;
                 }
 
@@ -214,19 +319,12 @@
                     `;
                     messagesContainer.appendChild(card);
                 });
-            }, (error) => {
-                console.error("Error fetching messages: ", error);
-                alert("Permission Denied: Unauthorized access.");
             });
         }
 
         function deleteMessage(id) {
             if (confirm("Are you sure you want to delete this message permanently?")) {
-                db.collection("messages").doc(id).delete()
-                    .catch((error) => {
-                        console.error("Error removing document: ", error);
-                        alert("Delete failed: Insufficient permissions.");
-                    });
+                db.collection("messages").doc(id).delete().catch(err => alert("Delete failed: " + err.message));
             }
         }
 
