@@ -88,7 +88,21 @@ async function loadDynamicProjects() {
     }
 }
 
-document.addEventListener('DOMContentLoaded', loadDynamicProjects);
+document.addEventListener('DOMContentLoaded', () => {
+    const loader = document.getElementById('intro-loader');
+    
+    // إخفاء الـ Loader دائماً حتى لو حدث خطأ في أي مكتبة أخرى
+    setTimeout(() => {
+        if (loader) {
+            loader.classList.add('active');
+            setTimeout(() => {
+                loader.style.display = 'none';
+                document.documentElement.style.overflow = '';
+                document.body.style.overflow = '';
+            }, 1000);
+        }
+    }, 1000);
+});
 
 // Mobile Nav
 const mobileMenuBtn = document.getElementById('mobile-menu');
