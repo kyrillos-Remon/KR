@@ -58,15 +58,12 @@
         .msg-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 15px; }
         .msg-user h4 { font-size: 17px; color: #fff; font-weight: 600; }
         .msg-user p { font-size: 13px; color: #a855f7; word-break: break-all; }
-        .msg-date { font-size: 11px; color: #666; background: rgba(255,255,255,0.05); padding: 4px 10px; border-radius: 10px; }
         .msg-body { font-size: 14px; color: #ccc; line-height: 1.6; margin-bottom: 20px; background: rgba(0,0,0,0.25); padding: 15px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.03); white-space: pre-wrap; word-break: break-word; }
         .msg-actions { display: flex; gap: 12px; justify-content: flex-end; }
         
         .btn-action { width: 38px; height: 38px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.05); color: #aaa; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 14px; transition: 0.2s; text-decoration: none; }
         .btn-action.reply:hover { background: #3b82f6; color: #fff; border-color: #3b82f6; }
         .btn-action.delete:hover { background: #ef4444; color: #fff; border-color: #ef4444; }
-
-        .empty-state { text-align: center; padding: 40px 20px; grid-column: 1 / -1; color: #666; }
     </style>
 </head>
 <body>
@@ -210,9 +207,6 @@
             }
         ];
 
-        let unsubscribeMessages = null;
-        let unsubscribeProjects = null;
-
         auth.onAuthStateChanged((user) => {
             if (user) {
                 loginScreen.style.display = 'none';
@@ -292,7 +286,7 @@
         });
 
         function loadAdminProjects() {
-            unsubscribeProjects = db.collection("projects").orderBy("createdAt", "desc").onSnapshot(snapshot => {
+            db.collection("projects").orderBy("createdAt", "desc").onSnapshot(snapshot => {
                 adminProjectsContainer.innerHTML = '';
                 totalProjectsElement.textContent = snapshot.docs.length;
 
@@ -323,7 +317,7 @@
         }
 
         function loadMessages() {
-            unsubscribeMessages = db.collection("messages").orderBy("timestamp", "desc").onSnapshot(snapshot => {
+            db.collection("messages").orderBy("timestamp", "desc").onSnapshot(snapshot => {
                 messagesContainer.innerHTML = '';
                 totalMessagesElement.textContent = snapshot.docs.length;
 
