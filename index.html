@@ -7,22 +7,24 @@
     <link rel="canonical" href="https://kyrillos.sbs" />
 
     <title>Kyrillos Remon | كيرلس ريمون - Front-End Developer Portfolio</title>
-    <meta name="description" content="الموقع الرسمي لـ كيرلس ريمون - Front-End Developer متقدم في بناء واجهات حديثة وسريعة.">
-    
+    <meta name="description" content="الموقع الرسمي لـ كيرلس ريمون - Front-End Developer متخصص في بناء واجهات حديثة.">
+    <meta name="keywords" content="Kyrillos Remon, كيرلس ريمون, Front-End Developer">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="author" content="Kyrillos Remon">
+
     <link rel="icon" type="image/png" sizes="48x48" href="kr2.png">
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" sizes="192x192" href="kr2.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="kr2.png">
+    <link rel="shortcut icon" href="kr2.png">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="style.css">
 
-    <!-- Firebase -->
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
 </head>
 <body>
-
-    <!-- Custom Cursor -->
-    <div class="custom-cursor"></div>
-    <div class="cursor-dot"></div>
 
     <div id="intro-loader">
         <div class="intro-content">
@@ -56,11 +58,11 @@
 
     <section class="hero reveal" id="home">
         <div class="hero-content">
-            <span class="badge"><span class="pulse-dot"></span> Available for Work</span>
-            <h1>Hi, I'm <span class="gradient-text">Kyrillos Remon</span></h1>
-            <p>Crafting high-performance, pixel-perfect & modern web experiences.</p>
+            <span class="badge">Available for Work</span>
+            <h1>Hi, I'm a <span class="gradient-text">Front-End</span> Developer</h1>
+            <p>I build modern, clean, and highly responsive web interfaces.</p>
             <div class="hero-buttons">
-                <a href="#work" class="btn-primary">Explore My Work <i class="fas fa-arrow-right"></i></a>
+                <a href="#work" class="btn-primary">Explore My Work</a>
                 <a href="#contact" class="btn-secondary">Contact Me</a>
             </div>
         </div>
@@ -75,7 +77,7 @@
             </div>
             <div class="about-text">
                 <h2>About <span class="gradient-text">Me</span></h2>
-                <p>I am a passionate Front-End Developer based in Egypt. I specialize in turning complex design concepts into fast, interactive, and seamless user experiences using modern HTML, CSS, JavaScript, and Firebase architecture.</p>
+                <p>I am a passionate Front-End Developer based in Egypt. I love turning complex design grids into pixel-perfect, clean code.</p>
                 <div class="about-info">
                     <div class="info-box">
                         <h3>01+</h3>
@@ -90,83 +92,73 @@
         </div>
     </section>
 
+    <section class="features-section reveal" id="features">
+        <div class="section-header">
+            <h2>What I <span class="gradient-text">Deliver</span></h2>
+            <p>I don't just write code; I craft high-performance digital experiences.</p>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-bolt"></i></div>
+                <h3>Lightning Fast</h3>
+                <p>Optimized code and lightweight assets ensuring your website loads in milliseconds.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-mobile-alt"></i></div>
+                <h3>Pixel Perfect</h3>
+                <p>Flawless rendering across all devices, from ultra-wide monitors to small mobile screens.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-code"></i></div>
+                <h3>Clean & Scalable</h3>
+                <p>Maintainable, well-commented code built using the latest industry best practices.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="skills-section reveal" id="skills">
+        <div class="section-header">
+            <h2>My <span class="gradient-text">Tech Stack</span></h2>
+            <p>The technologies and tools I use to bring designs to life.</p>
+        </div>
+        <div class="skills-grid">
+            <div class="skill-card">
+                <i class="fab fa-html5" style="color: #e34c26;"></i>
+                <h3>HTML5</h3>
+                <p>Semantic Markup & SEO</p>
+            </div>
+            <div class="skill-card">
+                <i class="fab fa-css3-alt" style="color: #264de4;"></i>
+                <h3>CSS3</h3>
+                <p>Flexbox, Grid & Animations</p>
+            </div>
+            <div class="skill-card">
+                <i class="fab fa-js" style="color: #f7df1e;"></i>
+                <h3>JavaScript</h3>
+                <p>ES6+, DOM Manipulation</p>
+            </div>
+            <div class="skill-card">
+                <i class="fab fa-python" style="color: #3776ab;"></i>
+                <h3>Python</h3>
+                <p>Backend & Scripting (Learning)</p>
+            </div>
+        </div>
+    </section>
+
     <section class="portfolio-section reveal" id="work">
         <div class="section-header">
             <h2>Featured <span class="gradient-text">Projects</span></h2>
-            <p>Some of the landing pages and interactive interfaces I have built.</p>
+            <p>Some of the landing pages and interfaces I have crafted.</p>
         </div>
-        <div class="portfolio-grid">
-            
-            <!-- Project 1 -->
-            <div class="project-card" data-tilt>
-                <div class="project-img">
-                    <img src="andria-mounir-home.jpeg" alt="Andria Mounir Project">
-                </div>
-                <div class="project-info">
-                    <h3>Andria Mounir - Personal Portfolio</h3>
-                    <p>A sleek dynamic portfolio tailored for a Graphic Designer & Video Editor, featuring a dark visual-first interface, interactive media showcase, and smooth motion effects.</p>
-                    <div class="project-tech">
-                        <span>HTML5</span>
-                        <span>CSS3</span>
-                        <span>JavaScript</span>
-                    </div>
-                    <div class="project-links-container">
-                        <a href="https://andria-mounir.vercel.app" target="_blank" class="btn-live-demo">
-                            <span>Live Preview</span> <i class="fas fa-external-link-alt"></i>
-                        </a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Project 2 -->
-            <div class="project-card" data-tilt>
-                <div class="project-img">
-                    <img src="coach-nover-home.jpeg" alt="COACH NOVER Home Section">
-                </div>
-                <div class="project-info">
-                    <h3>COACH NOVER - Fitness Platform</h3>
-                    <p>A modern and responsive fitness coaching platform featuring customized training plans, interactive workout schedules, and direct consultation booking.</p>
-                    <div class="project-tech">
-                        <span>HTML5</span>
-                        <span>CSS3</span>
-                        <span>JavaScript</span>
-                    </div>
-                    <div class="project-links-container">
-                        <a href="https://coach-nover.vercel.app/" target="_blank" class="btn-live-demo">
-                            <span>Live Preview</span> <i class="fas fa-external-link-alt"></i>
-                        </a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Project 3 -->
-            <div class="project-card" data-tilt>
-                <div class="project-img">
-                    <img src="https://images.unsplash.com/photo-1545241047-6083a3684587?auto=format&fit=crop&w=800&q=80" alt="Greenery Co.">
-                </div>
-                <div class="project-info">
-                    <h3>Greenery Co. - E-Commerce Concept</h3>
-                    <p>A fully responsive plant shop concept with an interactive side-drawer shopping cart, local storage persistence, and smooth custom animations.</p>
-                    <div class="project-tech">
-                        <span>HTML5</span>
-                        <span>CSS3</span>
-                        <span>JavaScript</span>
-                    </div>
-                    <div class="project-links-container">
-                        <a href="https://kyrillos-remon.github.io/greenery-shop/" target="_blank" class="btn-live-demo">
-                            <span>Live Preview</span> <i class="fas fa-external-link-alt"></i>
-                        </a>
-                    </div>
-                </div>
-            </div>
-
+        <div class="portfolio-grid" id="portfolio-grid">
+            <!-- Dynamic projects loaded via Firebase Firestore -->
         </div>
     </section>
 
     <section class="contact-section reveal" id="contact">
         <div class="section-header">
             <h2>Let's <span class="gradient-text">Connect</span></h2>
-            <p>Have a project in mind or want to work together? Drop me a message.</p>
+            <p>Have a project in mind or just want to chat? Drop me a message.</p>
         </div>
         <div class="contact-container">
             <form class="contact-form" id="my-contact-form">
@@ -187,16 +179,23 @@
         </div>
     </section>
 
+    <div class="modal-overlay" id="thanks-modal">
+        <div class="modal-card">
+            <div class="modal-icon"><i class="fas fa-check-circle"></i></div>
+            <h3>Thanks!</h3>
+            <p>Thank you for contacting us. We will get back to you as soon as possible.</p>
+            <button class="btn-primary" onclick="closeModal()">Close</button>
+        </div>
+    </div>
+
     <footer>
-        <p>&copy; 2026 Kyrillos Remon. All rights reserved.</p>
+        <p>&copy; 2026 Kyrillos Remon. Built with <i class="fas fa-heart" style="color: #a855f7;"></i></p>
         <div class="footer-socials">
-            <a href="https://github.com/kyrillos-Remon" target="_blank"><i class="fab fa-github"></i></a>
-            <a href="https://wa.me/201272301399" target="_blank"><i class="fab fa-whatsapp"></i></a>
+            <a href="https://github.com/kyrillos-Remon" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i></a>
+            <a href="https://wa.me/201272301399" target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp"></i></a>
         </div>
     </footer>
 
-    <!-- Smooth Scroll & Vanilla Tilt Scripts -->
-    <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.19/bundled/lenis.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.0/vanilla-tilt.min.js"></script>
     <script src="script.js"></script>
 </body>
