@@ -629,6 +629,40 @@ nav {
     box-shadow: 0 15px 35px rgba(59, 130, 246, 0.15);
 }
 
+/* Live Preview Button Enhancement */
+.btn-live-demo {
+    width: 100%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 20px;
+    background: rgba(168, 85, 247, 0.08);
+    border: 1px solid rgba(168, 85, 247, 0.25);
+    border-radius: 12px;
+    color: #fff;
+    font-weight: 600;
+    font-size: 14px;
+    text-decoration: none;
+    transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-live-demo i {
+    color: #a855f7;
+    transition: transform 0.3s ease;
+}
+
+.btn-live-demo:hover {
+    background: linear-gradient(135deg, #a855f7, #6366f1);
+    border-color: transparent;
+    box-shadow: 0 10px 25px rgba(168, 85, 247, 0.4);
+    transform: translateY(-2px);
+}
+
+.btn-live-demo:hover i {
+    transform: translateX(5px);
+    color: #fff;
+}
+
 .contact-container {
     max-width: 600px;
     margin: 0 auto;
