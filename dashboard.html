@@ -48,7 +48,6 @@
         .stat-info p { font-size: 13px; color: #888; }
 
         .admin-section { background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(255, 255, 255, 0.08); padding: 30px; border-radius: 20px; margin-bottom: 40px; }
-
         .section-title { font-size: 1.4rem; margin-bottom: 25px; display: flex; align-items: center; gap: 10px; }
         .section-title i { color: #a855f7; }
 
@@ -68,7 +67,6 @@
         .btn-action.delete:hover { background: #ef4444; color: #fff; border-color: #ef4444; }
 
         .empty-state { text-align: center; padding: 40px 20px; grid-column: 1 / -1; color: #666; }
-        .empty-state i { font-size: 48px; margin-bottom: 15px; color: rgba(168, 85, 247, 0.3); }
     </style>
 </head>
 <body>
@@ -120,7 +118,7 @@
             </div>
         </div>
 
-        <!-- Add Project Section -->
+        <!-- Add Project Form with Local File Upload -->
         <div class="admin-section">
             <h2 class="section-title"><i class="fas fa-plus-circle"></i> Add New Project</h2>
             <form id="add-project-form">
@@ -130,8 +128,12 @@
                         <input type="text" id="p-title" placeholder="e.g. COACH NOVER" required>
                     </div>
                     <div class="input-group">
-                        <label>Image URL</label>
-                        <input type="url" id="p-image" placeholder="e.g. https://domain.com/image.png" required>
+                        <label>Upload Image from Device</label>
+                        <input type="file" id="p-image-file" accept="image/*">
+                    </div>
+                    <div class="input-group">
+                        <label>Or Image URL (Optional)</label>
+                        <input type="url" id="p-image-url" placeholder="https://...">
                     </div>
                     <div class="input-group">
                         <label>Live Preview Link</label>
@@ -139,7 +141,7 @@
                     </div>
                     <div class="input-group">
                         <label>Tech Stack (Comma Separated)</label>
-                        <input type="text" id="p-tech" placeholder="e.g. HTML5, CSS3, JavaScript" required>
+                        <input type="text" id="p-tech" placeholder="HTML5, CSS3, JavaScript" required>
                     </div>
                 </div>
                 <div class="input-group">
@@ -151,7 +153,7 @@
         </div>
 
         <!-- Manage Projects -->
-        <h2 class="section-title"><i class="fas fa-layer-group"></i> Manage Published Projects</h2>
+        <h2 class="section-title"><i class="fas fa-layer-group"></i> Manage Projects</h2>
         <div class="admin-projects-grid" id="admin-projects-container" style="margin-bottom: 40px;"></div>
 
         <!-- Inbox Messages -->
@@ -159,9 +161,11 @@
         <div class="messages-grid" id="messages-container"></div>
     </div>
 
+    <!-- Firebase Compat Libraries -->
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-storage-compat.js"></script>
 
     <script>
         const firebaseConfig = {
@@ -175,6 +179,7 @@
         firebase.initializeApp(firebaseConfig);
         const auth = firebase.auth();
         const db = firebase.firestore();
+        const storage = firebase.storage();
 
         const loginScreen = document.getElementById('login-screen');
         const dashboardContent = document.getElementById('dashboard-content');
@@ -185,6 +190,31 @@
         const totalProjectsElement = document.getElementById('total-projects');
         const btnLogin = document.getElementById('btn-login');
 
+        // المشاريع الحالية لرفعها تلقائياً عند أول تشغيل
+        const initialProjects = [
+            {
+                title: "Andria Mounir - Personal Portfolio",
+                description: "A sleek dynamic portfolio tailored for a Graphic Designer & Video Editor, featuring a dark visual-first interface, interactive media showcase, smooth motion effects, and responsive design.",
+                imageUrl: "andria-mounir-home.jpeg",
+                liveUrl: "https://andria-mounir.vercel.app",
+                tech: "HTML5, CSS3, JavaScript"
+            },
+            {
+                title: "COACH NOVER - Fitness Platform",
+                description: "A modern and responsive fitness coaching platform featuring customized training plans, interactive workout schedules, and direct personal trainer consultation interfaces.",
+                imageUrl: "coach-nover-home.jpeg",
+                liveUrl: "https://coach-nover.vercel.app/",
+                tech: "HTML5, CSS3, JavaScript"
+            },
+            {
+                title: "Greenery Co. - E-Commerce Concept",
+                description: "A fully responsive plant shop concept with an interactive side-drawer shopping cart, local storage persistence, smooth scrolling, and custom animations.",
+                imageUrl: "https://images.unsplash.com/photo-1545241047-6083a3684587?auto=format&fit=crop&w=800&q=80",
+                liveUrl: "https://kyrillos-remon.github.io/greenery-shop/",
+                tech: "HTML5, CSS3, JavaScript"
+            }
+        ];
+
         let unsubscribeMessages = null;
         let unsubscribeProjects = null;
 
@@ -192,49 +222,67 @@
             if (user) {
                 loginScreen.style.display = 'none';
                 dashboardContent.style.display = 'block';
+                seedInitialProjects();
                 loadMessages();
                 loadAdminProjects();
             } else {
                 loginScreen.style.display = 'flex';
                 dashboardContent.style.display = 'none';
-                messagesContainer.innerHTML = '';
-                adminProjectsContainer.innerHTML = '';
-                if (unsubscribeMessages) unsubscribeMessages();
-                if (unsubscribeProjects) unsubscribeProjects();
             }
         });
 
         loginForm.addEventListener('submit', (e) => {
             e.preventDefault();
-            const emailInput = document.getElementById('admin-email').value.trim();
-            const passwordInput = document.getElementById('admin-password').value.trim();
-
             btnLogin.innerText = "Authenticating...";
-
-            auth.signInWithEmailAndPassword(emailInput, passwordInput)
-                .then(() => {
-                    btnLogin.innerHTML = `Access Dashboard <i class="fas fa-arrow-right" style="margin-left: 8px;"></i>`;
-                })
-                .catch((error) => {
-                    alert("Access Denied: " + error.message);
-                    btnLogin.innerHTML = `Access Dashboard <i class="fas fa-arrow-right" style="margin-left: 8px;"></i>`;
-                });
+            auth.signInWithEmailAndPassword(
+                document.getElementById('admin-email').value.trim(),
+                document.getElementById('admin-password').value.trim()
+            )
+            .catch(err => alert("Access Denied: " + err.message))
+            .finally(() => btnLogin.innerHTML = `Access Dashboard <i class="fas fa-arrow-right"></i>`);
         });
 
-        document.getElementById('logout-btn').addEventListener('click', () => {
-            auth.signOut();
-        });
+        document.getElementById('logout-btn').addEventListener('click', () => auth.signOut());
 
-        // Publish New Project
+        // رفع المشاريع القديمة تلقائياً للداشبورد إذا كانت فارغة
+        async function seedInitialProjects() {
+            const snap = await db.collection("projects").get();
+            if (snap.empty) {
+                for (let proj of initialProjects) {
+                    await db.collection("projects").add({
+                        ...proj,
+                        createdAt: firebase.firestore.FieldValue.serverTimestamp()
+                    });
+                }
+            }
+        }
+
+        // إضافة مشروع جديد مع دعم رفع الصور من الجهاز
         document.getElementById('add-project-form').addEventListener('submit', async (e) => {
             e.preventDefault();
             const btn = document.getElementById('btn-save-project');
-            btn.innerHTML = `<i class="fas fa-spinner fa-spin"></i> Publishing...`;
+            const fileInput = document.getElementById('p-image-file');
+            const urlInput = document.getElementById('p-image-url').value.trim();
+            let finalImageUrl = urlInput;
+
+            btn.innerHTML = `<i class="fas fa-spinner fa-spin"></i> Processing...`;
 
             try {
+                if (fileInput.files.length > 0) {
+                    const file = fileInput.files[0];
+                    const ref = storage.ref(`projects/${Date.now()}_${file.name}`);
+                    await ref.put(file);
+                    finalImageUrl = await ref.getDownloadURL();
+                }
+
+                if (!finalImageUrl) {
+                    alert("Please select an image file or provide an image URL.");
+                    return;
+                }
+
                 await db.collection("projects").add({
                     title: document.getElementById('p-title').value.trim(),
-                    imageUrl: document.getElementById('p-image').value.trim(),
+                    imageUrl: finalImageUrl,
                     liveUrl: document.getElementById('p-live').value.trim(),
                     tech: document.getElementById('p-tech').value.trim(),
                     description: document.getElementById('p-desc').value.trim(),
@@ -244,34 +292,30 @@
                 alert("Project Published Successfully!");
                 document.getElementById('add-project-form').reset();
             } catch (err) {
-                alert("Error publishing: " + err.message);
+                alert("Error: " + err.message);
             } finally {
                 btn.innerHTML = `<i class="fas fa-upload"></i> Publish Project`;
             }
         });
 
         function loadAdminProjects() {
-            unsubscribeProjects = db.collection("projects").orderBy("createdAt", "desc").onSnapshot((snapshot) => {
+            unsubscribeProjects = db.collection("projects").orderBy("createdAt", "desc").onSnapshot(snapshot => {
                 adminProjectsContainer.innerHTML = '';
                 totalProjectsElement.textContent = snapshot.docs.length;
 
-                if (snapshot.empty) {
-                    adminProjectsContainer.innerHTML = `<div class="empty-state"><p>No projects published yet.</p></div>`;
-                    return;
-                }
-
-                snapshot.forEach((doc) => {
+                snapshot.forEach(doc => {
                     const data = doc.data();
                     const card = document.createElement('div');
                     card.className = 'proj-card';
                     card.innerHTML = `
                         <div>
-                            <h4 style="color:#a855f7; font-size: 18px; margin-bottom:5px;">${escapeHtml(data.title)}</h4>
-                            <p style="font-size:13px; color:#aaa; margin-bottom:15px;">${escapeHtml(data.description)}</p>
+                            <img src="${escapeHtml(data.imageUrl)}" style="width:100%; height:120px; object-fit:cover; border-radius:10px; margin-bottom:10px;">
+                            <h4 style="color:#a855f7; font-size: 16px;">${escapeHtml(data.title)}</h4>
+                            <p style="font-size:12px; color:#aaa; margin-top:5px;">${escapeHtml(data.description)}</p>
                         </div>
-                        <div class="msg-actions">
-                            <a href="${escapeHtml(data.liveUrl)}" target="_blank" class="btn-action reply" title="View Live"><i class="fas fa-external-link-alt"></i></a>
-                            <button class="btn-action delete" onclick="deleteProject('${doc.id}')" title="Delete Project"><i class="fas fa-trash-alt"></i></button>
+                        <div class="msg-actions" style="margin-top:15px;">
+                            <a href="${escapeHtml(data.liveUrl)}" target="_blank" class="btn-action reply"><i class="fas fa-external-link-alt"></i></a>
+                            <button class="btn-action delete" onclick="deleteProject('${doc.id}')"><i class="fas fa-trash-alt"></i></button>
                         </div>
                     `;
                     adminProjectsContainer.appendChild(card);
@@ -280,25 +324,18 @@
         }
 
         function deleteProject(id) {
-            if (confirm("Are you sure you want to delete this project?")) {
-                db.collection("projects").doc(id).delete().catch(err => alert("Delete failed: " + err.message));
+            if (confirm("Delete this project?")) {
+                db.collection("projects").doc(id).delete();
             }
         }
 
         function loadMessages() {
-            unsubscribeMessages = db.collection("messages").orderBy("timestamp", "desc").onSnapshot((snapshot) => {
+            unsubscribeMessages = db.collection("messages").orderBy("timestamp", "desc").onSnapshot(snapshot => {
                 messagesContainer.innerHTML = '';
                 totalMessagesElement.textContent = snapshot.docs.length;
 
-                if (snapshot.empty) {
-                    messagesContainer.innerHTML = `<div class="empty-state"><i class="far fa-folder-open"></i><p>No messages received yet.</p></div>`;
-                    return;
-                }
-
-                snapshot.forEach((doc) => {
+                snapshot.forEach(doc => {
                     const data = doc.data();
-                    const date = data.timestamp ? new Date(data.timestamp.toDate()).toLocaleString() : 'Just now';
-
                     const card = document.createElement('div');
                     card.className = 'msg-card';
                     card.innerHTML = `
@@ -308,13 +345,12 @@
                                     <h4>${escapeHtml(data.name)}</h4>
                                     <p>${escapeHtml(data.email)}</p>
                                 </div>
-                                <span class="msg-date">${date}</span>
                             </div>
                             <div class="msg-body">${escapeHtml(data.message)}</div>
                         </div>
                         <div class="msg-actions">
-                            <a href="mailto:${escapeHtml(data.email)}" class="btn-action reply" title="Reply via Email"><i class="fas fa-reply"></i></a>
-                            <button class="btn-action delete" onclick="deleteMessage('${doc.id}')" title="Delete Message"><i class="fas fa-trash-alt"></i></button>
+                            <a href="mailto:${escapeHtml(data.email)}" class="btn-action reply"><i class="fas fa-reply"></i></a>
+                            <button class="btn-action delete" onclick="deleteMessage('${doc.id}')"><i class="fas fa-trash-alt"></i></button>
                         </div>
                     `;
                     messagesContainer.appendChild(card);
@@ -323,18 +359,14 @@
         }
 
         function deleteMessage(id) {
-            if (confirm("Are you sure you want to delete this message permanently?")) {
-                db.collection("messages").doc(id).delete().catch(err => alert("Delete failed: " + err.message));
+            if (confirm("Delete this message?")) {
+                db.collection("messages").doc(id).delete();
             }
         }
 
         function escapeHtml(str) {
             if (!str) return '';
-            return str.replace(/&/g, "&amp;")
-                      .replace(/</g, "&lt;")
-                      .replace(/>/g, "&gt;")
-                      .replace(/"/g, "&quot;")
-                      .replace(/'/g, "&#039;");
+            return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
         }
     </script>
 </body>
