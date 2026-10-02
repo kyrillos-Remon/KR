@@ -118,7 +118,6 @@
             </div>
         </div>
 
-        <!-- Add Project Form with Local File Upload -->
         <div class="admin-section">
             <h2 class="section-title"><i class="fas fa-plus-circle"></i> Add New Project</h2>
             <form id="add-project-form">
@@ -152,16 +151,13 @@
             </form>
         </div>
 
-        <!-- Manage Projects -->
         <h2 class="section-title"><i class="fas fa-layer-group"></i> Manage Projects</h2>
         <div class="admin-projects-grid" id="admin-projects-container" style="margin-bottom: 40px;"></div>
 
-        <!-- Inbox Messages -->
         <h2 class="section-title"><i class="fas fa-paper-plane"></i> Inbox Messages</h2>
         <div class="messages-grid" id="messages-container"></div>
     </div>
 
-    <!-- Firebase Compat Libraries -->
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
@@ -190,7 +186,6 @@
         const totalProjectsElement = document.getElementById('total-projects');
         const btnLogin = document.getElementById('btn-login');
 
-        // المشاريع الحالية لرفعها تلقائياً عند أول تشغيل
         const initialProjects = [
             {
                 title: "Andria Mounir - Personal Portfolio",
@@ -244,7 +239,6 @@
 
         document.getElementById('logout-btn').addEventListener('click', () => auth.signOut());
 
-        // رفع المشاريع القديمة تلقائياً للداشبورد إذا كانت فارغة
         async function seedInitialProjects() {
             const snap = await db.collection("projects").get();
             if (snap.empty) {
@@ -257,7 +251,6 @@
             }
         }
 
-        // إضافة مشروع جديد مع دعم رفع الصور من الجهاز
         document.getElementById('add-project-form').addEventListener('submit', async (e) => {
             e.preventDefault();
             const btn = document.getElementById('btn-save-project');
