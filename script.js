@@ -1,4 +1,3 @@
-// Dismiss Intro Loader
 function dismissLoader() {
     const loader = document.getElementById('intro-loader');
     if (loader) {
@@ -20,7 +19,6 @@ document.addEventListener('DOMContentLoaded', () => {
     setTimeout(dismissLoader, 1500);
 });
 
-// Firebase Setup
 const firebaseConfig = {
     apiKey: "AIzaSyA97oVLYP7xzJWV0jyFVV5n2pwEGdpvLds",
     authDomain: "kyrillos-remon.firebaseapp.com",
@@ -30,20 +28,19 @@ const firebaseConfig = {
     appId: "1:274277525849:web:bcd0d4111a22164aa30448"
 };
 
-if (!firebase.apps.length) {
+if (typeof firebase !== 'undefined' && !firebase.apps.length) {
     firebase.initializeApp(firebaseConfig);
 }
-const db = firebase.firestore();
+const db = (typeof firebase !== 'undefined') ? firebase.firestore() : null;
 
 function escapeHtml(str) {
     if (!str) return '';
     return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 }
 
-// Fetch Dynamic Projects from Firebase
 async function loadDynamicProjects() {
     const grid = document.getElementById('portfolio-grid');
-    if (!grid) return;
+    if (!grid || !db) return;
 
     try {
         const snapshot = await db.collection("projects").orderBy("createdAt", "desc").get();
@@ -82,13 +79,12 @@ async function loadDynamicProjects() {
             grid.appendChild(card);
         });
     } catch (err) {
-        console.error("Error loading projects:", err);
+        console.error(err);
     }
 }
 
 document.addEventListener('DOMContentLoaded', loadDynamicProjects);
 
-// Mobile Nav Toggle (3 Lines to X Animation) & Link click close
 const mobileMenuBtn = document.getElementById('mobile-menu');
 const navLinksList = document.getElementById('nav-links');
 
@@ -109,20 +105,17 @@ if (mobileMenuBtn && navLinksList) {
     });
 }
 
-// Header Background Effect & ScrollSpy Active Section Indicator
 const navbar = document.querySelector('nav');
 const sections = document.querySelectorAll('section, header');
 const navLinks = document.querySelectorAll('.nav-links a');
 
 window.addEventListener('scroll', () => {
-    // 1. Navbar dark backdrop on scroll
     if (window.scrollY > 50) {
         navbar.classList.add('scrolled');
     } else {
         navbar.classList.remove('scrolled');
     }
 
-    // 2. ScrollSpy (Glow current section link)
     let currentSectionId = '';
     sections.forEach(section => {
         const sectionTop = section.offsetTop - 120;
@@ -140,11 +133,10 @@ window.addEventListener('scroll', () => {
     });
 });
 
-// Contact Form Submission with Firebase
 const form = document.getElementById('my-contact-form');
 const modal = document.getElementById('thanks-modal');
 
-if (form) {
+if (form && db) {
     form.addEventListener('submit', function(e) {
         e.preventDefault();
         const honeypot = document.getElementById('honeypot');
@@ -161,7 +153,7 @@ if (form) {
             form.reset();
         })
         .catch(err => {
-            alert("Error sending message: " + err.message);
+            alert(err.message);
         });
     });
 }
@@ -170,7 +162,6 @@ function closeModal() {
     if (modal) modal.classList.remove('active');
 }
 
-// Smooth Intersection Observer for Animations
 const revealObserver = new IntersectionObserver((entries, observer) => {
     entries.forEach(entry => {
         if (entry.isIntersecting) {
