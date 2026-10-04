@@ -40,7 +40,7 @@ function escapeHtml(str) {
     return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 }
 
-// Fetch All Dynamic Projects from Firebase
+// Fetch Dynamic Projects from Firebase
 async function loadDynamicProjects() {
     const grid = document.getElementById('portfolio-grid');
     if (!grid) return;
@@ -88,7 +88,7 @@ async function loadDynamicProjects() {
 
 document.addEventListener('DOMContentLoaded', loadDynamicProjects);
 
-// Mobile Nav Toggle (3 Lines to X Animation) & Backdrop Close
+// Mobile Nav Toggle (3 Lines to X Animation) & Link click close
 const mobileMenuBtn = document.getElementById('mobile-menu');
 const navLinksList = document.getElementById('nav-links');
 
@@ -109,20 +109,20 @@ if (mobileMenuBtn && navLinksList) {
     });
 }
 
-// Header Scroll Effect & ScrollSpy (Highlight link on current section)
+// Header Background Effect & ScrollSpy Active Section Indicator
 const navbar = document.querySelector('nav');
 const sections = document.querySelectorAll('section, header');
 const navLinks = document.querySelectorAll('.nav-links a');
 
 window.addEventListener('scroll', () => {
-    // 1. Add background blur & shadow on scroll
+    // 1. Navbar dark backdrop on scroll
     if (window.scrollY > 50) {
         navbar.classList.add('scrolled');
     } else {
         navbar.classList.remove('scrolled');
     }
 
-    // 2. ScrollSpy: Active nav item based on position
+    // 2. ScrollSpy (Glow current section link)
     let currentSectionId = '';
     sections.forEach(section => {
         const sectionTop = section.offsetTop - 120;
@@ -140,7 +140,37 @@ window.addEventListener('scroll', () => {
     });
 });
 
-// Scroll Reveal Observer
+// Contact Form Submission with Firebase
+const form = document.getElementById('my-contact-form');
+const modal = document.getElementById('thanks-modal');
+
+if (form) {
+    form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        const honeypot = document.getElementById('honeypot');
+        if (honeypot && honeypot.value) return;
+
+        db.collection("messages").add({
+            name: document.getElementById('user_name').value,
+            email: document.getElementById('user_email').value,
+            message: document.getElementById('user_message').value,
+            timestamp: firebase.firestore.FieldValue.serverTimestamp()
+        })
+        .then(() => {
+            if (modal) modal.classList.add('active');
+            form.reset();
+        })
+        .catch(err => {
+            alert("Error sending message: " + err.message);
+        });
+    });
+}
+
+function closeModal() {
+    if (modal) modal.classList.remove('active');
+}
+
+// Smooth Intersection Observer for Animations
 const revealObserver = new IntersectionObserver((entries, observer) => {
     entries.forEach(entry => {
         if (entry.isIntersecting) {
