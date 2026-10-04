@@ -88,7 +88,7 @@ async function loadDynamicProjects() {
 
 document.addEventListener('DOMContentLoaded', loadDynamicProjects);
 
-// Mobile Nav Menu
+// Mobile Nav Menu Handler
 const mobileMenuBtn = document.getElementById('mobile-menu');
 const navLinksList = document.getElementById('nav-links');
 
@@ -96,6 +96,17 @@ if (mobileMenuBtn && navLinksList) {
     mobileMenuBtn.addEventListener('click', () => {
         mobileMenuBtn.classList.toggle('is-active');
         navLinksList.classList.toggle('active');
+    });
+
+    // Close menu when clicking on any nav link
+    const navLinksItems = document.querySelectorAll('.nav-links a');
+    navLinksItems.forEach(link => {
+        link.addEventListener('click', () => {
+            if (navLinksList.classList.contains('active')) {
+                navLinksList.classList.remove('active');
+                mobileMenuBtn.classList.remove('is-active');
+            }
+        });
     });
 }
 
@@ -132,15 +143,22 @@ function closeModal() {
 // Smooth Intersection Observer for Scroll Animations
 const revealObserverOptions = {
     root: null,
-    threshold: 0.12,
+    threshold: 0.15,
     rootMargin: "0px 0px -40px 0px"
 };
 
-const revealObserver = new IntersectionObserver((entries) => {
+const revealObserver = new IntersectionObserver((entries, observer) => {
     entries.forEach(entry => {
         if (entry.isIntersecting) {
             entry.target.classList.add('revealed');
-            revealObserver.unobserve(entry.target);
+            
+            // Stagger animation for grid cards
+            const children = entry.target.querySelectorAll('.feature-card, .skill-card, .project-card');
+            children.forEach((child, index) => {
+                child.style.transitionDelay = `${index * 0.12}s`;
+            });
+
+            observer.unobserve(entry.target);
         }
     });
 }, revealObserverOptions);
