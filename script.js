@@ -1,4 +1,4 @@
-// Remove loader safely on load
+// Dismiss Intro Loader
 function dismissLoader() {
     const loader = document.getElementById('intro-loader');
     if (loader) {
@@ -17,7 +17,7 @@ function dismissLoader() {
 
 window.addEventListener('load', dismissLoader);
 document.addEventListener('DOMContentLoaded', () => {
-    setTimeout(dismissLoader, 1500); // Fallback timeout
+    setTimeout(dismissLoader, 1500);
 });
 
 // Firebase Setup
@@ -40,7 +40,7 @@ function escapeHtml(str) {
     return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 }
 
-// Fetch Dynamic Projects
+// Fetch All Dynamic Projects from Firebase
 async function loadDynamicProjects() {
     const grid = document.getElementById('portfolio-grid');
     if (!grid) return;
@@ -88,7 +88,7 @@ async function loadDynamicProjects() {
 
 document.addEventListener('DOMContentLoaded', loadDynamicProjects);
 
-// Mobile Nav Menu Handler
+// Mobile Nav Toggle (3 Lines to X Animation) & Backdrop Close
 const mobileMenuBtn = document.getElementById('mobile-menu');
 const navLinksList = document.getElementById('nav-links');
 
@@ -98,7 +98,6 @@ if (mobileMenuBtn && navLinksList) {
         navLinksList.classList.toggle('active');
     });
 
-    // Close menu when clicking on any nav link
     const navLinksItems = document.querySelectorAll('.nav-links a');
     navLinksItems.forEach(link => {
         link.addEventListener('click', () => {
@@ -110,60 +109,48 @@ if (mobileMenuBtn && navLinksList) {
     });
 }
 
-// Contact Form Handler
-const form = document.getElementById('my-contact-form');
-const modal = document.getElementById('thanks-modal');
+// Header Scroll Effect & ScrollSpy (Highlight link on current section)
+const navbar = document.querySelector('nav');
+const sections = document.querySelectorAll('section, header');
+const navLinks = document.querySelectorAll('.nav-links a');
 
-if (form) {
-    form.addEventListener('submit', function(e) {
-        e.preventDefault();
-        const honeypot = document.getElementById('honeypot');
-        if (honeypot && honeypot.value) return;
+window.addEventListener('scroll', () => {
+    // 1. Add background blur & shadow on scroll
+    if (window.scrollY > 50) {
+        navbar.classList.add('scrolled');
+    } else {
+        navbar.classList.remove('scrolled');
+    }
 
-        db.collection("messages").add({
-            name: document.getElementById('user_name').value,
-            email: document.getElementById('user_email').value,
-            message: document.getElementById('user_message').value,
-            timestamp: firebase.firestore.FieldValue.serverTimestamp()
-        })
-        .then(() => {
-            if (modal) modal.classList.add('active');
-            form.reset();
-        })
-        .catch(err => {
-            alert("Error sending message: " + err.message);
-        });
+    // 2. ScrollSpy: Active nav item based on position
+    let currentSectionId = '';
+    sections.forEach(section => {
+        const sectionTop = section.offsetTop - 120;
+        const sectionHeight = section.offsetHeight;
+        if (window.scrollY >= sectionTop && window.scrollY < sectionTop + sectionHeight) {
+            currentSectionId = section.getAttribute('id');
+        }
     });
-}
 
-function closeModal() {
-    if (modal) modal.classList.remove('active');
-}
+    navLinks.forEach(link => {
+        link.classList.remove('active');
+        if (currentSectionId && link.getAttribute('href').includes(currentSectionId)) {
+            link.classList.add('active');
+        }
+    });
+});
 
-// Smooth Intersection Observer for Scroll Animations
-const revealObserverOptions = {
-    root: null,
-    threshold: 0.15,
-    rootMargin: "0px 0px -40px 0px"
-};
-
+// Scroll Reveal Observer
 const revealObserver = new IntersectionObserver((entries, observer) => {
     entries.forEach(entry => {
         if (entry.isIntersecting) {
             entry.target.classList.add('revealed');
-            
-            // Stagger animation for grid cards
-            const children = entry.target.querySelectorAll('.feature-card, .skill-card, .project-card');
-            children.forEach((child, index) => {
-                child.style.transitionDelay = `${index * 0.12}s`;
-            });
-
             observer.unobserve(entry.target);
         }
     });
-}, revealObserverOptions);
+}, { threshold: 0.1 });
 
 document.addEventListener('DOMContentLoaded', () => {
-    const revealSections = document.querySelectorAll('.reveal');
-    revealSections.forEach(section => revealObserver.observe(section));
+    const revealElements = document.querySelectorAll('.reveal');
+    revealElements.forEach(el => revealObserver.observe(el));
 });
