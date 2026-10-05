@@ -1,4 +1,3 @@
-// --- Dismiss Loader cleanly without layout shift ---
 function dismissLoader() {
     const loader = document.getElementById('intro-loader');
     if (loader && !loader.classList.contains('dismissed')) {
@@ -19,7 +18,6 @@ document.addEventListener('DOMContentLoaded', () => {
     setTimeout(dismissLoader, 1500);
 });
 
-// --- Scroll Progress Bar ---
 const progressBar = document.createElement('div');
 progressBar.id = 'scroll-progress';
 document.body.appendChild(progressBar);
@@ -31,7 +29,6 @@ window.addEventListener('scroll', () => {
     progressBar.style.width = scrolled + '%';
 });
 
-// --- Dynamic Typing Effect for Hero Subtitle ---
 const words = ["Front-End Interfaces.", "Responsive Web Apps.", "Clean JS Architectures."];
 let i = 0;
 let timer;
@@ -82,7 +79,6 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 });
 
-// --- Toast Notification System ---
 function showToast(message, type = 'success') {
     let container = document.getElementById('toast-container');
     if (!container) {
@@ -113,7 +109,6 @@ function showToast(message, type = 'success') {
     }, 4000);
 }
 
-// --- Firebase Configuration ---
 const firebaseConfig = {
     apiKey: "AIzaSyA97oVLYP7xzJWV0jyFVV5n2pwEGdpvLds",
     authDomain: "kyrillos-remon.firebaseapp.com",
@@ -133,54 +128,99 @@ function escapeHtml(str) {
     return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 }
 
+let allProjectsData = [];
+
 async function loadDynamicProjects() {
     const grid = document.getElementById('portfolio-grid');
     if (!grid || !db) return;
 
     try {
         const snapshot = await db.collection("projects").orderBy("createdAt", "desc").get();
-        if (snapshot.empty) return;
+        if (snapshot.empty) {
+            grid.innerHTML = '<p style="text-align:center; grid-column: 1/-1; color: var(--text-muted);">No projects found yet.</p>';
+            return;
+        }
 
-        grid.innerHTML = '';
-
+        allProjectsData = [];
         snapshot.forEach(doc => {
-            const data = doc.data();
-            const techList = typeof data.tech === 'string' ? data.tech.split(',') : (data.tech || []);
-
-            const card = document.createElement('div');
-            card.className = 'project-card';
-
-            const techBadges = techList.map(t => 
-                `<span style="background: rgba(168, 85, 247, 0.1); color: #a855f7; padding: 4px 10px; border-radius: 12px; font-size: 12px; font-weight: 600;">${escapeHtml(t.trim())}</span>`
-            ).join('');
-
-            card.innerHTML = `
-                <div class="project-img">
-                    <img src="${escapeHtml(data.imageUrl)}" alt="${escapeHtml(data.title)}" loading="lazy">
-                </div>
-                <div class="project-info">
-                    <h3>${escapeHtml(data.title)}</h3>
-                    <p>${escapeHtml(data.description)}</p>
-                    <div class="project-tech" style="margin: 10px 0; display: flex; gap: 8px; flex-wrap: wrap;">
-                        ${techBadges}
-                    </div>
-                    <div class="project-links-container">
-                        <a href="${escapeHtml(data.liveUrl)}" target="_blank" rel="noopener noreferrer" class="btn-live-demo">
-                            <span>Live Preview</span> <i class="fas fa-arrow-right"></i>
-                        </a>
-                    </div>
-                </div>
-            `;
-            grid.appendChild(card);
+            allProjectsData.push({ id: doc.id, ...doc.data() });
         });
+
+        renderProjects(allProjectsData);
+        setupProjectFilters();
     } catch (err) {
-        console.error(err);
+        console.error("Error loading projects:", err);
     }
+}
+
+function renderProjects(projects) {
+    const grid = document.getElementById('portfolio-grid');
+    if (!grid) return;
+
+    grid.innerHTML = '';
+
+    projects.forEach(data => {
+        const techList = typeof data.tech === 'string' ? data.tech.split(',') : (data.tech || []);
+        
+        const card = document.createElement('div');
+        card.className = 'project-card';
+
+        const techBadges = techList.map(t => 
+            `<span class="tech-tag">${escapeHtml(t.trim())}</span>`
+        ).join('');
+
+        const githubBtn = data.githubUrl ? `
+            <a href="${escapeHtml(data.githubUrl)}" target="_blank" rel="noopener noreferrer" class="btn-github" aria-label="Code">
+                <i class="fab fa-github"></i> <span>Code</span>
+            </a>
+        ` : '';
+
+        card.innerHTML = `
+            <div class="project-img">
+                <img src="${escapeHtml(data.imageUrl)}" alt="${escapeHtml(data.title)}" loading="lazy">
+            </div>
+            <div class="project-info">
+                <h3>${escapeHtml(data.title)}</h3>
+                <p>${escapeHtml(data.description)}</p>
+                <div class="project-tech">
+                    ${techBadges}
+                </div>
+                <div class="project-links-container">
+                    <a href="${escapeHtml(data.liveUrl)}" target="_blank" rel="noopener noreferrer" class="btn-live-demo">
+                        <span>Live Demo</span> <i class="fas fa-external-link-alt"></i>
+                    </a>
+                    ${githubBtn}
+                </div>
+            </div>
+        `;
+        grid.appendChild(card);
+    });
+}
+
+function setupProjectFilters() {
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            filterBtns.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            const category = btn.getAttribute('data-filter').toLowerCase();
+
+            if (category === 'all') {
+                renderProjects(allProjectsData);
+            } else {
+                const filtered = allProjectsData.filter(proj => {
+                    const techStr = (typeof proj.tech === 'string' ? proj.tech : (proj.tech || []).join(',')).toLowerCase();
+                    return techStr.includes(category);
+                });
+                renderProjects(filtered);
+            }
+        });
+    });
 }
 
 document.addEventListener('DOMContentLoaded', loadDynamicProjects);
 
-// --- Mobile Navigation Toggle ---
 const mobileMenuBtn = document.getElementById('mobile-menu');
 const navLinksList = document.getElementById('nav-links');
 
@@ -201,7 +241,6 @@ if (mobileMenuBtn && navLinksList) {
     });
 }
 
-// --- Navbar Scroll Active Links ---
 const navbar = document.querySelector('nav');
 const sections = document.querySelectorAll('section, header');
 const navLinks = document.querySelectorAll('.nav-links a');
@@ -230,7 +269,6 @@ window.addEventListener('scroll', () => {
     });
 });
 
-// --- Contact Form Submission with Toast Notifications ---
 const form = document.getElementById('my-contact-form');
 
 if (form && db) {
@@ -264,7 +302,6 @@ if (form && db) {
     });
 }
 
-// --- Intersection Observer for Reveal Elements ---
 const revealObserver = new IntersectionObserver((entries, observer) => {
     entries.forEach(entry => {
         if (entry.isIntersecting) {
