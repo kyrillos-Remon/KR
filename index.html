@@ -200,9 +200,13 @@
         <div class="portfolio-grid" id="portfolio-grid">
         </div>
 
-        <div class="load-more-container" id="load-more-container" style="display: none;">
-            <button id="load-more-btn" class="btn-secondary">
-                <span>Load More Projects</span> <i class="fas fa-chevron-down"></i>
+        <div class="project-pagination-container" id="pagination-container" style="display: none;">
+            <button id="prev-btn" class="nav-arrow-btn" aria-label="Previous Project" disabled>
+                <i class="fas fa-arrow-left"></i>
+            </button>
+            <span id="page-indicator" class="page-indicator">1 / 1</span>
+            <button id="next-btn" class="nav-arrow-btn" aria-label="Next Project">
+                <i class="fas fa-arrow-right"></i>
             </button>
         </div>
     </section>
