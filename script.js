@@ -129,7 +129,11 @@ function escapeHtml(str) {
 }
 
 let allProjectsData = [];
-let currentIndex = 0;
+let currentPage = 0;
+
+function getItemsPerPage() {
+    return window.innerWidth >= 992 ? 3 : 1;
+}
 
 function setupRealtimeProjects() {
     const grid = document.getElementById('portfolio-grid');
@@ -141,7 +145,6 @@ function setupRealtimeProjects() {
             allProjectsData.push({ id: doc.id, ...doc.data() });
         });
 
-        // Sort by order ASC, fallback to createdAt DESC
         allProjectsData.sort((a, b) => {
             const orderA = typeof a.order === 'number' ? a.order : 999;
             const orderB = typeof b.order === 'number' ? b.order : 999;
@@ -153,72 +156,79 @@ function setupRealtimeProjects() {
 
         if (allProjectsData.length === 0) {
             grid.innerHTML = '<p style="text-align:center; grid-column: 1/-1; color: var(--text-muted);">No projects found yet.</p>';
-            document.getElementById('pagination-container').style.display = 'none';
+            document.getElementById('page-indicator').textContent = '';
             return;
         }
 
-        if (currentIndex >= allProjectsData.length) {
-            currentIndex = Math.max(0, allProjectsData.length - 1);
-        }
-
-        renderCurrentProject();
+        renderProjects();
     }, err => {
         console.error("Error listening to projects:", err);
     });
 }
 
-function renderCurrentProject() {
+function renderProjects() {
     const grid = document.getElementById('portfolio-grid');
-    const paginationContainer = document.getElementById('pagination-container');
     const prevBtn = document.getElementById('prev-btn');
     const nextBtn = document.getElementById('next-btn');
     const pageIndicator = document.getElementById('page-indicator');
 
     if (!grid || allProjectsData.length === 0) return;
 
+    const itemsPerPage = getItemsPerPage();
+    const totalPages = Math.ceil(allProjectsData.length / itemsPerPage);
+
+    if (currentPage >= totalPages) {
+        currentPage = Math.max(0, totalPages - 1);
+    }
+
     grid.innerHTML = '';
-    const data = allProjectsData[currentIndex];
-    const techList = typeof data.tech === 'string' ? data.tech.split(',') : (data.tech || []);
 
-    const card = document.createElement('div');
-    card.className = 'project-card single-project-card';
+    const startIndex = currentPage * itemsPerPage;
+    const visibleProjects = allProjectsData.slice(startIndex, startIndex + itemsPerPage);
 
-    const techBadges = techList.map(t => 
-        `<span class="tech-tag">${escapeHtml(t.trim())}</span>`
-    ).join('');
+    visibleProjects.forEach(data => {
+        const techList = typeof data.tech === 'string' ? data.tech.split(',') : (data.tech || []);
+        const card = document.createElement('div');
+        card.className = 'project-card';
 
-    const githubBtn = data.githubUrl ? `
-        <a href="${escapeHtml(data.githubUrl)}" target="_blank" rel="noopener noreferrer" class="btn-github" aria-label="Code">
-            <i class="fab fa-github"></i> <span>Code</span>
-        </a>
-    ` : '';
+        const techBadges = techList.map(t => 
+            `<span class="tech-tag">${escapeHtml(t.trim())}</span>`
+        ).join('');
 
-    card.innerHTML = `
-        <div class="project-img">
-            <img src="${escapeHtml(data.imageUrl)}" alt="${escapeHtml(data.title)}" loading="lazy">
-        </div>
-        <div class="project-info">
-            <h3>${escapeHtml(data.title)}</h3>
-            <p>${escapeHtml(data.description)}</p>
-            <div class="project-tech">
-                ${techBadges}
+        const githubBtn = data.githubUrl ? `
+            <a href="${escapeHtml(data.githubUrl)}" target="_blank" rel="noopener noreferrer" class="btn-github" aria-label="Code">
+                <i class="fab fa-github"></i> <span>Code</span>
+            </a>
+        ` : '';
+
+        card.innerHTML = `
+            <div class="project-img">
+                <img src="${escapeHtml(data.imageUrl)}" alt="${escapeHtml(data.title)}" loading="lazy">
             </div>
-            <div class="project-links-container">
-                <a href="${escapeHtml(data.liveUrl)}" target="_blank" rel="noopener noreferrer" class="btn-live-demo">
-                    <span>Live Demo</span> <i class="fas fa-external-link-alt"></i>
-                </a>
-                ${githubBtn}
+            <div class="project-info">
+                <h3>${escapeHtml(data.title)}</h3>
+                <p>${escapeHtml(data.description)}</p>
+                <div class="project-tech">
+                    ${techBadges}
+                </div>
+                <div class="project-links-container">
+                    <a href="${escapeHtml(data.liveUrl)}" target="_blank" rel="noopener noreferrer" class="btn-live-demo">
+                        <span>Live Demo</span> <i class="fas fa-external-link-alt"></i>
+                    </a>
+                    ${githubBtn}
+                </div>
             </div>
-        </div>
-    `;
-    grid.appendChild(card);
+        `;
+        grid.appendChild(card);
+    });
 
-    if (paginationContainer) {
-        paginationContainer.style.display = 'flex';
-        pageIndicator.textContent = `${currentIndex + 1} / ${allProjectsData.length}`;
+    if (pageIndicator) {
+        pageIndicator.textContent = `Page ${currentPage + 1} of ${totalPages}`;
+    }
 
-        prevBtn.disabled = (currentIndex === 0);
-        nextBtn.disabled = (currentIndex === allProjectsData.length - 1);
+    if (prevBtn && nextBtn) {
+        prevBtn.disabled = (currentPage === 0);
+        nextBtn.disabled = (currentPage >= totalPages - 1);
     }
 }
 
@@ -230,21 +240,26 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (prevBtn) {
         prevBtn.addEventListener('click', () => {
-            if (currentIndex > 0) {
-                currentIndex--;
-                renderCurrentProject();
+            if (currentPage > 0) {
+                currentPage--;
+                renderProjects();
             }
         });
     }
 
     if (nextBtn) {
         nextBtn.addEventListener('click', () => {
-            if (currentIndex < allProjectsData.length - 1) {
-                currentIndex++;
-                renderCurrentProject();
+            const totalPages = Math.ceil(allProjectsData.length / getItemsPerPage());
+            if (currentPage < totalPages - 1) {
+                currentPage++;
+                renderProjects();
             }
         });
     }
+
+    window.addEventListener('resize', () => {
+        renderProjects();
+    });
 });
 
 const mobileMenuBtn = document.getElementById('mobile-menu');
