@@ -1,7 +1,0 @@
-[
-  {
-    "origin": ["https://kyrillos.sbs"],
-    "method": ["GET", "POST", "PUT", "DELETE", "HEAD"],
-    "maxAgeSeconds": 3600
-  }
-]
