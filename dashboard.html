@@ -63,7 +63,12 @@
         
         .btn-action { width: 38px; height: 38px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.05); color: #aaa; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 14px; transition: 0.2s; text-decoration: none; }
         .btn-action.reply:hover { background: #3b82f6; color: #fff; border-color: #3b82f6; }
+        .btn-action.edit:hover { background: #eab308; color: #fff; border-color: #eab308; }
         .btn-action.delete:hover { background: #ef4444; color: #fff; border-color: #ef4444; }
+
+        /* Modal Styles */
+        .modal { display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.8); backdrop-filter: blur(10px); z-index: 2000; align-items: center; justify-content: center; padding: 20px; }
+        .modal-card { background: #0d0d18; border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 20px; padding: 30px; width: 100%; max-width: 600px; max-height: 90vh; overflow-y: auto; }
     </style>
 </head>
 <body>
@@ -124,12 +129,8 @@
                         <input type="text" id="p-title" placeholder="e.g. COACH NOVER" required>
                     </div>
                     <div class="input-group">
-                        <label>Upload Image from Device</label>
-                        <input type="file" id="p-image-file" accept="image/*">
-                    </div>
-                    <div class="input-group">
-                        <label>Or Image URL (Optional)</label>
-                        <input type="url" id="p-image-url" placeholder="https://...">
+                        <label>Image URL</label>
+                        <input type="url" id="p-image-url" placeholder="https://..." required>
                     </div>
                     <div class="input-group">
                         <label>Live Preview Link</label>
@@ -138,6 +139,10 @@
                     <div class="input-group">
                         <label>Tech Stack (Comma Separated)</label>
                         <input type="text" id="p-tech" placeholder="HTML5, CSS3, JavaScript" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Order Number (e.g. 1, 2, 3)</label>
+                        <input type="number" id="p-order" placeholder="1" value="1" required>
                     </div>
                 </div>
                 <div class="input-group">
@@ -155,10 +160,47 @@
         <div class="messages-grid" id="messages-container"></div>
     </div>
 
+    <!-- Edit Project Modal -->
+    <div class="modal" id="edit-modal">
+        <div class="modal-card">
+            <h2 class="section-title" style="margin-bottom: 15px;"><i class="fas fa-edit"></i> Edit Project</h2>
+            <form id="edit-project-form">
+                <input type="hidden" id="edit-p-id">
+                <div class="input-group">
+                    <label>Project Title</label>
+                    <input type="text" id="edit-p-title" required>
+                </div>
+                <div class="input-group">
+                    <label>Image URL</label>
+                    <input type="url" id="edit-p-image-url" required>
+                </div>
+                <div class="input-group">
+                    <label>Live Preview Link</label>
+                    <input type="url" id="edit-p-live" required>
+                </div>
+                <div class="input-group">
+                    <label>Tech Stack (Comma Separated)</label>
+                    <input type="text" id="edit-p-tech" required>
+                </div>
+                <div class="input-group">
+                    <label>Order Number</label>
+                    <input type="number" id="edit-p-order" required>
+                </div>
+                <div class="input-group">
+                    <label>Description</label>
+                    <textarea id="edit-p-desc" rows="3" required></textarea>
+                </div>
+                <div style="display: flex; gap: 10px; justify-content: flex-end;">
+                    <button type="button" class="btn-logout" onclick="closeEditModal()" style="border-color: #555; color: #ccc;">Cancel</button>
+                    <button type="submit" class="btn-glow" style="width: auto; margin-top: 0;">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-storage-compat.js"></script>
 
     <script>
         const firebaseConfig = {
@@ -172,7 +214,6 @@
         firebase.initializeApp(firebaseConfig);
         const auth = firebase.auth();
         const db = firebase.firestore();
-        const storage = firebase.storage();
 
         const loginScreen = document.getElementById('login-screen');
         const dashboardContent = document.getElementById('dashboard-content');
@@ -189,23 +230,28 @@
                 description: "A sleek dynamic portfolio tailored for a Graphic Designer & Video Editor, featuring a dark visual-first interface, interactive media showcase, smooth motion effects, and responsive design.",
                 imageUrl: "andria-mounir-home.jpeg",
                 liveUrl: "https://andria-mounir.vercel.app",
-                tech: "HTML5, CSS3, JavaScript"
+                tech: "HTML5, CSS3, JavaScript",
+                order: 1
             },
             {
                 title: "COACH NOVER - Fitness Platform",
                 description: "A modern and responsive fitness coaching platform featuring customized training plans, interactive workout schedules, and direct personal trainer consultation interfaces.",
                 imageUrl: "coach-nover-home.jpeg",
                 liveUrl: "https://coach-nover.vercel.app/",
-                tech: "HTML5, CSS3, JavaScript"
+                tech: "HTML5, CSS3, JavaScript",
+                order: 2
             },
             {
                 title: "Greenery Co. - E-Commerce Concept",
                 description: "A fully responsive plant shop concept with an interactive side-drawer shopping cart, local storage persistence, smooth scrolling, and custom animations.",
                 imageUrl: "https://images.unsplash.com/photo-1545241047-6083a3684587?auto=format&fit=crop&w=800&q=80",
                 liveUrl: "https://kyrillos-remon.github.io/greenery-shop/",
-                tech: "HTML5, CSS3, JavaScript"
+                tech: "HTML5, CSS3, JavaScript",
+                order: 3
             }
         ];
+
+        let projectsMap = {};
 
         auth.onAuthStateChanged((user) => {
             if (user) {
@@ -248,30 +294,17 @@
         document.getElementById('add-project-form').addEventListener('submit', async (e) => {
             e.preventDefault();
             const btn = document.getElementById('btn-save-project');
-            const fileInput = document.getElementById('p-image-file');
             const urlInput = document.getElementById('p-image-url').value.trim();
-            let finalImageUrl = urlInput;
 
             btn.innerHTML = `<i class="fas fa-spinner fa-spin"></i> Processing...`;
 
             try {
-                if (fileInput.files.length > 0) {
-                    const file = fileInput.files[0];
-                    const ref = storage.ref(`projects/${Date.now()}_${file.name}`);
-                    await ref.put(file);
-                    finalImageUrl = await ref.getDownloadURL();
-                }
-
-                if (!finalImageUrl) {
-                    alert("Please select an image file or provide an image URL.");
-                    return;
-                }
-
                 await db.collection("projects").add({
                     title: document.getElementById('p-title').value.trim(),
-                    imageUrl: finalImageUrl,
+                    imageUrl: urlInput,
                     liveUrl: document.getElementById('p-live').value.trim(),
                     tech: document.getElementById('p-tech').value.trim(),
+                    order: parseInt(document.getElementById('p-order').value) || 1,
                     description: document.getElementById('p-desc').value.trim(),
                     createdAt: firebase.firestore.FieldValue.serverTimestamp()
                 });
@@ -286,29 +319,80 @@
         });
 
         function loadAdminProjects() {
-            db.collection("projects").orderBy("createdAt", "desc").onSnapshot(snapshot => {
+            db.collection("projects").onSnapshot(snapshot => {
                 adminProjectsContainer.innerHTML = '';
                 totalProjectsElement.textContent = snapshot.docs.length;
 
+                let docs = [];
+                projectsMap = {};
                 snapshot.forEach(doc => {
                     const data = doc.data();
+                    projectsMap[doc.id] = data;
+                    docs.push({ id: doc.id, ...data });
+                });
+
+                docs.sort((a, b) => (a.order || 999) - (b.order || 999));
+
+                docs.forEach(data => {
                     const card = document.createElement('div');
                     card.className = 'proj-card';
                     card.innerHTML = `
                         <div>
+                            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 8px;">
+                                <span style="background: rgba(168, 85, 247, 0.2); color: #a855f7; padding: 2px 8px; border-radius: 6px; font-size: 11px; font-weight: 600;">Order: ${data.order || 1}</span>
+                            </div>
                             <img src="${escapeHtml(data.imageUrl)}" style="width:100%; height:120px; object-fit:cover; border-radius:10px; margin-bottom:10px;">
                             <h4 style="color:#a855f7; font-size: 16px;">${escapeHtml(data.title)}</h4>
                             <p style="font-size:12px; color:#aaa; margin-top:5px;">${escapeHtml(data.description)}</p>
                         </div>
                         <div class="msg-actions" style="margin-top:15px;">
                             <a href="${escapeHtml(data.liveUrl)}" target="_blank" class="btn-action reply"><i class="fas fa-external-link-alt"></i></a>
-                            <button class="btn-action delete" onclick="deleteProject('${doc.id}')"><i class="fas fa-trash-alt"></i></button>
+                            <button class="btn-action edit" onclick="openEditModal('${data.id}')"><i class="fas fa-edit"></i></button>
+                            <button class="btn-action delete" onclick="deleteProject('${data.id}')"><i class="fas fa-trash-alt"></i></button>
                         </div>
                     `;
                     adminProjectsContainer.appendChild(card);
                 });
             });
         }
+
+        function openEditModal(id) {
+            const proj = projectsMap[id];
+            if (!proj) return;
+
+            document.getElementById('edit-p-id').value = id;
+            document.getElementById('edit-p-title').value = proj.title || '';
+            document.getElementById('edit-p-image-url').value = proj.imageUrl || '';
+            document.getElementById('edit-p-live').value = proj.liveUrl || '';
+            document.getElementById('edit-p-tech').value = proj.tech || '';
+            document.getElementById('edit-p-order').value = proj.order || 1;
+            document.getElementById('edit-p-desc').value = proj.description || '';
+
+            document.getElementById('edit-modal').style.display = 'flex';
+        }
+
+        function closeEditModal() {
+            document.getElementById('edit-modal').style.display = 'none';
+        }
+
+        document.getElementById('edit-project-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const id = document.getElementById('edit-p-id').value;
+            try {
+                await db.collection("projects").doc(id).update({
+                    title: document.getElementById('edit-p-title').value.trim(),
+                    imageUrl: document.getElementById('edit-p-image-url').value.trim(),
+                    liveUrl: document.getElementById('edit-p-live').value.trim(),
+                    tech: document.getElementById('edit-p-tech').value.trim(),
+                    order: parseInt(document.getElementById('edit-p-order').value) || 1,
+                    description: document.getElementById('edit-p-desc').value.trim()
+                });
+                closeEditModal();
+                alert("Project Updated Successfully!");
+            } catch (err) {
+                alert("Error updating project: " + err.message);
+            }
+        });
 
         function deleteProject(id) {
             if (confirm("Delete this project?")) {
