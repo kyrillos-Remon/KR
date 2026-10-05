@@ -129,104 +129,123 @@ function escapeHtml(str) {
 }
 
 let allProjectsData = [];
-let isExpanded = false;
-const INITIAL_PROJECT_LIMIT = 3;
+let currentIndex = 0;
 
-async function loadDynamicProjects() {
+function setupRealtimeProjects() {
     const grid = document.getElementById('portfolio-grid');
     if (!grid || !db) return;
 
-    try {
-        const snapshot = await db.collection("projects").orderBy("createdAt", "desc").get();
-        if (snapshot.empty) {
-            grid.innerHTML = '<p style="text-align:center; grid-column: 1/-1; color: var(--text-muted);">No projects found yet.</p>';
-            return;
-        }
-
+    db.collection("projects").onSnapshot(snapshot => {
         allProjectsData = [];
         snapshot.forEach(doc => {
             allProjectsData.push({ id: doc.id, ...doc.data() });
         });
 
-        renderProjects();
-        setupLoadMoreButton();
-    } catch (err) {
-        console.error("Error loading projects:", err);
-    }
+        // Sort by order ASC, fallback to createdAt DESC
+        allProjectsData.sort((a, b) => {
+            const orderA = typeof a.order === 'number' ? a.order : 999;
+            const orderB = typeof b.order === 'number' ? b.order : 999;
+            if (orderA !== orderB) return orderA - orderB;
+            const timeA = a.createdAt ? a.createdAt.seconds || 0 : 0;
+            const timeB = b.createdAt ? b.createdAt.seconds || 0 : 0;
+            return timeB - timeA;
+        });
+
+        if (allProjectsData.length === 0) {
+            grid.innerHTML = '<p style="text-align:center; grid-column: 1/-1; color: var(--text-muted);">No projects found yet.</p>';
+            document.getElementById('pagination-container').style.display = 'none';
+            return;
+        }
+
+        if (currentIndex >= allProjectsData.length) {
+            currentIndex = Math.max(0, allProjectsData.length - 1);
+        }
+
+        renderCurrentProject();
+    }, err => {
+        console.error("Error listening to projects:", err);
+    });
 }
 
-function renderProjects() {
+function renderCurrentProject() {
     const grid = document.getElementById('portfolio-grid');
-    const container = document.getElementById('load-more-container');
-    if (!grid) return;
+    const paginationContainer = document.getElementById('pagination-container');
+    const prevBtn = document.getElementById('prev-btn');
+    const nextBtn = document.getElementById('next-btn');
+    const pageIndicator = document.getElementById('page-indicator');
+
+    if (!grid || allProjectsData.length === 0) return;
 
     grid.innerHTML = '';
-    const projectsToDisplay = isExpanded ? allProjectsData : allProjectsData.slice(0, INITIAL_PROJECT_LIMIT);
+    const data = allProjectsData[currentIndex];
+    const techList = typeof data.tech === 'string' ? data.tech.split(',') : (data.tech || []);
 
-    projectsToDisplay.forEach(data => {
-        const techList = typeof data.tech === 'string' ? data.tech.split(',') : (data.tech || []);
-        
-        const card = document.createElement('div');
-        card.className = 'project-card';
+    const card = document.createElement('div');
+    card.className = 'project-card single-project-card';
 
-        const techBadges = techList.map(t => 
-            `<span class="tech-tag">${escapeHtml(t.trim())}</span>`
-        ).join('');
+    const techBadges = techList.map(t => 
+        `<span class="tech-tag">${escapeHtml(t.trim())}</span>`
+    ).join('');
 
-        const githubBtn = data.githubUrl ? `
-            <a href="${escapeHtml(data.githubUrl)}" target="_blank" rel="noopener noreferrer" class="btn-github" aria-label="Code">
-                <i class="fab fa-github"></i> <span>Code</span>
-            </a>
-        ` : '';
+    const githubBtn = data.githubUrl ? `
+        <a href="${escapeHtml(data.githubUrl)}" target="_blank" rel="noopener noreferrer" class="btn-github" aria-label="Code">
+            <i class="fab fa-github"></i> <span>Code</span>
+        </a>
+    ` : '';
 
-        card.innerHTML = `
-            <div class="project-img">
-                <img src="${escapeHtml(data.imageUrl)}" alt="${escapeHtml(data.title)}" loading="lazy">
+    card.innerHTML = `
+        <div class="project-img">
+            <img src="${escapeHtml(data.imageUrl)}" alt="${escapeHtml(data.title)}" loading="lazy">
+        </div>
+        <div class="project-info">
+            <h3>${escapeHtml(data.title)}</h3>
+            <p>${escapeHtml(data.description)}</p>
+            <div class="project-tech">
+                ${techBadges}
             </div>
-            <div class="project-info">
-                <h3>${escapeHtml(data.title)}</h3>
-                <p>${escapeHtml(data.description)}</p>
-                <div class="project-tech">
-                    ${techBadges}
-                </div>
-                <div class="project-links-container">
-                    <a href="${escapeHtml(data.liveUrl)}" target="_blank" rel="noopener noreferrer" class="btn-live-demo">
-                        <span>Live Demo</span> <i class="fas fa-external-link-alt"></i>
-                    </a>
-                    ${githubBtn}
-                </div>
+            <div class="project-links-container">
+                <a href="${escapeHtml(data.liveUrl)}" target="_blank" rel="noopener noreferrer" class="btn-live-demo">
+                    <span>Live Demo</span> <i class="fas fa-external-link-alt"></i>
+                </a>
+                ${githubBtn}
             </div>
-        `;
-        grid.appendChild(card);
-    });
+        </div>
+    `;
+    grid.appendChild(card);
 
-    if (container) {
-        if (allProjectsData.length > INITIAL_PROJECT_LIMIT) {
-            container.style.display = 'flex';
-        } else {
-            container.style.display = 'none';
-        }
+    if (paginationContainer) {
+        paginationContainer.style.display = 'flex';
+        pageIndicator.textContent = `${currentIndex + 1} / ${allProjectsData.length}`;
+
+        prevBtn.disabled = (currentIndex === 0);
+        nextBtn.disabled = (currentIndex === allProjectsData.length - 1);
     }
 }
 
-function setupLoadMoreButton() {
-    const btn = document.getElementById('load-more-btn');
-    if (!btn) return;
+document.addEventListener('DOMContentLoaded', () => {
+    setupRealtimeProjects();
 
-    btn.addEventListener('click', () => {
-        isExpanded = !isExpanded;
-        renderProjects();
+    const prevBtn = document.getElementById('prev-btn');
+    const nextBtn = document.getElementById('next-btn');
 
-        if (isExpanded) {
-            btn.innerHTML = `<span>Show Less</span> <i class="fas fa-chevron-up"></i>`;
-        } else {
-            btn.innerHTML = `<span>Load More Projects</span> <i class="fas fa-chevron-down"></i>`;
-            document.getElementById('work').scrollIntoView({ behavior: 'smooth' });
-        }
-    });
-}
+    if (prevBtn) {
+        prevBtn.addEventListener('click', () => {
+            if (currentIndex > 0) {
+                currentIndex--;
+                renderCurrentProject();
+            }
+        });
+    }
 
-document.addEventListener('DOMContentLoaded', loadDynamicProjects);
+    if (nextBtn) {
+        nextBtn.addEventListener('click', () => {
+            if (currentIndex < allProjectsData.length - 1) {
+                currentIndex++;
+                renderCurrentProject();
+            }
+        });
+    }
+});
 
 const mobileMenuBtn = document.getElementById('mobile-menu');
 const navLinksList = document.getElementById('nav-links');
