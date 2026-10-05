@@ -470,6 +470,10 @@ nav.scrolled {
     padding: 14px 30px;
     border-radius: 8px;
     font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
     transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -635,37 +639,16 @@ nav.scrolled {
     text-transform: uppercase;
 }
 
-.project-filters {
-    display: flex;
-    justify-content: center;
-    gap: 12px;
-    margin-bottom: 40px;
-    flex-wrap: wrap;
-}
-
-.filter-btn {
-    background: rgba(255, 255, 255, 0.03);
-    border: 1px solid var(--border-color);
-    color: var(--text-muted);
-    padding: 8px 20px;
-    border-radius: 30px;
-    font-size: 14px;
-    font-weight: 500;
-    cursor: pointer;
-    transition: all 0.3s ease;
-}
-
-.filter-btn:hover, .filter-btn.active {
-    background: var(--primary-glow);
-    color: #ffffff;
-    border-color: var(--primary-glow);
-    box-shadow: 0 5px 15px rgba(168, 85, 247, 0.3);
-}
-
 .portfolio-grid { 
     display: grid; 
     grid-template-columns: repeat(3, 1fr); 
     gap: 30px; 
+}
+
+.load-more-container {
+    display: flex;
+    justify-content: center;
+    margin-top: 45px;
 }
 
 .feature-card, .skill-card {
@@ -939,8 +922,6 @@ footer p {
 
 @media (max-width: 640px) {
     .portfolio-grid { grid-template-columns: 1fr; }
-    .project-filters { gap: 8px; }
-    .filter-btn { padding: 6px 14px; font-size: 12.5px; }
     .project-links-container { flex-direction: column; }
     .btn-live-demo, .btn-github { width: 100%; text-align: center; }
 }
