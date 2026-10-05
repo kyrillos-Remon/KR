@@ -197,17 +197,22 @@
             <p>A collection of web applications and interfaces I've built.</p>
         </div>
 
-        <div class="portfolio-grid" id="portfolio-grid">
+        <div class="portfolio-carousel-wrapper">
+            <button id="prev-btn" class="nav-arrow-btn side-arrow" aria-label="Previous Projects" disabled>
+                <i class="fas fa-chevron-left"></i>
+            </button>
+
+            <div class="portfolio-grid" id="portfolio-grid">
+                <!-- Dynamic Projects Rendered Here -->
+            </div>
+
+            <button id="next-btn" class="nav-arrow-btn side-arrow" aria-label="Next Projects">
+                <i class="fas fa-chevron-right"></i>
+            </button>
         </div>
 
-        <div class="project-pagination-container" id="pagination-container" style="display: none;">
-            <button id="prev-btn" class="nav-arrow-btn" aria-label="Previous Project" disabled>
-                <i class="fas fa-arrow-left"></i>
-            </button>
-            <span id="page-indicator" class="page-indicator">1 / 1</span>
-            <button id="next-btn" class="nav-arrow-btn" aria-label="Next Project">
-                <i class="fas fa-arrow-right"></i>
-            </button>
+        <div class="page-indicator-wrapper">
+            <span id="page-indicator" class="page-indicator">Page 1 of 1</span>
         </div>
     </section>
 
