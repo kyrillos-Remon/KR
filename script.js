@@ -1,10 +1,10 @@
+// --- Dismiss Loader without removing DOM node to prevent layout jumps/repaints ---
 function dismissLoader() {
     const loader = document.getElementById('intro-loader');
-    if (loader) {
+    if (loader && !loader.classList.contains('dismissed')) {
         loader.classList.add('active');
         setTimeout(() => {
-            loader.style.display = 'none';
-            if (loader.parentNode) loader.parentNode.removeChild(loader);
+            loader.classList.add('dismissed');
             document.documentElement.style.overflow = 'auto';
             document.body.style.overflow = 'auto';
         }, 800);
@@ -19,6 +19,38 @@ document.addEventListener('DOMContentLoaded', () => {
     setTimeout(dismissLoader, 1500);
 });
 
+// --- Toast Notification System ---
+function showToast(message, type = 'success') {
+    let container = document.getElementById('toast-container');
+    if (!container) {
+        container = document.createElement('div');
+        container.id = 'toast-container';
+        document.body.appendChild(container);
+    }
+
+    const toast = document.createElement('div');
+    toast.className = `toast toast-${type}`;
+    
+    const icon = type === 'success' 
+        ? '<i class="fas fa-check-circle"></i>' 
+        : '<i class="fas fa-exclamation-circle"></i>';
+
+    toast.innerHTML = `${icon} <span>${message}</span>`;
+    container.appendChild(toast);
+
+    setTimeout(() => {
+        toast.classList.add('show');
+    }, 10);
+
+    setTimeout(() => {
+        toast.classList.remove('show');
+        setTimeout(() => {
+            if (toast.parentNode) toast.parentNode.removeChild(toast);
+        }, 300);
+    }, 4000);
+}
+
+// --- Firebase Configuration ---
 const firebaseConfig = {
     apiKey: "AIzaSyA97oVLYP7xzJWV0jyFVV5n2pwEGdpvLds",
     authDomain: "kyrillos-remon.firebaseapp.com",
@@ -85,6 +117,7 @@ async function loadDynamicProjects() {
 
 document.addEventListener('DOMContentLoaded', loadDynamicProjects);
 
+// --- Mobile Navigation Toggle ---
 const mobileMenuBtn = document.getElementById('mobile-menu');
 const navLinksList = document.getElementById('nav-links');
 
@@ -105,6 +138,7 @@ if (mobileMenuBtn && navLinksList) {
     });
 }
 
+// --- Navbar Scroll Active Links ---
 const navbar = document.querySelector('nav');
 const sections = document.querySelectorAll('section, header');
 const navLinks = document.querySelectorAll('.nav-links a');
@@ -133,14 +167,19 @@ window.addEventListener('scroll', () => {
     });
 });
 
+// --- Contact Form Submission with Toast Notifications ---
 const form = document.getElementById('my-contact-form');
-const modal = document.getElementById('thanks-modal');
 
 if (form && db) {
     form.addEventListener('submit', function(e) {
         e.preventDefault();
         const honeypot = document.getElementById('honeypot');
         if (honeypot && honeypot.value) return;
+
+        const btn = document.getElementById('btn-submit-text');
+        const originalText = btn.innerHTML;
+        btn.innerHTML = `<i class="fas fa-spinner fa-spin"></i> Sending...`;
+        btn.disabled = true;
 
         db.collection("messages").add({
             name: document.getElementById('user_name').value,
@@ -149,19 +188,20 @@ if (form && db) {
             timestamp: firebase.firestore.FieldValue.serverTimestamp()
         })
         .then(() => {
-            if (modal) modal.classList.add('active');
+            showToast("Thank you! Your message has been sent successfully.", "success");
             form.reset();
         })
         .catch(err => {
-            alert(err.message);
+            showToast("Failed to send message: " + err.message, "error");
+        })
+        .finally(() => {
+            btn.innerHTML = originalText;
+            btn.disabled = false;
         });
     });
 }
 
-function closeModal() {
-    if (modal) modal.classList.remove('active');
-}
-
+// --- Intersection Observer for Reveal Elements ---
 const revealObserver = new IntersectionObserver((entries, observer) => {
     entries.forEach(entry => {
         if (entry.isIntersecting) {
