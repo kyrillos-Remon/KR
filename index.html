@@ -8,14 +8,28 @@
 
     <title>Kyrillos Remon | كيرلس ريمون - Front-End Developer Portfolio</title>
     <meta name="description" content="الموقع الرسمي لـ كيرلس ريمون - Front-End Developer متخصص في بناء واجهات حديثة وسريعة.">
-    <meta name="keywords" content="Kyrillos Remon, كيرلس ريمون, Front-End Developer">
+    <meta name="keywords" content="Kyrillos Remon, كيرلس ريمون, Front-End Developer, React, Tailwind CSS, Firebase">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
     <meta name="author" content="Kyrillos Remon">
 
-    <link rel="icon" type="image/png" sizes="48x48" href="kr2.png">
-    <link rel="icon" type="image/png" sizes="192x192" href="kr2.png">
-    <link rel="apple-touch-icon" sizes="180x180" href="kr2.png">
-    <link rel="shortcut icon" href="kr2.png">
+    <!-- Open Graph / Social Media Meta Tags -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://kyrillos.sbs/">
+    <meta property="og:title" content="Kyrillos Remon | Front-End Developer">
+    <meta property="og:description" content="الموقع الرسمي لـ كيرلس ريمون - Front-End Developer متخصص في بناء واجهات حديثة وسريعة.">
+    <meta property="og:image" content="https://kyrillos.sbs/kr.webp">
+
+    <!-- Twitter Cards -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://kyrillos.sbs/">
+    <meta property="twitter:title" content="Kyrillos Remon | Front-End Developer">
+    <meta property="twitter:description" content="الموقع الرسمي لـ كيرلس ريمون - Front-End Developer متخصص في بناء واجهات حديثة وسريعة.">
+    <meta property="twitter:image" content="https://kyrillos.sbs/kr.webp">
+
+    <link rel="icon" type="image/webp" sizes="48x48" href="kr2.webp">
+    <link rel="icon" type="image/webp" sizes="192x192" href="kr2.webp">
+    <link rel="apple-touch-icon" sizes="180x180" href="kr2.webp">
+    <link rel="shortcut icon" href="kr2.webp">
 
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -34,6 +48,9 @@
             <p class="intro-sub">Front-End Developer</p>
         </div>
     </div>
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container"></div>
 
     <div class="glow-bg glow-purple"></div>
     <div class="glow-bg glow-blue"></div>
@@ -72,7 +89,7 @@
         <div class="about-container">
             <div class="about-img">
                 <div class="avatar-glow">
-                    <img src="kr.jpeg" alt="Kyrillos Remon" class="profile-img">
+                    <img src="kr.webp" alt="Kyrillos Remon" class="profile-img" loading="lazy">
                 </div>
             </div>
             <div class="about-text">
@@ -123,6 +140,16 @@
         </div>
         <div class="skills-grid">
             <div class="skill-card">
+                <i class="fab fa-react" style="color: #61dafb;"></i>
+                <h3>React.js</h3>
+                <p>SPA & Component Architecture</p>
+            </div>
+            <div class="skill-card">
+                <i class="fab fa-js" style="color: #f7df1e;"></i>
+                <h3>JavaScript</h3>
+                <p>ES6+, DOM & Async Logic</p>
+            </div>
+            <div class="skill-card">
                 <i class="fab fa-html5" style="color: #e34c26;"></i>
                 <h3>HTML5</h3>
                 <p>Semantic Markup & SEO</p>
@@ -133,9 +160,19 @@
                 <p>Flexbox, Grid & Animations</p>
             </div>
             <div class="skill-card">
-                <i class="fab fa-js" style="color: #f7df1e;"></i>
-                <h3>JavaScript</h3>
-                <p>ES6+, DOM Manipulation</p>
+                <i class="fas fa-wind" style="color: #38bdf8;"></i>
+                <h3>Tailwind CSS</h3>
+                <p>Utility-First Styling</p>
+            </div>
+            <div class="skill-card">
+                <i class="fas fa-fire" style="color: #ffca28;"></i>
+                <h3>Firebase</h3>
+                <p>Auth, Firestore & Storage</p>
+            </div>
+            <div class="skill-card">
+                <i class="fab fa-git-alt" style="color: #f05032;"></i>
+                <h3>Git & GitHub</h3>
+                <p>Version Control & Workflow</p>
             </div>
             <div class="skill-card">
                 <i class="fab fa-python" style="color: #3776ab;"></i>
@@ -177,15 +214,6 @@
             </form>
         </div>
     </section>
-
-    <div class="modal-overlay" id="thanks-modal">
-        <div class="modal-card">
-            <div class="modal-icon"><i class="fas fa-check-circle"></i></div>
-            <h3>Thanks!</h3>
-            <p>Thank you for contacting us. We will get back to you as soon as possible.</p>
-            <button class="btn-primary" onclick="closeModal()">Close</button>
-        </div>
-    </div>
 
     <footer>
         <p>&copy; 2026 Kyrillos Remon. Built with <i class="fas fa-heart"></i></p>
