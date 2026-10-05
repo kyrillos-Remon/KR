@@ -129,6 +129,8 @@ function escapeHtml(str) {
 }
 
 let allProjectsData = [];
+let isExpanded = false;
+const INITIAL_PROJECT_LIMIT = 3;
 
 async function loadDynamicProjects() {
     const grid = document.getElementById('portfolio-grid');
@@ -146,20 +148,22 @@ async function loadDynamicProjects() {
             allProjectsData.push({ id: doc.id, ...doc.data() });
         });
 
-        renderProjects(allProjectsData);
-        setupProjectFilters();
+        renderProjects();
+        setupLoadMoreButton();
     } catch (err) {
         console.error("Error loading projects:", err);
     }
 }
 
-function renderProjects(projects) {
+function renderProjects() {
     const grid = document.getElementById('portfolio-grid');
+    const container = document.getElementById('load-more-container');
     if (!grid) return;
 
     grid.innerHTML = '';
+    const projectsToDisplay = isExpanded ? allProjectsData : allProjectsData.slice(0, INITIAL_PROJECT_LIMIT);
 
-    projects.forEach(data => {
+    projectsToDisplay.forEach(data => {
         const techList = typeof data.tech === 'string' ? data.tech.split(',') : (data.tech || []);
         
         const card = document.createElement('div');
@@ -195,27 +199,30 @@ function renderProjects(projects) {
         `;
         grid.appendChild(card);
     });
+
+    if (container) {
+        if (allProjectsData.length > INITIAL_PROJECT_LIMIT) {
+            container.style.display = 'flex';
+        } else {
+            container.style.display = 'none';
+        }
+    }
 }
 
-function setupProjectFilters() {
-    const filterBtns = document.querySelectorAll('.filter-btn');
-    filterBtns.forEach(btn => {
-        btn.addEventListener('click', () => {
-            filterBtns.forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
+function setupLoadMoreButton() {
+    const btn = document.getElementById('load-more-btn');
+    if (!btn) return;
 
-            const category = btn.getAttribute('data-filter').toLowerCase();
+    btn.addEventListener('click', () => {
+        isExpanded = !isExpanded;
+        renderProjects();
 
-            if (category === 'all') {
-                renderProjects(allProjectsData);
-            } else {
-                const filtered = allProjectsData.filter(proj => {
-                    const techStr = (typeof proj.tech === 'string' ? proj.tech : (proj.tech || []).join(',')).toLowerCase();
-                    return techStr.includes(category);
-                });
-                renderProjects(filtered);
-            }
-        });
+        if (isExpanded) {
+            btn.innerHTML = `<span>Show Less</span> <i class="fas fa-chevron-up"></i>`;
+        } else {
+            btn.innerHTML = `<span>Load More Projects</span> <i class="fas fa-chevron-down"></i>`;
+            document.getElementById('work').scrollIntoView({ behavior: 'smooth' });
+        }
     });
 }
 
