@@ -8,7 +8,7 @@
 
     <title>Kyrillos Remon | كيرلس ريمون - Front-End Developer Portfolio</title>
     <meta name="description" content="الموقع الرسمي لـ كيرلس ريمون - Front-End Developer متخصص في بناء واجهات حديثة وسريعة.">
-    <meta name="keywords" content="Kyrillos Remon, كيرلس ريمون, Front-End Developer, React, Tailwind CSS, Firebase">
+    <meta name="keywords" content="Kyrillos Remon, كيرلس ريمون, Front-End Developer, Tailwind CSS, Firebase, JavaScript">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
     <meta name="author" content="Kyrillos Remon">
 
@@ -31,7 +31,7 @@
     <link rel="apple-touch-icon" sizes="180x180" href="kr2.webp">
     <link rel="shortcut icon" href="kr2.webp">
 
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="style.css">
 
@@ -73,37 +73,60 @@
         <a href="#contact" class="btn-nav">Let's Talk</a>
     </nav>
 
+    <!-- Hero Section (New Dynamic Interactive Design) -->
     <section class="hero reveal" id="home">
         <div class="hero-content">
-            <span class="badge">Available for Work</span>
-            <h1>Hi, I'm a <span class="gradient-text">Front-End</span> Developer</h1>
-            <p>I build modern, clean, and highly responsive web interfaces.</p>
+            <div class="badge-container">
+                <span class="badge"><span class="pulse-dot"></span> Available for Freelance & Full-time</span>
+            </div>
+            <h1>Hi, I'm <span class="gradient-text">Kyrillos Remon</span></h1>
+            <h2 class="typing-subtitle">I build <span id="typing-text"></span><span class="cursor">&nbsp;</span></h2>
+            <p class="hero-desc">Crafting pixel-perfect, high-performance, and responsive web interfaces with modern Vanilla Web Technologies.</p>
+            
             <div class="hero-buttons">
-                <a href="#work" class="btn-primary">Explore My Work</a>
-                <a href="#contact" class="btn-secondary">Contact Me</a>
+                <a href="#work" class="btn-primary glow-btn">
+                    <span>Explore Work</span> <i class="fas fa-arrow-right"></i>
+                </a>
+                <a href="#contact" class="btn-secondary">Let's Talk</a>
             </div>
         </div>
     </section>
 
+    <!-- About Section (Terminal & Modern Developer Card) -->
     <section class="about-section reveal" id="about">
+        <div class="section-header">
+            <h2>About <span class="gradient-text">Me</span></h2>
+            <p>A look into who I am and how I code.</p>
+        </div>
         <div class="about-container">
-            <div class="about-img">
-                <div class="avatar-glow">
+            <div class="about-img-wrapper">
+                <div class="avatar-card">
                     <img src="kr.webp" alt="Kyrillos Remon" class="profile-img" loading="lazy">
+                    <div class="experience-badge">
+                        <span class="exp-num">01+</span>
+                        <span class="exp-text">Years of Crafting Web Interfaces</span>
+                    </div>
                 </div>
             </div>
-            <div class="about-text">
-                <h2>About <span class="gradient-text">Me</span></h2>
-                <p>I am a passionate Front-End Developer based in Egypt. I love turning complex design grids into pixel-perfect, clean code.</p>
-                <div class="about-info">
-                    <div class="info-box">
-                        <h3>01+</h3>
-                        <p>Years Experience</p>
+
+            <div class="about-terminal">
+                <div class="terminal-header">
+                    <div class="terminal-dots">
+                        <span class="dot red"></span>
+                        <span class="dot yellow"></span>
+                        <span class="dot green"></span>
                     </div>
-                    <div class="info-box">
-                        <h3>10+</h3>
-                        <p>Completed Projects</p>
-                    </div>
+                    <span class="terminal-title">developer.js</span>
+                </div>
+                <div class="terminal-body">
+                    <pre><code><span class="keyword">const</span> <span class="variable">developer</span> = {
+  <span class="property">name</span>: <span class="string">'Kyrillos Remon'</span>,
+  <span class="property">role</span>: <span class="string">'Front-End Developer'</span>,
+  <span class="property">location</span>: <span class="string">'Egypt 🇪🇬'</span>,
+  <span class="property">coreTech</span>: [<span class="string">'JavaScript'</span>, <span class="string">'Tailwind'</span>, <span class="string">'HTML/CSS'</span>, <span class="string">'Firebase'</span>],
+  <span class="property">focus</span>: <span class="string">'Building fast, scalable & clean web apps'</span>,
+  <span class="property">hardWorker</span>: <span class="boolean">true</span>
+};</code></pre>
                 </div>
             </div>
         </div>
@@ -133,51 +156,47 @@
         </div>
     </section>
 
+    <!-- Skills Section (Without React + Updated Stack) -->
     <section class="skills-section reveal" id="skills">
         <div class="section-header">
             <h2>My <span class="gradient-text">Tech Stack</span></h2>
-            <p>The technologies and tools I use to bring designs to life.</p>
+            <p>The core technologies and tools I use to build modern web interfaces.</p>
         </div>
         <div class="skills-grid">
             <div class="skill-card">
-                <i class="fab fa-react" style="color: #61dafb;"></i>
-                <h3>React.js</h3>
-                <p>SPA & Component Architecture</p>
-            </div>
-            <div class="skill-card">
                 <i class="fab fa-js" style="color: #f7df1e;"></i>
                 <h3>JavaScript</h3>
-                <p>ES6+, DOM & Async Logic</p>
+                <p>ES6+, DOM Manipulation & Async Logic</p>
             </div>
             <div class="skill-card">
                 <i class="fab fa-html5" style="color: #e34c26;"></i>
                 <h3>HTML5</h3>
-                <p>Semantic Markup & SEO</p>
+                <p>Semantic Structure & SEO Best Practices</p>
             </div>
             <div class="skill-card">
                 <i class="fab fa-css3-alt" style="color: #264de4;"></i>
                 <h3>CSS3</h3>
-                <p>Flexbox, Grid & Animations</p>
+                <p>Flexbox, Grid & Responsive Animations</p>
             </div>
             <div class="skill-card">
                 <i class="fas fa-wind" style="color: #38bdf8;"></i>
                 <h3>Tailwind CSS</h3>
-                <p>Utility-First Styling</p>
+                <p>Utility-First & Rapid UI Styling</p>
             </div>
             <div class="skill-card">
                 <i class="fas fa-fire" style="color: #ffca28;"></i>
                 <h3>Firebase</h3>
-                <p>Auth, Firestore & Storage</p>
+                <p>Firestore, Auth & Hosting Setup</p>
             </div>
             <div class="skill-card">
                 <i class="fab fa-git-alt" style="color: #f05032;"></i>
                 <h3>Git & GitHub</h3>
-                <p>Version Control & Workflow</p>
+                <p>Version Control & Code Repositories</p>
             </div>
             <div class="skill-card">
                 <i class="fab fa-python" style="color: #3776ab;"></i>
                 <h3>Python</h3>
-                <p>Backend & Scripting (Learning)</p>
+                <p>Core Logic & Basic Scripting</p>
             </div>
         </div>
     </section>
