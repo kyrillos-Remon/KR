@@ -129,65 +129,43 @@ function escapeHtml(str) {
 }
 
 let allProjectsData = [];
-let currentPage = 0;
+let isExpanded = false;
+const INITIAL_PROJECT_LIMIT = 3;
 
-function getItemsPerPage() {
-    return window.innerWidth >= 992 ? 3 : 1;
-}
-
-function setupRealtimeProjects() {
+async function loadDynamicProjects() {
     const grid = document.getElementById('portfolio-grid');
     if (!grid || !db) return;
 
-    db.collection("projects").onSnapshot(snapshot => {
+    try {
+        const snapshot = await db.collection("projects").orderBy("createdAt", "desc").get();
+        if (snapshot.empty) {
+            grid.innerHTML = '<p style="text-align:center; grid-column: 1/-1; color: var(--text-muted);">No projects found yet.</p>';
+            return;
+        }
+
         allProjectsData = [];
         snapshot.forEach(doc => {
             allProjectsData.push({ id: doc.id, ...doc.data() });
         });
 
-        allProjectsData.sort((a, b) => {
-            const orderA = typeof a.order === 'number' ? a.order : 999;
-            const orderB = typeof b.order === 'number' ? b.order : 999;
-            if (orderA !== orderB) return orderA - orderB;
-            const timeA = a.createdAt ? a.createdAt.seconds || 0 : 0;
-            const timeB = b.createdAt ? b.createdAt.seconds || 0 : 0;
-            return timeB - timeA;
-        });
-
-        if (allProjectsData.length === 0) {
-            grid.innerHTML = '<p style="text-align:center; grid-column: 1/-1; color: var(--text-muted);">No projects found yet.</p>';
-            document.getElementById('page-indicator').textContent = '';
-            return;
-        }
-
         renderProjects();
-    }, err => {
-        console.error("Error listening to projects:", err);
-    });
+        setupLoadMoreButton();
+    } catch (err) {
+        console.error("Error loading projects:", err);
+    }
 }
 
 function renderProjects() {
     const grid = document.getElementById('portfolio-grid');
-    const prevBtn = document.getElementById('prev-btn');
-    const nextBtn = document.getElementById('next-btn');
-    const pageIndicator = document.getElementById('page-indicator');
-
-    if (!grid || allProjectsData.length === 0) return;
-
-    const itemsPerPage = getItemsPerPage();
-    const totalPages = Math.ceil(allProjectsData.length / itemsPerPage);
-
-    if (currentPage >= totalPages) {
-        currentPage = Math.max(0, totalPages - 1);
-    }
+    const container = document.getElementById('load-more-container');
+    if (!grid) return;
 
     grid.innerHTML = '';
+    const projectsToDisplay = isExpanded ? allProjectsData : allProjectsData.slice(0, INITIAL_PROJECT_LIMIT);
 
-    const startIndex = currentPage * itemsPerPage;
-    const visibleProjects = allProjectsData.slice(startIndex, startIndex + itemsPerPage);
-
-    visibleProjects.forEach(data => {
+    projectsToDisplay.forEach(data => {
         const techList = typeof data.tech === 'string' ? data.tech.split(',') : (data.tech || []);
+        
         const card = document.createElement('div');
         card.className = 'project-card';
 
@@ -222,45 +200,33 @@ function renderProjects() {
         grid.appendChild(card);
     });
 
-    if (pageIndicator) {
-        pageIndicator.textContent = `Page ${currentPage + 1} of ${totalPages}`;
-    }
-
-    if (prevBtn && nextBtn) {
-        prevBtn.disabled = (currentPage === 0);
-        nextBtn.disabled = (currentPage >= totalPages - 1);
+    if (container) {
+        if (allProjectsData.length > INITIAL_PROJECT_LIMIT) {
+            container.style.display = 'flex';
+        } else {
+            container.style.display = 'none';
+        }
     }
 }
 
-document.addEventListener('DOMContentLoaded', () => {
-    setupRealtimeProjects();
+function setupLoadMoreButton() {
+    const btn = document.getElementById('load-more-btn');
+    if (!btn) return;
 
-    const prevBtn = document.getElementById('prev-btn');
-    const nextBtn = document.getElementById('next-btn');
-
-    if (prevBtn) {
-        prevBtn.addEventListener('click', () => {
-            if (currentPage > 0) {
-                currentPage--;
-                renderProjects();
-            }
-        });
-    }
-
-    if (nextBtn) {
-        nextBtn.addEventListener('click', () => {
-            const totalPages = Math.ceil(allProjectsData.length / getItemsPerPage());
-            if (currentPage < totalPages - 1) {
-                currentPage++;
-                renderProjects();
-            }
-        });
-    }
-
-    window.addEventListener('resize', () => {
+    btn.addEventListener('click', () => {
+        isExpanded = !isExpanded;
         renderProjects();
+
+        if (isExpanded) {
+            btn.innerHTML = `<span>Show Less</span> <i class="fas fa-chevron-up"></i>`;
+        } else {
+            btn.innerHTML = `<span>Load More Projects</span> <i class="fas fa-chevron-down"></i>`;
+            document.getElementById('work').scrollIntoView({ behavior: 'smooth' });
+        }
     });
-});
+}
+
+document.addEventListener('DOMContentLoaded', loadDynamicProjects);
 
 const mobileMenuBtn = document.getElementById('mobile-menu');
 const navLinksList = document.getElementById('nav-links');
