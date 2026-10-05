@@ -1,4 +1,4 @@
-// --- Dismiss Loader without removing DOM node to prevent layout jumps/repaints ---
+// --- Dismiss Loader cleanly without layout shift ---
 function dismissLoader() {
     const loader = document.getElementById('intro-loader');
     if (loader && !loader.classList.contains('dismissed')) {
@@ -17,6 +17,69 @@ function dismissLoader() {
 window.addEventListener('load', dismissLoader);
 document.addEventListener('DOMContentLoaded', () => {
     setTimeout(dismissLoader, 1500);
+});
+
+// --- Scroll Progress Bar ---
+const progressBar = document.createElement('div');
+progressBar.id = 'scroll-progress';
+document.body.appendChild(progressBar);
+
+window.addEventListener('scroll', () => {
+    const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+    const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+    const scrolled = (winScroll / height) * 100;
+    progressBar.style.width = scrolled + '%';
+});
+
+// --- Dynamic Typing Effect for Hero Subtitle ---
+const words = ["Front-End Interfaces.", "Responsive Web Apps.", "Clean JS Architectures."];
+let i = 0;
+let timer;
+
+function typingEffect() {
+    const typingElement = document.getElementById('typing-text');
+    if (!typingElement) return;
+
+    let word = words[i].split("");
+    var loopTyping = function() {
+        if (word.length > 0) {
+            typingElement.innerHTML += word.shift();
+        } else {
+            setTimeout(deletingEffect, 2000);
+            return false;
+        }
+        timer = setTimeout(loopTyping, 100);
+    };
+    loopTyping();
+}
+
+function deletingEffect() {
+    const typingElement = document.getElementById('typing-text');
+    if (!typingElement) return;
+
+    let word = words[i].split("");
+    var loopDeleting = function() {
+        if (word.length > 0) {
+            word.pop();
+            typingElement.innerHTML = word.join("");
+        } else {
+            if (words.length > (i + 1)) {
+                i++;
+            } else {
+                i = 0;
+            }
+            setTimeout(typingEffect, 500);
+            return false;
+        }
+        timer = setTimeout(loopDeleting, 50);
+    };
+    loopDeleting();
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    if (document.getElementById('typing-text')) {
+        typingEffect();
+    }
 });
 
 // --- Toast Notification System ---
