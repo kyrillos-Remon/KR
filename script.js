@@ -152,7 +152,7 @@ async function loadDynamicProjects() {
 
         renderProjects();
         setupNavigation();
-        setupTouchEvents();
+        setupSwipeEvents();
     } catch (err) {
         console.error("Error loading projects:", err);
     }
@@ -272,39 +272,67 @@ function setupNavigation() {
     });
 }
 
-function setupTouchEvents() {
+function setupSwipeEvents() {
     const wrapper = document.querySelector('.portfolio-carousel-wrapper');
-    if (!wrapper) return;
+    const grid = document.getElementById('portfolio-grid');
+    if (!wrapper || !grid) return;
 
     let startX = 0;
-    let endX = 0;
+    let currentTranslate = 0;
+    let prevTranslate = 0;
+    let isDragging = false;
 
-    wrapper.addEventListener('touchstart', (e) => {
-        startX = e.touches[0].clientX;
-    }, { passive: true });
+    function getPositionX(event) {
+        return event.type.includes('mouse') ? event.pageX : event.touches[0].clientX;
+    }
 
-    wrapper.addEventListener('touchend', (e) => {
-        endX = e.changedTouches[0].clientX;
-        handleSwipe();
-    }, { passive: true });
+    function touchStart(event) {
+        isDragging = true;
+        startX = getPositionX(event);
+        grid.classList.add('swiping');
 
-    function handleSwipe() {
-        const threshold = 40;
+        const visibleCount = getVisibleCount();
+        const gap = window.innerWidth <= 768 ? 0 : 30;
+        const cardWidth = (grid.parentElement.clientWidth - (gap * (visibleCount - 1))) / visibleCount;
+        prevTranslate = -((cardWidth + gap) * currentIndex);
+    }
+
+    function touchMove(event) {
+        if (!isDragging) return;
+        const currentPosition = getPositionX(event);
+        const diff = currentPosition - startX;
+        currentTranslate = prevTranslate + diff;
+        grid.style.transform = `translateX(${currentTranslate}px)`;
+    }
+
+    function touchEnd() {
+        if (!isDragging) return;
+        isDragging = false;
+        grid.classList.remove('swiping');
+
+        const movedBy = currentTranslate - prevTranslate;
         const visibleCount = getVisibleCount();
         const maxIndex = Math.max(0, allProjectsData.length - visibleCount);
 
-        if (startX - endX > threshold) {
-            if (currentIndex < maxIndex) {
-                currentIndex++;
-                updateCarouselTransform();
-            }
-        } else if (endX - startX > threshold) {
-            if (currentIndex > 0) {
-                currentIndex--;
-                updateCarouselTransform();
-            }
+        if (movedBy < -50 && currentIndex < maxIndex) {
+            currentIndex++;
+        } else if (movedBy > 50 && currentIndex > 0) {
+            currentIndex--;
         }
+
+        updateCarouselTransform();
     }
+
+    wrapper.addEventListener('touchstart', touchStart, { passive: true });
+    wrapper.addEventListener('touchmove', touchMove, { passive: true });
+    wrapper.addEventListener('touchend', touchEnd);
+
+    wrapper.addEventListener('mousedown', touchStart);
+    wrapper.addEventListener('mousemove', touchMove);
+    wrapper.addEventListener('mouseup', touchEnd);
+    wrapper.addEventListener('mouseleave', () => {
+        if (isDragging) touchEnd();
+    });
 }
 
 document.addEventListener('DOMContentLoaded', loadDynamicProjects);
