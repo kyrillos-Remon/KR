@@ -272,7 +272,6 @@ function setupNavigation() {
     });
 }
 
-/* تفعيل إمكانية السحب بصباعك (Touch / Swipe) */
 function setupTouchEvents() {
     const wrapper = document.querySelector('.portfolio-carousel-wrapper');
     if (!wrapper) return;
@@ -290,18 +289,16 @@ function setupTouchEvents() {
     }, { passive: true });
 
     function handleSwipe() {
-        const threshold = 40; // مسافة السحب اللازمة للتقليب
+        const threshold = 40;
         const visibleCount = getVisibleCount();
         const maxIndex = Math.max(0, allProjectsData.length - visibleCount);
 
         if (startX - endX > threshold) {
-            // سحب لليسار -> التالي
             if (currentIndex < maxIndex) {
                 currentIndex++;
                 updateCarouselTransform();
             }
         } else if (endX - startX > threshold) {
-            // سحب لليمن -> السابق
             if (currentIndex > 0) {
                 currentIndex--;
                 updateCarouselTransform();
