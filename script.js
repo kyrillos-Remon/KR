@@ -164,6 +164,12 @@ function getVisibleCount() {
     return 3;
 }
 
+function getGapSize() {
+    if (window.innerWidth <= 768) return 20;
+    if (window.innerWidth <= 1024) return 20;
+    return 30;
+}
+
 function renderProjects() {
     const grid = document.getElementById('portfolio-grid');
     if (!grid) return;
@@ -221,8 +227,9 @@ function updateCarouselTransform() {
         currentIndex = maxIndex;
     }
 
-    const gap = window.innerWidth <= 768 ? 0 : 30;
-    const cardWidth = (grid.parentElement.clientWidth - (gap * (visibleCount - 1))) / visibleCount;
+    const gap = getGapSize();
+    const wrapperWidth = grid.parentElement.clientWidth;
+    const cardWidth = (wrapperWidth - (gap * (visibleCount - 1))) / visibleCount;
     const moveAmount = (cardWidth + gap) * currentIndex;
 
     grid.style.transform = `translateX(-${moveAmount}px)`;
@@ -292,7 +299,7 @@ function setupSwipeEvents() {
         grid.classList.add('swiping');
 
         const visibleCount = getVisibleCount();
-        const gap = window.innerWidth <= 768 ? 0 : 30;
+        const gap = getGapSize();
         const cardWidth = (grid.parentElement.clientWidth - (gap * (visibleCount - 1))) / visibleCount;
         prevTranslate = -((cardWidth + gap) * currentIndex);
     }
