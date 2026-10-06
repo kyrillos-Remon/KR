@@ -158,7 +158,9 @@ async function loadDynamicProjects() {
 }
 
 function getVisibleCount() {
-    return window.innerWidth <= 768 ? 1 : 3;
+    if (window.innerWidth <= 768) return 1;
+    if (window.innerWidth <= 1024) return 2;
+    return 3;
 }
 
 function renderProjects() {
@@ -218,8 +220,11 @@ function updateCarouselTransform() {
         currentIndex = maxIndex;
     }
 
-    const percentage = currentIndex * (100 / visibleCount);
-    grid.style.transform = `translateX(-${percentage}%)`;
+    const gap = window.innerWidth <= 768 ? 0 : 30;
+    const cardWidth = (grid.parentElement.clientWidth - (gap * (visibleCount - 1))) / visibleCount;
+    const moveAmount = (cardWidth + gap) * currentIndex;
+
+    grid.style.transform = `translateX(-${moveAmount}px)`;
 
     updateNavButtons();
 }
