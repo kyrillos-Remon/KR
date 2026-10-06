@@ -129,17 +129,17 @@ function escapeHtml(str) {
 }
 
 let allProjectsData = [];
-let isExpanded = false;
-const INITIAL_PROJECT_LIMIT = 3;
+let currentIndex = 0;
 
 async function loadDynamicProjects() {
     const grid = document.getElementById('portfolio-grid');
     if (!grid || !db) return;
 
     try {
-        const snapshot = await db.collection("projects").orderBy("createdAt", "desc").get();
+        const snapshot = await db.collection("projects").get();
         if (snapshot.empty) {
             grid.innerHTML = '<p style="text-align:center; grid-column: 1/-1; color: var(--text-muted);">No projects found yet.</p>';
+            updateNavButtons();
             return;
         }
 
@@ -148,22 +148,26 @@ async function loadDynamicProjects() {
             allProjectsData.push({ id: doc.id, ...doc.data() });
         });
 
+        allProjectsData.sort((a, b) => (a.order || 999) - (b.order || 999));
+
         renderProjects();
-        setupLoadMoreButton();
+        setupNavigation();
     } catch (err) {
         console.error("Error loading projects:", err);
     }
 }
 
+function getVisibleCount() {
+    return window.innerWidth <= 768 ? 1 : 3;
+}
+
 function renderProjects() {
     const grid = document.getElementById('portfolio-grid');
-    const container = document.getElementById('load-more-container');
     if (!grid) return;
 
     grid.innerHTML = '';
-    const projectsToDisplay = isExpanded ? allProjectsData : allProjectsData.slice(0, INITIAL_PROJECT_LIMIT);
 
-    projectsToDisplay.forEach(data => {
+    allProjectsData.forEach(data => {
         const techList = typeof data.tech === 'string' ? data.tech.split(',') : (data.tech || []);
         
         const card = document.createElement('div');
@@ -200,29 +204,65 @@ function renderProjects() {
         grid.appendChild(card);
     });
 
-    if (container) {
-        if (allProjectsData.length > INITIAL_PROJECT_LIMIT) {
-            container.style.display = 'flex';
-        } else {
-            container.style.display = 'none';
-        }
-    }
+    updateCarouselTransform();
 }
 
-function setupLoadMoreButton() {
-    const btn = document.getElementById('load-more-btn');
-    if (!btn) return;
+function updateCarouselTransform() {
+    const grid = document.getElementById('portfolio-grid');
+    if (!grid) return;
 
-    btn.addEventListener('click', () => {
-        isExpanded = !isExpanded;
-        renderProjects();
+    const visibleCount = getVisibleCount();
+    const maxIndex = Math.max(0, allProjectsData.length - visibleCount);
 
-        if (isExpanded) {
-            btn.innerHTML = `<span>Show Less</span> <i class="fas fa-chevron-up"></i>`;
-        } else {
-            btn.innerHTML = `<span>Load More Projects</span> <i class="fas fa-chevron-down"></i>`;
-            document.getElementById('work').scrollIntoView({ behavior: 'smooth' });
-        }
+    if (currentIndex > maxIndex) {
+        currentIndex = maxIndex;
+    }
+
+    const percentage = currentIndex * (100 / visibleCount);
+    grid.style.transform = `translateX(-${percentage}%)`;
+
+    updateNavButtons();
+}
+
+function updateNavButtons() {
+    const prevBtn = document.getElementById('prev-btn');
+    const nextBtn = document.getElementById('next-btn');
+
+    if (!prevBtn || !nextBtn) return;
+
+    const visibleCount = getVisibleCount();
+    const maxIndex = Math.max(0, allProjectsData.length - visibleCount);
+
+    prevBtn.disabled = currentIndex <= 0;
+    nextBtn.disabled = currentIndex >= maxIndex;
+}
+
+function setupNavigation() {
+    const prevBtn = document.getElementById('prev-btn');
+    const nextBtn = document.getElementById('next-btn');
+
+    if (prevBtn) {
+        prevBtn.onclick = () => {
+            if (currentIndex > 0) {
+                currentIndex--;
+                updateCarouselTransform();
+            }
+        };
+    }
+
+    if (nextBtn) {
+        nextBtn.onclick = () => {
+            const visibleCount = getVisibleCount();
+            const maxIndex = Math.max(0, allProjectsData.length - visibleCount);
+            if (currentIndex < maxIndex) {
+                currentIndex++;
+                updateCarouselTransform();
+            }
+        };
+    }
+
+    window.addEventListener('resize', () => {
+        updateCarouselTransform();
     });
 }
 
