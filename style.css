@@ -731,6 +731,7 @@ nav.scrolled {
 .skill-card:hover { transform: translateY(-8px); border-color: rgba(168, 85, 247, 0.4); box-shadow: 0 12px 30px rgba(168, 85, 247, 0.18); }
 .skill-card:hover i { transform: scale(1.2) rotate(5deg); }
 
+/* التعديل الجوهري لتطبيق ارتفاع متطابق تماماً مع كامل النص */
 .project-card {
     background: var(--card-bg);
     border: 1px solid var(--border-color);
@@ -738,7 +739,7 @@ nav.scrolled {
     overflow: hidden;
     display: flex;
     flex-direction: column;
-    height: 100%;
+    height: 520px;
     user-select: none;
     transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), 
                 box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1), 
@@ -752,7 +753,7 @@ nav.scrolled {
 }
 
 .project-img {
-    height: 200px;
+    height: 190px;
     width: 100%;
     overflow: hidden;
     position: relative;
@@ -773,48 +774,64 @@ nav.scrolled {
 }
 
 .project-info { 
-    padding: 24px; 
+    padding: 22px; 
     display: flex; 
     flex-direction: column; 
     flex: 1 1 auto;
+    overflow: hidden;
 }
 
 .project-info h3 { 
-    font-size: 19px; 
+    font-size: 18px; 
     margin-bottom: 10px; 
     color: var(--text-white);
     line-height: 1.3;
+    flex-shrink: 0;
 }
 
 .project-info p { 
     color: var(--text-muted); 
-    font-size: 14px; 
+    font-size: 13.5px; 
     line-height: 1.6; 
-    margin-bottom: 20px; 
+    margin-bottom: 15px; 
     flex-grow: 1; 
+    overflow-y: auto;
+    padding-right: 4px;
+}
+
+/* شريط التمرير الأنيق في حالة كان النص طويل جداً */
+.project-info p::-webkit-scrollbar {
+    width: 4px;
+}
+.project-info p::-webkit-scrollbar-thumb {
+    background: rgba(168, 85, 247, 0.3);
+    border-radius: 4px;
 }
 
 .project-tech {
     display: flex;
-    gap: 8px;
+    gap: 6px;
     flex-wrap: wrap;
-    margin-bottom: 20px;
+    margin-bottom: 15px;
+    flex-shrink: 0;
 }
 
 .tech-tag {
     background: rgba(168, 85, 247, 0.1);
     color: var(--primary-glow);
     border: 1px solid rgba(168, 85, 247, 0.25);
-    padding: 4px 12px;
+    padding: 3px 10px;
     border-radius: 12px;
-    font-size: 11.5px;
+    font-size: 11px;
     font-weight: 600;
+    white-space: nowrap;
 }
 
 .project-links-container { 
     display: flex; 
-    gap: 12px; 
+    gap: 10px; 
     margin-top: auto;
+    flex-shrink: 0;
     position: relative;
     z-index: 20;
 }
@@ -824,10 +841,10 @@ nav.scrolled {
     align-items: center;
     justify-content: center;
     gap: 8px;
-    padding: 11px 16px;
+    padding: 10px 14px;
     border-radius: 10px;
     font-weight: 600;
-    font-size: 13.5px;
+    font-size: 13px;
     text-decoration: none;
     transition: all 0.3s ease;
     cursor: pointer;
@@ -985,10 +1002,11 @@ footer p {
         flex: 0 0 100%;
         margin-right: 20px;
         width: 100%;
+        height: 500px;
     }
 
     .project-img {
-        height: 190px;
+        height: 180px;
     }
 
     .nav-arrow-btn {
