@@ -639,7 +639,6 @@ nav.scrolled {
     text-transform: uppercase;
 }
 
-/* Portfolio Slider & Side Buttons Styling */
 .portfolio-slider-container {
     display: flex;
     align-items: center;
@@ -663,9 +662,9 @@ nav.scrolled {
 
 .portfolio-grid { 
     display: flex;
+    align-items: stretch;
     transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
     width: 100%;
-    align-items: stretch;
 }
 
 .portfolio-grid.swiping {
@@ -732,7 +731,6 @@ nav.scrolled {
 .skill-card:hover { transform: translateY(-8px); border-color: rgba(168, 85, 247, 0.4); box-shadow: 0 12px 30px rgba(168, 85, 247, 0.18); }
 .skill-card:hover i { transform: scale(1.2) rotate(5deg); }
 
-/* Project Card Strict Alignment */
 .project-card {
     background: var(--card-bg);
     border: 1px solid var(--border-color);
@@ -778,14 +776,14 @@ nav.scrolled {
     padding: 24px; 
     display: flex; 
     flex-direction: column; 
-    flex-grow: 1; 
-    justify-content: space-between;
+    flex: 1 1 auto;
 }
 
 .project-info h3 { 
     font-size: 20px; 
     margin-bottom: 10px; 
     color: var(--text-white);
+    min-height: 28px;
 }
 
 .project-info p { 
@@ -801,6 +799,7 @@ nav.scrolled {
     gap: 8px;
     flex-wrap: wrap;
     margin-bottom: 20px;
+    min-height: 32px;
 }
 
 .tech-tag {
@@ -978,7 +977,6 @@ footer p {
         gap: 0;
     }
 
-    /* إصلاح مقاسات وتباعد كروت المشاريع في الموبايل */
     .portfolio-grid .project-card {
         flex: 0 0 100%;
         margin-right: 20px;
