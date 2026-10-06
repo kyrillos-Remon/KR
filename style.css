@@ -639,16 +639,59 @@ nav.scrolled {
     text-transform: uppercase;
 }
 
-.portfolio-grid { 
-    display: grid; 
-    grid-template-columns: repeat(3, 1fr); 
-    gap: 30px; 
+/* Portfolio Carousel Styling */
+.portfolio-carousel-wrapper {
+    width: 100%;
+    overflow: hidden;
+    position: relative;
+    padding: 10px 0;
 }
 
-.load-more-container {
+.portfolio-grid { 
+    display: flex;
+    transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    width: 100%;
+}
+
+.portfolio-grid .project-card {
+    flex: 0 0 calc((100% - 60px) / 3);
+    margin-right: 30px;
+    box-sizing: border-box;
+}
+
+.portfolio-nav-controls {
     display: flex;
     justify-content: center;
-    margin-top: 45px;
+    gap: 20px;
+    margin-top: 35px;
+}
+
+.nav-arrow-btn {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--border-color);
+    color: var(--text-white);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.nav-arrow-btn:hover:not(:disabled) {
+    background: var(--primary-glow);
+    border-color: var(--primary-glow);
+    box-shadow: 0 0 20px rgba(168, 85, 247, 0.4);
+    transform: scale(1.08);
+}
+
+.nav-arrow-btn:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+    border-color: rgba(255, 255, 255, 0.05);
 }
 
 .feature-card, .skill-card {
@@ -867,7 +910,9 @@ footer p {
 }
 
 @media (max-width: 1024px) {
-    .portfolio-grid { grid-template-columns: repeat(2, 1fr); }
+    .portfolio-grid .project-card {
+        flex: 0 0 calc((100% - 30px) / 2);
+    }
 }
 
 @media (max-width: 768px) {
@@ -904,6 +949,11 @@ footer p {
     .about-container { grid-template-columns: 1fr; gap: 50px; }
     .experience-badge { right: 10px; bottom: -15px; }
     
+    .portfolio-grid .project-card {
+        flex: 0 0 100%;
+        margin-right: 0;
+    }
+
     #toast-container {
         right: 50%;
         transform: translateX(50%);
@@ -921,7 +971,6 @@ footer p {
 }
 
 @media (max-width: 640px) {
-    .portfolio-grid { grid-template-columns: 1fr; }
     .project-links-container { flex-direction: column; }
     .btn-live-demo, .btn-github { width: 100%; text-align: center; }
 }
