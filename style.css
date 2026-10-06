@@ -652,7 +652,7 @@ nav.scrolled {
     flex: 1;
     overflow: hidden;
     position: relative;
-    padding: 10px 0;
+    padding: 15px 0;
     cursor: grab;
     touch-action: pan-y;
 }
@@ -732,6 +732,7 @@ nav.scrolled {
 .skill-card:hover { transform: translateY(-8px); border-color: rgba(168, 85, 247, 0.4); box-shadow: 0 12px 30px rgba(168, 85, 247, 0.18); }
 .skill-card:hover i { transform: scale(1.2) rotate(5deg); }
 
+/* Project Card Strict Alignment */
 .project-card {
     background: var(--card-bg);
     border: 1px solid var(--border-color);
@@ -778,11 +779,12 @@ nav.scrolled {
     display: flex; 
     flex-direction: column; 
     flex-grow: 1; 
+    justify-content: space-between;
 }
 
 .project-info h3 { 
     font-size: 20px; 
-    margin-bottom: 8px; 
+    margin-bottom: 10px; 
     color: var(--text-white);
 }
 
@@ -790,7 +792,7 @@ nav.scrolled {
     color: var(--text-muted); 
     font-size: 14px; 
     line-height: 1.6; 
-    margin-bottom: 18px; 
+    margin-bottom: 20px; 
     flex-grow: 1; 
 }
 
@@ -799,7 +801,6 @@ nav.scrolled {
     gap: 8px;
     flex-wrap: wrap;
     margin-bottom: 20px;
-    margin-top: auto;
 }
 
 .tech-tag {
@@ -815,6 +816,7 @@ nav.scrolled {
 .project-links-container { 
     display: flex; 
     gap: 12px; 
+    margin-top: auto;
 }
 
 .btn-live-demo, .btn-github {
@@ -928,7 +930,8 @@ footer p {
 
 @media (max-width: 1024px) {
     .portfolio-grid .project-card {
-        flex: 0 0 calc((100% - 30px) / 2);
+        flex: 0 0 calc((100% - 20px) / 2);
+        margin-right: 20px;
     }
 }
 
@@ -968,17 +971,28 @@ footer p {
     
     .portfolio-slider-container {
         padding: 0;
+        gap: 8px;
     }
 
+    .portfolio-grid {
+        gap: 0;
+    }
+
+    /* إصلاح مقاسات وتباعد كروت المشاريع في الموبايل */
     .portfolio-grid .project-card {
         flex: 0 0 100%;
-        margin-right: 0;
+        margin-right: 20px;
+        width: 100%;
+    }
+
+    .project-img {
+        height: 190px;
     }
 
     .nav-arrow-btn {
-        width: 38px;
-        height: 38px;
-        font-size: 14px;
+        width: 36px;
+        height: 36px;
+        font-size: 13px;
     }
 
     #toast-container {
@@ -998,14 +1012,14 @@ footer p {
 }
 
 @media (max-width: 640px) {
-    .project-links-container { flex-direction: column; }
-    .btn-live-demo, .btn-github { width: 100%; text-align: center; }
+    .project-links-container { flex-direction: row; }
+    .btn-live-demo, .btn-github { width: auto; }
 }
 
 @media (max-width: 480px) {
     .hero h1 { font-size: 30px; }
     .avatar-card { width: 100%; max-width: 260px; }
     .about-section, .features-section, .skills-section, .portfolio-section, .contact-section { 
-        padding: 60px 5%; 
+        padding: 60px 4%; 
     }
 }
