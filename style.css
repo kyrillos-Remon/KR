@@ -653,7 +653,12 @@ nav.scrolled {
     overflow: hidden;
     position: relative;
     padding: 10px 0;
+    cursor: grab;
     touch-action: pan-y;
+}
+
+.portfolio-carousel-wrapper:active {
+    cursor: grabbing;
 }
 
 .portfolio-grid { 
@@ -663,11 +668,14 @@ nav.scrolled {
     align-items: stretch;
 }
 
+.portfolio-grid.swiping {
+    transition: none !important;
+}
+
 .portfolio-grid .project-card {
     flex: 0 0 calc((100% - 60px) / 3);
     margin-right: 30px;
     box-sizing: border-box;
-    height: 100%;
 }
 
 .nav-arrow-btn {
@@ -731,8 +739,8 @@ nav.scrolled {
     overflow: hidden;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
     height: 100%;
+    user-select: none;
     transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), 
                 box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1), 
                 border-color 0.4s ease;
@@ -758,6 +766,7 @@ nav.scrolled {
     height: 100%; 
     object-fit: cover; 
     transition: transform 0.5s ease; 
+    pointer-events: none;
 }
 
 .project-card:hover .project-img img { 
@@ -768,7 +777,7 @@ nav.scrolled {
     padding: 24px; 
     display: flex; 
     flex-direction: column; 
-    flex: 1; 
+    flex-grow: 1; 
 }
 
 .project-info h3 { 
@@ -958,7 +967,7 @@ footer p {
     .experience-badge { right: 10px; bottom: -15px; }
     
     .portfolio-slider-container {
-        padding: 0 5px;
+        padding: 0;
     }
 
     .portfolio-grid .project-card {
