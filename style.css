@@ -653,14 +653,14 @@ nav.scrolled {
     overflow: hidden;
     position: relative;
     padding: 10px 0;
-    touch-action: pan-y; /* يسمح بالـ Swipe أفقياً والسكرول عمودياً */
+    touch-action: pan-y;
 }
 
 .portfolio-grid { 
     display: flex;
     transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
     width: 100%;
-    align-items: stretch; /* تجعل جميع البطاقات بنفس الارتفاع */
+    align-items: stretch;
 }
 
 .portfolio-grid .project-card {
