@@ -739,6 +739,8 @@ nav.scrolled {
     display: flex;
     flex-direction: column;
     height: 100%;
+    min-height: 480px;
+    max-height: 480px;
     user-select: none;
     transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), 
                 box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1), 
@@ -752,7 +754,7 @@ nav.scrolled {
 }
 
 .project-img {
-    height: 200px;
+    height: 190px;
     width: 100%;
     overflow: hidden;
     position: relative;
@@ -773,48 +775,60 @@ nav.scrolled {
 }
 
 .project-info { 
-    padding: 24px; 
+    padding: 22px; 
     display: flex; 
     flex-direction: column; 
     flex: 1 1 auto;
+    justify-content: space-between;
 }
 
 .project-info h3 { 
-    font-size: 20px; 
-    margin-bottom: 10px; 
+    font-size: 18px; 
+    margin-bottom: 8px; 
     color: var(--text-white);
-    min-height: 28px;
+    height: 48px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    line-height: 1.3;
 }
 
 .project-info p { 
     color: var(--text-muted); 
-    font-size: 14px; 
-    line-height: 1.6; 
-    margin-bottom: 20px; 
-    flex-grow: 1; 
+    font-size: 13.5px; 
+    line-height: 1.5; 
+    margin-bottom: 15px; 
+    height: 60px;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
 }
 
 .project-tech {
     display: flex;
-    gap: 8px;
+    gap: 6px;
     flex-wrap: wrap;
-    margin-bottom: 20px;
-    min-height: 32px;
+    margin-bottom: 15px;
+    height: 28px;
+    overflow: hidden;
 }
 
 .tech-tag {
     background: rgba(168, 85, 247, 0.1);
     color: var(--primary-glow);
     border: 1px solid rgba(168, 85, 247, 0.25);
-    padding: 4px 12px;
+    padding: 3px 10px;
     border-radius: 12px;
-    font-size: 11.5px;
+    font-size: 11px;
     font-weight: 600;
+    white-space: nowrap;
 }
 
 .project-links-container { 
     display: flex; 
-    gap: 12px; 
+    gap: 10px; 
     margin-top: auto;
 }
 
@@ -823,10 +837,10 @@ nav.scrolled {
     align-items: center;
     justify-content: center;
     gap: 8px;
-    padding: 11px 16px;
+    padding: 10px 14px;
     border-radius: 10px;
     font-weight: 600;
-    font-size: 13.5px;
+    font-size: 13px;
     text-decoration: none;
     transition: all 0.3s ease;
 }
@@ -984,7 +998,7 @@ footer p {
     }
 
     .project-img {
-        height: 190px;
+        height: 180px;
     }
 
     .nav-arrow-btn {
