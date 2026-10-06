@@ -731,6 +731,7 @@ nav.scrolled {
 .skill-card:hover { transform: translateY(-8px); border-color: rgba(168, 85, 247, 0.4); box-shadow: 0 12px 30px rgba(168, 85, 247, 0.18); }
 .skill-card:hover i { transform: scale(1.2) rotate(5deg); }
 
+/* --- الكارت وضبط المسافات بتقنية Line-Clamp --- */
 .project-card {
     background: var(--card-bg);
     border: 1px solid var(--border-color);
@@ -738,7 +739,7 @@ nav.scrolled {
     overflow: hidden;
     display: flex;
     flex-direction: column;
-    height: auto;
+    height: 100%;
     user-select: none;
     transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), 
                 box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1), 
@@ -777,7 +778,6 @@ nav.scrolled {
     display: flex; 
     flex-direction: column; 
     flex: 1 1 auto;
-    overflow: hidden;
 }
 
 .project-info h3 { 
@@ -785,26 +785,25 @@ nav.scrolled {
     margin-bottom: 10px; 
     color: var(--text-white);
     line-height: 1.3;
-    min-height: 48px;
-    display: flex;
-    align-items: center;
+    height: 48px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    flex-shrink: 0;
 }
 
+/* توحيد ارتفاع مساحة الوصف لـ 4 سطور في جميع الكروت مع النقاط ... */
 .project-info p { 
     color: var(--text-muted); 
     font-size: 13.5px; 
     line-height: 1.6; 
-    margin-bottom: 16px; 
-    min-height: 80px;
-    flex-grow: 1; 
-}
-
-.project-info p::-webkit-scrollbar {
-    width: 4px;
-}
-.project-info p::-webkit-scrollbar-thumb {
-    background: rgba(168, 85, 247, 0.3);
-    border-radius: 4px;
+    margin-bottom: 15px; 
+    height: 86px;
+    display: -webkit-box;
+    -webkit-line-clamp: 4; 
+    -webkit-box-orient: vertical;
+    overflow: hidden;
 }
 
 .project-tech {
@@ -812,6 +811,7 @@ nav.scrolled {
     gap: 6px;
     flex-wrap: wrap;
     margin-bottom: 18px;
+    flex-shrink: 0;
     min-height: 28px;
 }
 
@@ -830,6 +830,7 @@ nav.scrolled {
     display: flex; 
     gap: 10px; 
     margin-top: auto;
+    flex-shrink: 0;
     position: relative;
     z-index: 20;
 }
@@ -1000,7 +1001,6 @@ footer p {
         flex: 0 0 100%;
         margin-right: 20px;
         width: 100%;
-        height: 500px;
     }
 
     .project-img {
