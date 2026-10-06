@@ -731,7 +731,6 @@ nav.scrolled {
 .skill-card:hover { transform: translateY(-8px); border-color: rgba(168, 85, 247, 0.4); box-shadow: 0 12px 30px rgba(168, 85, 247, 0.18); }
 .skill-card:hover i { transform: scale(1.2) rotate(5deg); }
 
-/* التعديل الجوهري لتطبيق ارتفاع متطابق تماماً مع كامل النص */
 .project-card {
     background: var(--card-bg);
     border: 1px solid var(--border-color);
@@ -774,7 +773,7 @@ nav.scrolled {
 }
 
 .project-info { 
-    padding: 22px; 
+    padding: 18px; 
     display: flex; 
     flex-direction: column; 
     flex: 1 1 auto;
@@ -799,7 +798,6 @@ nav.scrolled {
     padding-right: 4px;
 }
 
-/* شريط التمرير الأنيق في حالة كان النص طويل جداً */
 .project-info p::-webkit-scrollbar {
     width: 4px;
 }
