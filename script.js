@@ -288,15 +288,20 @@ function setupSwipeEvents() {
     let currentTranslate = 0;
     let prevTranslate = 0;
     let isDragging = false;
+    let hasMoved = false;
 
     function getPositionX(event) {
         return event.type.includes('mouse') ? event.pageX : event.touches[0].clientX;
     }
 
     function touchStart(event) {
+        if (event.target.closest('.btn-live-demo') || event.target.closest('.btn-github') || event.target.closest('a')) {
+            return;
+        }
+
         isDragging = true;
+        hasMoved = false;
         startX = getPositionX(event);
-        grid.classList.add('swiping');
 
         const visibleCount = getVisibleCount();
         const gap = getGapSize();
@@ -308,8 +313,13 @@ function setupSwipeEvents() {
         if (!isDragging) return;
         const currentPosition = getPositionX(event);
         const diff = currentPosition - startX;
-        currentTranslate = prevTranslate + diff;
-        grid.style.transform = `translateX(${currentTranslate}px)`;
+
+        if (Math.abs(diff) > 8) {
+            hasMoved = true;
+            grid.classList.add('swiping');
+            currentTranslate = prevTranslate + diff;
+            grid.style.transform = `translateX(${currentTranslate}px)`;
+        }
     }
 
     function touchEnd() {
@@ -317,14 +327,16 @@ function setupSwipeEvents() {
         isDragging = false;
         grid.classList.remove('swiping');
 
-        const movedBy = currentTranslate - prevTranslate;
-        const visibleCount = getVisibleCount();
-        const maxIndex = Math.max(0, allProjectsData.length - visibleCount);
+        if (hasMoved) {
+            const movedBy = currentTranslate - prevTranslate;
+            const visibleCount = getVisibleCount();
+            const maxIndex = Math.max(0, allProjectsData.length - visibleCount);
 
-        if (movedBy < -50 && currentIndex < maxIndex) {
-            currentIndex++;
-        } else if (movedBy > 50 && currentIndex > 0) {
-            currentIndex--;
+            if (movedBy < -40 && currentIndex < maxIndex) {
+                currentIndex++;
+            } else if (movedBy > 40 && currentIndex > 0) {
+                currentIndex--;
+            }
         }
 
         updateCarouselTransform();
