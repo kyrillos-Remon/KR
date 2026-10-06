@@ -152,6 +152,7 @@ async function loadDynamicProjects() {
 
         renderProjects();
         setupNavigation();
+        setupTouchEvents();
     } catch (err) {
         console.error("Error loading projects:", err);
     }
@@ -269,6 +270,44 @@ function setupNavigation() {
     window.addEventListener('resize', () => {
         updateCarouselTransform();
     });
+}
+
+/* تفعيل إمكانية السحب بصباعك (Touch / Swipe) */
+function setupTouchEvents() {
+    const wrapper = document.querySelector('.portfolio-carousel-wrapper');
+    if (!wrapper) return;
+
+    let startX = 0;
+    let endX = 0;
+
+    wrapper.addEventListener('touchstart', (e) => {
+        startX = e.touches[0].clientX;
+    }, { passive: true });
+
+    wrapper.addEventListener('touchend', (e) => {
+        endX = e.changedTouches[0].clientX;
+        handleSwipe();
+    }, { passive: true });
+
+    function handleSwipe() {
+        const threshold = 40; // مسافة السحب اللازمة للتقليب
+        const visibleCount = getVisibleCount();
+        const maxIndex = Math.max(0, allProjectsData.length - visibleCount);
+
+        if (startX - endX > threshold) {
+            // سحب لليسار -> التالي
+            if (currentIndex < maxIndex) {
+                currentIndex++;
+                updateCarouselTransform();
+            }
+        } else if (endX - startX > threshold) {
+            // سحب لليمن -> السابق
+            if (currentIndex > 0) {
+                currentIndex--;
+                updateCarouselTransform();
+            }
+        }
+    }
 }
 
 document.addEventListener('DOMContentLoaded', loadDynamicProjects);
