@@ -59,9 +59,11 @@
         .msg-user h4 { font-size: 17px; color: #fff; font-weight: 600; }
         .msg-user p { font-size: 13px; color: #a855f7; word-break: break-all; }
         .msg-body { font-size: 14px; color: #ccc; line-height: 1.6; margin-bottom: 20px; background: rgba(0,0,0,0.25); padding: 15px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.03); white-space: pre-wrap; word-break: break-word; }
-        .msg-actions { display: flex; gap: 12px; justify-content: flex-end; }
+        .msg-actions { display: flex; gap: 8px; justify-content: flex-end; align-items: center; }
         
         .btn-action { width: 38px; height: 38px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.05); color: #aaa; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 14px; transition: 0.2s; text-decoration: none; }
+        .btn-action:disabled { opacity: 0.3; cursor: not-allowed; }
+        .btn-action.move:hover:not(:disabled) { background: #a855f7; color: #fff; border-color: #a855f7; }
         .btn-action.reply:hover { background: #3b82f6; color: #fff; border-color: #3b82f6; }
         .btn-action.edit:hover { background: #eab308; color: #fff; border-color: #eab308; }
         .btn-action.delete:hover { background: #ef4444; color: #fff; border-color: #ef4444; }
@@ -252,6 +254,7 @@
         ];
 
         let projectsMap = {};
+        let currentProjectsList = [];
 
         auth.onAuthStateChanged((user) => {
             if (user) {
@@ -332,28 +335,55 @@
                 });
 
                 docs.sort((a, b) => (a.order || 999) - (b.order || 999));
+                currentProjectsList = docs;
 
-                docs.forEach(data => {
+                docs.forEach((data, index) => {
                     const card = document.createElement('div');
                     card.className = 'proj-card';
                     card.innerHTML = `
                         <div>
                             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 8px;">
-                                <span style="background: rgba(168, 85, 247, 0.2); color: #a855f7; padding: 2px 8px; border-radius: 6px; font-size: 11px; font-weight: 600;">Order: ${data.order || 1}</span>
+                                <span style="background: rgba(168, 85, 247, 0.2); color: #a855f7; padding: 2px 8px; border-radius: 6px; font-size: 11px; font-weight: 600;">Order: ${data.order || (index + 1)}</span>
                             </div>
                             <img src="${escapeHtml(data.imageUrl)}" style="width:100%; height:120px; object-fit:cover; border-radius:10px; margin-bottom:10px;">
                             <h4 style="color:#a855f7; font-size: 16px;">${escapeHtml(data.title)}</h4>
                             <p style="font-size:12px; color:#aaa; margin-top:5px;">${escapeHtml(data.description)}</p>
                         </div>
                         <div class="msg-actions" style="margin-top:15px;">
-                            <a href="${escapeHtml(data.liveUrl)}" target="_blank" class="btn-action reply"><i class="fas fa-external-link-alt"></i></a>
-                            <button class="btn-action edit" onclick="openEditModal('${data.id}')"><i class="fas fa-edit"></i></button>
-                            <button class="btn-action delete" onclick="deleteProject('${data.id}')"><i class="fas fa-trash-alt"></i></button>
+                            <button class="btn-action move" onclick="moveProjectOrder(${index}, -1)" ${index === 0 ? 'disabled' : ''} title="Move Up"><i class="fas fa-arrow-up"></i></button>
+                            <button class="btn-action move" onclick="moveProjectOrder(${index}, 1)" ${index === docs.length - 1 ? 'disabled' : ''} title="Move Down"><i class="fas fa-arrow-down"></i></button>
+                            <a href="${escapeHtml(data.liveUrl)}" target="_blank" class="btn-action reply" title="Preview"><i class="fas fa-external-link-alt"></i></a>
+                            <button class="btn-action edit" onclick="openEditModal('${data.id}')" title="Edit"><i class="fas fa-edit"></i></button>
+                            <button class="btn-action delete" onclick="deleteProject('${data.id}')" title="Delete"><i class="fas fa-trash-alt"></i></button>
                         </div>
                     `;
                     adminProjectsContainer.appendChild(card);
                 });
             });
+        }
+
+        async function moveProjectOrder(index, direction) {
+            const targetIndex = index + direction;
+            if (targetIndex < 0 || targetIndex >= currentProjectsList.length) return;
+
+            const proj1 = currentProjectsList[index];
+            const proj2 = currentProjectsList[targetIndex];
+
+            const batch = db.batch();
+            const proj1Ref = db.collection("projects").doc(proj1.id);
+            const proj2Ref = db.collection("projects").doc(proj2.id);
+
+            const tempOrder = proj1.order || (index + 1);
+            const targetOrder = proj2.order || (targetIndex + 1);
+
+            batch.update(proj1Ref, { order: targetOrder });
+            batch.update(proj2Ref, { order: tempOrder });
+
+            try {
+                await batch.commit();
+            } catch (err) {
+                alert("Error reordering projects: " + err.message);
+            }
         }
 
         function openEditModal(id) {
