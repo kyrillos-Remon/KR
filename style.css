@@ -792,7 +792,7 @@ nav.scrolled {
     color: var(--text-muted); 
     font-size: 13.5px; 
     line-height: 1.6; 
-    margin-bottom: 5px; 
+    margin-bottom: 2px; 
     flex-grow: 1; 
     overflow-y: auto;
     padding-right: 4px;
