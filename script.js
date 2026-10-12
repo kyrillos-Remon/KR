@@ -17,8 +17,9 @@ function dismissLoader() {
 
 window.addEventListener('load', dismissLoader);
 document.addEventListener('DOMContentLoaded', () => {
-    setTimeout(dismissLoader, 800);
+    setTimeout(dismissLoader, 1000);
 });
+
 const progressBar = document.createElement('div');
 progressBar.id = 'scroll-progress';
 document.body.appendChild(progressBar);
