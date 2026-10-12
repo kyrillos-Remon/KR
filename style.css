@@ -60,7 +60,7 @@ a:focus, button:focus, input:focus, textarea:focus {
     align-items: center;
     background: #040409;
     pointer-events: auto;
-    transition: opacity 0.4s ease, transform 0.4s ease;
+    transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 #intro-loader.active {
@@ -336,11 +336,6 @@ nav.scrolled {
     margin-left: 3px;
     width: 3px;
     animation: blink 1s infinite;
-}
-
-@keyframes blink {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0; }
 }
 
 .hero-desc {
