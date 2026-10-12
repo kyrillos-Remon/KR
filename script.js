@@ -1,12 +1,14 @@
 function dismissLoader() {
     const loader = document.getElementById('intro-loader');
     if (loader && !loader.classList.contains('dismissed')) {
-        loader.classList.add('active');
         setTimeout(() => {
-            loader.classList.add('dismissed');
-            document.documentElement.style.overflow = 'auto';
-            document.body.style.overflow = 'auto';
-        }, 800);
+            loader.classList.add('active');
+            setTimeout(() => {
+                loader.classList.add('dismissed');
+                document.documentElement.style.overflow = 'auto';
+                document.body.style.overflow = 'auto';
+            }, 800);
+        }, 1200); 
     } else {
         document.documentElement.style.overflow = 'auto';
         document.body.style.overflow = 'auto';
@@ -15,7 +17,7 @@ function dismissLoader() {
 
 window.addEventListener('load', dismissLoader);
 document.addEventListener('DOMContentLoaded', () => {
-    setTimeout(dismissLoader, 1500);
+    setTimeout(dismissLoader, 1800);
 });
 
 const progressBar = document.createElement('div');
