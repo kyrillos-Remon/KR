@@ -7,8 +7,8 @@ function dismissLoader() {
                 loader.classList.add('dismissed');
                 document.documentElement.style.overflow = 'auto';
                 document.body.style.overflow = 'auto';
-            }, 800);
-        }, 1200); 
+            }, 500);
+        }, 400); 
     } else {
         document.documentElement.style.overflow = 'auto';
         document.body.style.overflow = 'auto';
@@ -17,9 +17,8 @@ function dismissLoader() {
 
 window.addEventListener('load', dismissLoader);
 document.addEventListener('DOMContentLoaded', () => {
-    setTimeout(dismissLoader, 1800);
+    setTimeout(dismissLoader, 800);
 });
-
 const progressBar = document.createElement('div');
 progressBar.id = 'scroll-progress';
 document.body.appendChild(progressBar);
