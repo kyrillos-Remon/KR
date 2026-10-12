@@ -7,8 +7,8 @@ function dismissLoader() {
                 loader.classList.add('dismissed');
                 document.documentElement.style.overflow = 'auto';
                 document.body.style.overflow = 'auto';
-            }, 400);
-        }, 750); // وقت ظهور وكتابة الأوامر (سريع ومش ممل)
+            }, 600);
+        }, 800);
     } else {
         document.documentElement.style.overflow = 'auto';
         document.body.style.overflow = 'auto';
@@ -26,16 +26,17 @@ document.addEventListener('DOMContentLoaded', () => {
         if (idx < codeString.length) {
             codeElem.innerHTML += codeString.charAt(idx) === '\n' ? '<br>' : codeString.charAt(idx);
             idx++;
-            setTimeout(typeCode, 20); // سرعة الكتابة
+            setTimeout(typeCode, 45);
         }
     }
     typeCode();
 
-    setTimeout(dismissLoader, 1100);
+    setTimeout(dismissLoader, 3000);
 });
 
 window.addEventListener('load', () => {
-    setTimeout(dismissLoader, 1100);
+    // الاحتياط لو الصفحة حملت سريعا
+    setTimeout(dismissLoader, 3200);
 });
 
 const progressBar = document.createElement('div');
