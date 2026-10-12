@@ -8,7 +8,7 @@ function dismissLoader() {
                 document.documentElement.style.overflow = 'auto';
                 document.body.style.overflow = 'auto';
             }, 600);
-        }, 800);
+        }, 1500);
     } else {
         document.documentElement.style.overflow = 'auto';
         document.body.style.overflow = 'auto';
@@ -31,11 +31,11 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     typeCode();
 
-    setTimeout(dismissLoader, 3000);
+    setTimeout(dismissLoader, 3500);
 });
 
 window.addEventListener('load', () => {
-    setTimeout(dismissLoader, 3200);
+    setTimeout(dismissLoader, 3700);
 });
 
 const progressBar = document.createElement('div');
