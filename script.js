@@ -35,7 +35,6 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 window.addEventListener('load', () => {
-    // الاحتياط لو الصفحة حملت سريعا
     setTimeout(dismissLoader, 3200);
 });
 
