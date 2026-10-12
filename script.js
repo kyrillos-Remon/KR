@@ -7,17 +7,35 @@ function dismissLoader() {
                 loader.classList.add('dismissed');
                 document.documentElement.style.overflow = 'auto';
                 document.body.style.overflow = 'auto';
-            }, 500);
-        }, 400); 
+            }, 400);
+        }, 750); // وقت ظهور وكتابة الأوامر (سريع ومش ممل)
     } else {
         document.documentElement.style.overflow = 'auto';
         document.body.style.overflow = 'auto';
     }
 }
 
-window.addEventListener('load', dismissLoader);
 document.addEventListener('DOMContentLoaded', () => {
-    setTimeout(dismissLoader, 1000);
+    const codeElem = document.getElementById('loader-code-text');
+    if (!codeElem) return;
+
+    const codeString = "> initializing kyrillos.sbs...\n> loading frontend stack...\n> status: ready [OK]";
+    let idx = 0;
+
+    function typeCode() {
+        if (idx < codeString.length) {
+            codeElem.innerHTML += codeString.charAt(idx) === '\n' ? '<br>' : codeString.charAt(idx);
+            idx++;
+            setTimeout(typeCode, 20); // سرعة الكتابة
+        }
+    }
+    typeCode();
+
+    setTimeout(dismissLoader, 1100);
+});
+
+window.addEventListener('load', () => {
+    setTimeout(dismissLoader, 1100);
 });
 
 const progressBar = document.createElement('div');
