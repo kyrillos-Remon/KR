@@ -58,14 +58,14 @@ a:focus, button:focus, input:focus, textarea:focus {
     display: flex;
     justify-content: center;
     align-items: center;
-    background: #040409;
+    background: #07070e;
     pointer-events: auto;
-    transition: opacity 0.6s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    transition: transform 0.5s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.4s ease;
 }
 
 #intro-loader.active {
     opacity: 0;
-    visibility: hidden;
+    transform: translateY(-100%);
     pointer-events: none !important;
 }
 
@@ -77,18 +77,14 @@ a:focus, button:focus, input:focus, textarea:focus {
     position: relative;
     z-index: 2;
     text-align: center;
-    opacity: 0;
-    transform: scale(0.95) translateY(10px);
-    animation: introFadeIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards 0.15s;
-    padding: 0 20px;
+    animation: quickPop 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 .intro-text {
-    font-size: clamp(28px, 5vw, 44px);
+    font-size: clamp(28px, 4vw, 40px);
     font-weight: 800;
     color: var(--text-white);
-    letter-spacing: -0.5px;
-    line-height: 1.2;
+    letter-spacing: -1px;
 }
 
 .intro-text span { 
@@ -96,19 +92,17 @@ a:focus, button:focus, input:focus, textarea:focus {
 }
 
 .intro-sub {
-    font-size: clamp(11px, 2vw, 13px);
-    letter-spacing: 4px;
+    font-size: 12px;
+    letter-spacing: 3px;
     text-transform: uppercase;
     color: var(--text-muted);
-    margin-top: 8px;
+    margin-top: 6px;
     font-weight: 500;
 }
 
-@keyframes introFadeIn {
-    to { 
-        opacity: 1; 
-        transform: scale(1) translateY(0); 
-    }
+@keyframes quickPop {
+    0% { opacity: 0; transform: scale(0.92); }
+    100% { opacity: 1; transform: scale(1); }
 }
 
 #toast-container {
