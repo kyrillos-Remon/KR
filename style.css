@@ -13,7 +13,7 @@
     --primary-glow: #a855f7;
     --secondary-glow: #3b82f6;
     --text-white: #ffffff;
-    --text-muted: #94a3b8;
+    --text-muted: #aab8cc;
     --border-color: rgba(255, 255, 255, 0.08);
 }
 
@@ -29,6 +29,18 @@ body {
     color: var(--text-white);
     position: relative;
     min-height: 100vh;
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
 }
 
 a:focus, button:focus, input:focus, textarea:focus {

@@ -1,15 +1,16 @@
 function dismissLoader() {
     const loader = document.getElementById('intro-loader');
-    if (loader && !loader.classList.contains('dismissed')) {
+    if (loader && !loader.classList.contains('dismissed') && !loader.dataset.dismissing) {
+        loader.dataset.dismissing = 'true';
         setTimeout(() => {
             loader.classList.add('active');
             setTimeout(() => {
                 loader.classList.add('dismissed');
                 document.documentElement.style.overflow = 'auto';
                 document.body.style.overflow = 'auto';
-            }, 600);
-        }, 1500);
-    } else {
+            }, 300);
+        }, 200);
+    } else if (!loader || loader.classList.contains('dismissed')) {
         document.documentElement.style.overflow = 'auto';
         document.body.style.overflow = 'auto';
     }
@@ -26,16 +27,25 @@ document.addEventListener('DOMContentLoaded', () => {
         if (idx < codeString.length) {
             codeElem.innerHTML += codeString.charAt(idx) === '\n' ? '<br>' : codeString.charAt(idx);
             idx++;
-            setTimeout(typeCode, 45);
+            setTimeout(typeCode, 12);
         }
     }
     typeCode();
 
-    setTimeout(dismissLoader, 3500);
+    const loaderEl = document.getElementById('intro-loader');
+    if (loaderEl) {
+        loaderEl.addEventListener('click', () => {
+            loaderEl.classList.add('dismissed');
+            document.documentElement.style.overflow = 'auto';
+            document.body.style.overflow = 'auto';
+        });
+    }
+
+    setTimeout(dismissLoader, 900);
 });
 
 window.addEventListener('load', () => {
-    setTimeout(dismissLoader, 3700);
+    setTimeout(dismissLoader, 700);
 });
 
 const progressBar = document.createElement('div');
@@ -110,11 +120,13 @@ function showToast(message, type = 'success') {
     const toast = document.createElement('div');
     toast.className = `toast toast-${type}`;
     
-    const icon = type === 'success' 
-        ? '<i class="fas fa-check-circle"></i>' 
-        : '<i class="fas fa-exclamation-circle"></i>';
+    const icon = document.createElement('i');
+    icon.className = type === 'success' ? 'fas fa-check-circle' : 'fas fa-exclamation-circle';
 
-    toast.innerHTML = `${icon} <span>${message}</span>`;
+    const msg = document.createElement('span');
+    msg.textContent = message;
+
+    toast.append(icon, document.createTextNode(' '), msg);
     container.appendChild(toast);
 
     setTimeout(() => {
@@ -144,8 +156,22 @@ if (typeof firebase !== 'undefined' && !firebase.apps.length) {
 const db = (typeof firebase !== 'undefined') ? firebase.firestore() : null;
 
 function escapeHtml(str) {
-    if (!str) return '';
-    return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    if (str === null || str === undefined) return '';
+    return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+}
+
+function safeHttpUrl(raw) {
+    try {
+        const u = new URL(String(raw || '').trim());
+        return (u.protocol === 'https:' || u.protocol === 'http:') ? u.href : '#';
+    } catch (e) {
+        return '#';
+    }
 }
 
 let allProjectsData = [];
@@ -153,7 +179,12 @@ let currentIndex = 0;
 
 async function loadDynamicProjects() {
     const grid = document.getElementById('portfolio-grid');
-    if (!grid || !db) return;
+    if (!grid) return;
+    if (!db) {
+        grid.innerHTML = '<p style="text-align:center; grid-column: 1/-1; color: var(--text-muted);">Projects are temporarily unavailable. Please try again later.</p>';
+        updateNavButtons();
+        return;
+    }
 
     try {
         const snapshot = await db.collection("projects").get();
@@ -175,6 +206,8 @@ async function loadDynamicProjects() {
         setupSwipeEvents();
     } catch (err) {
         console.error("Error loading projects:", err);
+        grid.innerHTML = '<p style="text-align:center; grid-column: 1/-1; color: var(--text-muted);">Projects are temporarily unavailable. Please try again later.</p>';
+        updateNavButtons();
     }
 }
 
@@ -207,14 +240,14 @@ function renderProjects() {
         ).join('');
 
         const githubBtn = data.githubUrl ? `
-            <a href="${escapeHtml(data.githubUrl)}" target="_blank" rel="noopener noreferrer" class="btn-github" aria-label="Code">
+            <a href="${escapeHtml(safeHttpUrl(data.githubUrl))}" target="_blank" rel="noopener noreferrer" class="btn-github" aria-label="Code">
                 <i class="fab fa-github"></i> <span>Code</span>
             </a>
         ` : '';
 
         card.innerHTML = `
             <div class="project-img">
-                <img src="${escapeHtml(data.imageUrl)}" alt="${escapeHtml(data.title)}" loading="lazy">
+                <img src="${escapeHtml(safeHttpUrl(data.imageUrl))}" alt="${escapeHtml(data.title)}" loading="lazy" onerror="this.onerror=null;this.src='kr.webp';">
             </div>
             <div class="project-info">
                 <h3>${escapeHtml(data.title)}</h3>
@@ -223,7 +256,7 @@ function renderProjects() {
                     ${techBadges}
                 </div>
                 <div class="project-links-container">
-                    <a href="${escapeHtml(data.liveUrl)}" target="_blank" rel="noopener noreferrer" class="btn-live-demo">
+                    <a href="${escapeHtml(safeHttpUrl(data.liveUrl))}" target="_blank" rel="noopener noreferrer" class="btn-live-demo">
                         <span>Live Demo</span> <i class="fas fa-external-link-alt"></i>
                     </a>
                     ${githubBtn}
@@ -382,7 +415,8 @@ const navLinksList = document.getElementById('nav-links');
 if (mobileMenuBtn && navLinksList) {
     mobileMenuBtn.addEventListener('click', () => {
         mobileMenuBtn.classList.toggle('is-active');
-        navLinksList.classList.toggle('active');
+        const isOpen = navLinksList.classList.toggle('active');
+        mobileMenuBtn.setAttribute('aria-expanded', String(isOpen));
     });
 
     const navLinksItems = document.querySelectorAll('.nav-links a');
@@ -391,6 +425,7 @@ if (mobileMenuBtn && navLinksList) {
             if (navLinksList.classList.contains('active')) {
                 navLinksList.classList.remove('active');
                 mobileMenuBtn.classList.remove('is-active');
+                mobileMenuBtn.setAttribute('aria-expanded', 'false');
             }
         });
     });
@@ -426,11 +461,33 @@ window.addEventListener('scroll', () => {
 
 const form = document.getElementById('my-contact-form');
 
-if (form && db) {
+if (form) {
     form.addEventListener('submit', function(e) {
         e.preventDefault();
         const honeypot = document.getElementById('honeypot');
         if (honeypot && honeypot.value) return;
+
+        if (!db) {
+            showToast("Messaging is temporarily unavailable. Please try again later.", "error");
+            return;
+        }
+
+        const name = document.getElementById('user_name').value.trim();
+        const email = document.getElementById('user_email').value.trim();
+        const message = document.getElementById('user_message').value.trim();
+
+        if (!name || name.length > 100) {
+            showToast("Please enter a valid name (up to 100 characters).", "error");
+            return;
+        }
+        if (!email || email.length > 150 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+            showToast("Please enter a valid email address.", "error");
+            return;
+        }
+        if (!message || message.length > 2000) {
+            showToast("Please enter a message (up to 2000 characters).", "error");
+            return;
+        }
 
         const btn = document.getElementById('btn-submit-text');
         const originalText = btn.innerHTML;
@@ -438,9 +495,9 @@ if (form && db) {
         btn.disabled = true;
 
         db.collection("messages").add({
-            name: document.getElementById('user_name').value,
-            email: document.getElementById('user_email').value,
-            message: document.getElementById('user_message').value,
+            name: name,
+            email: email,
+            message: message,
             timestamp: firebase.firestore.FieldValue.serverTimestamp()
         })
         .then(() => {
@@ -448,7 +505,8 @@ if (form && db) {
             form.reset();
         })
         .catch(err => {
-            showToast("Failed to send message: " + err.message, "error");
+            console.error("Error sending message:", err);
+            showToast("Failed to send message. Please try again later.", "error");
         })
         .finally(() => {
             btn.innerHTML = originalText;

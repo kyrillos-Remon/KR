@@ -27,16 +27,16 @@
     <meta property="twitter:description" content="الموقع الرسمي للمطور كيرلس ريمون - Front-End Developer متخصص في بناء وتطوير واجهات ويب حديثة وعالية الأداء.">
     <meta property="twitter:image" content="https://kyrillos.sbs/kr.webp">
 
-    <link rel="icon" type="image/webp" href="kr2.webp">
-    <link rel="shortcut icon" href="kr2.webp">
-    <link rel="apple-touch-icon" href="kr2.webp">
+    <link rel="icon" type="image/webp" sizes="32x32" href="favicon-32.webp">
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
 
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="style.css">
-
-    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
 
     <script type="application/ld+json">
         {
@@ -76,11 +76,11 @@
 
     <nav>
         <div class="logo">KR<span>.</span></div>
-        <div class="menu-toggle" id="mobile-menu">
+        <button type="button" class="menu-toggle" id="mobile-menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav-links">
             <span class="bar"></span>
             <span class="bar"></span>
             <span class="bar"></span>
-        </div>
+        </button>
         <ul class="nav-links" id="nav-links">
             <li><a href="#home" class="active">Home</a></li>
             <li><a href="#about">About</a></li>
@@ -92,6 +92,7 @@
         <a href="#contact" class="btn-nav">Let's Talk</a>
     </nav>
 
+    <main>
     <section class="hero reveal" id="home">
         <div class="hero-content">
             <div class="badge-container">
@@ -118,7 +119,7 @@
         <div class="about-container">
             <div class="about-img-wrapper">
                 <div class="avatar-card">
-                    <img src="kr.webp" alt="Kyrillos Remon" class="profile-img" loading="lazy">
+                    <img src="kr.webp" alt="Kyrillos Remon" class="profile-img" loading="lazy" width="560" height="747" decoding="async">
                     <div class="experience-badge">
                         <span class="exp-num">03+</span>
                         <span class="exp-text">Years of Crafting Web Interfaces</span>
@@ -241,23 +242,27 @@
             <p>Have a project in mind or just want to chat? Drop me a message.</p>
         </div>
         <div class="contact-container">
-            <form class="contact-form" id="my-contact-form">
+            <form class="contact-form" id="my-contact-form" method="post">
                 <div class="form-group">
-                    <input type="text" name="user_name" id="user_name" placeholder="Your Name" required>
+                    <label class="sr-only" for="user_name">Your Name</label>
+                    <input type="text" name="user_name" id="user_name" placeholder="Your Name" required maxlength="100" autocomplete="name">
                 </div>
                 <div class="form-group">
-                    <input type="email" name="user_email" id="user_email" placeholder="Your Email" required>
+                    <label class="sr-only" for="user_email">Your Email</label>
+                    <input type="email" name="user_email" id="user_email" placeholder="Your Email" required maxlength="150" autocomplete="email">
                 </div>
                 <div class="form-group" style="display: none;">
-                    <input type="text" name="honeypot" id="honeypot" autocomplete="off">
+                    <input type="text" name="honeypot" id="honeypot" autocomplete="off" tabindex="-1">
                 </div>
                 <div class="form-group">
-                    <textarea name="user_message" id="user_message" rows="5" placeholder="Your Message" required></textarea>
+                    <label class="sr-only" for="user_message">Your Message</label>
+                    <textarea name="user_message" id="user_message" rows="5" placeholder="Your Message" required maxlength="2000"></textarea>
                 </div>
                 <button type="submit" class="btn-primary" id="btn-submit-text">Send Message <i class="fas fa-paper-plane"></i></button>
             </form>
         </div>
     </section>
+    </main>
 
     <footer>
         <p>&copy; 2026 Kyrillos Remon. Designed & Engineered with precision.</p>
@@ -271,6 +276,8 @@
         </div>
     </footer>
 
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
     <script src="script.js"></script>
 </body>
 </html>
